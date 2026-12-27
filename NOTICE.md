@@ -1,0 +1,25 @@
+# 项目与素材来源
+
+SC2 合作助手是玩家制作的非官方工具，与暴雪娱乐、网易没有隶属或合作关系。《星际争霸 II》、相关名称、角色、游戏标识和设定归原权利人所有。
+
+## 项目沿革
+
+本项目沿用了朋友制作的 SC2CoopOverlay v0.5 的合作任务提醒思路、部分基础数据和录音。当前界面、计时与本地识别逻辑是独立的 Python 实现。感谢原作者、数据整理者和参与测试的玩家。
+
+## 地图与兵种
+
+- 地图波次的时间、方位和地图识别特征参考了 [ylkangpeter/sc2-expo-native](https://github.com/ylkangpeter/sc2-expo-native) 的地图表和识别思路。这里只保留助手需要的事件和匹配条件，未随附该项目的源码和原始地图文件。该来源没有标示开源许可证。
+- 编队、指挥官和国服译名参考[星际争霸中文维基](https://starcraft.huijiwiki.com/wiki/合作任务)、[SC2 Co-op](https://starcraft2coop.com/) 和游戏内说明。兵种权重由《星际争霸 II》编辑器中的编队规则整理。候选兵种、出兵概率和实际到场单位有区别。
+- 单位数值参考 Aommaster 的 [Starcraft 2 Co-op / Units](https://starcraft2coop.com/units/)，经筛选、中文化和重排，相关整理表沿用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)。血量和护盾估算使用聚合区间，未包含个人对局、录像或玩家标识。
+
+## 图像与声音
+
+指挥官立绘使用 ImageGen 制作。部分动作、表情和笑点参考了游戏及 [CarbotAnimations](https://www.youtube.com/watch?v=LCjOKt1vv6E) 的合作任务动画。挂件、仪表和单位图标参考游戏内造型绘制。游戏客户端和原始贴图不在发行包中。
+
+语音包括 v0.5 的五条录音、项目提供的「反隐」录音及使用原版离线晓晓语音组件生成的 36 条短句。原组件相关权利归 ACT.TTS_CN 作者和 Microsoft 等权利人所有。发行包只包含播放所需的短音频，不包含语音模型、合成器或密钥。
+
+## 运行环境
+
+Windows 版本使用 [Python](licenses/Python.txt)、[Tcl/Tk](licenses/TclTk.txt) 和 [Pillow](licenses/Pillow.txt)，由 [PyInstaller](licenses/PyInstaller.txt) 打包。字符识别使用系统自带的 Windows OCR。发行包中保留各运行组件的许可说明。
+
+各项第三方内容保留原有权利和许可条件。公开源码便于查阅、修改与维护，不代表所有代码、立绘、语音和游戏相关内容共用同一许可。

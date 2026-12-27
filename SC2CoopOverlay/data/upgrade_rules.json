@@ -1,0 +1,508 @@
+{
+  "rules": {
+    "Raynor": {
+      "tracks": [
+        {
+          "id": "infantry_attack",
+          "label": "步攻",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "infantry_armor",
+          "label": "步甲",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "vehicle_attack",
+          "label": "车船攻",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "vehicle_armor",
+          "label": "车船甲",
+          "max_level": 3,
+          "prefixes": []
+        }
+      ]
+    },
+    "Kerrigan": {
+      "tracks": [
+        {
+          "id": "melee_attack",
+          "label": "近攻",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "missile_attack",
+          "label": "远攻",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "ground_armor",
+          "label": "地甲",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "air_attack",
+          "label": "空攻",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "air_armor",
+          "label": "空甲",
+          "max_level": 3,
+          "prefixes": []
+        }
+      ]
+    },
+    "Artanis": {
+      "tracks": [
+        {
+          "id": "ground_attack",
+          "label": "地攻",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "ground_armor",
+          "label": "地甲",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "shield",
+          "label": "盾",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "air_attack",
+          "label": "空攻",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "air_armor",
+          "label": "空甲",
+          "max_level": 3,
+          "prefixes": []
+        }
+      ]
+    },
+    "Swann": {
+      "tracks": [
+        {
+          "id": "vehicle_attack",
+          "label": "车船攻",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "vehicle_armor",
+          "label": "车船甲",
+          "max_level": 3,
+          "prefixes": []
+        }
+      ]
+    },
+    "Zagara": {
+      "tracks": [
+        {
+          "id": "ground_attack",
+          "label": "地攻",
+          "max_level": 3,
+          "prefixes": [
+            "ZagaraGroundAttacksLevel"
+          ]
+        },
+        {
+          "id": "ground_armor",
+          "label": "地甲",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "air_attack",
+          "label": "空攻",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "air_armor",
+          "label": "空甲",
+          "max_level": 3,
+          "prefixes": []
+        }
+      ]
+    },
+    "Vorazun": {
+      "tracks": [
+        {
+          "id": "ground_attack",
+          "label": "地攻",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "ground_armor",
+          "label": "地甲",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "shield",
+          "label": "盾",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "air_attack",
+          "label": "空攻",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "air_armor",
+          "label": "空甲",
+          "max_level": 3,
+          "prefixes": []
+        }
+      ]
+    },
+    "Karax": {
+      "tracks": [
+        {
+          "id": "ground_attack",
+          "label": "地攻",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "ground_armor",
+          "label": "地甲",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "shield",
+          "label": "盾",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "air_attack",
+          "label": "空攻",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "air_armor",
+          "label": "空甲",
+          "max_level": 3,
+          "prefixes": []
+        }
+      ]
+    },
+    "Abathur": {
+      "tracks": [
+        {
+          "id": "missile_attack",
+          "label": "远攻",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "ground_armor",
+          "label": "地甲",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "air_attack",
+          "label": "空攻",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "air_armor",
+          "label": "空甲",
+          "max_level": 3,
+          "prefixes": []
+        }
+      ]
+    },
+    "Alarak": {
+      "tracks": [
+        {
+          "id": "attack",
+          "label": "攻",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "armor",
+          "label": "甲",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "shield",
+          "label": "盾",
+          "max_level": 3,
+          "prefixes": []
+        }
+      ]
+    },
+    "Nova": {
+      "tracks": [
+        {
+          "id": "infantry_attack",
+          "label": "步攻",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "infantry_armor",
+          "label": "步甲",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "vehicle_attack",
+          "label": "车船攻",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "vehicle_armor",
+          "label": "车船甲",
+          "max_level": 3,
+          "prefixes": []
+        }
+      ]
+    },
+    "Stukov": {
+      "attack": [
+        "SIInfantryWeaponsLevel"
+      ],
+      "defense": [
+        "SIInfantryArmorLevel"
+      ],
+      "tracks": [
+        {
+          "id": "infantry_attack",
+          "label": "步攻",
+          "max_level": 3,
+          "prefixes": [
+            "SIInfantryWeaponsLevel"
+          ]
+        },
+        {
+          "id": "infantry_armor",
+          "label": "步甲",
+          "max_level": 3,
+          "prefixes": [
+            "SIInfantryArmorLevel"
+          ]
+        },
+        {
+          "id": "vehicle_attack",
+          "label": "车船攻",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "vehicle_armor",
+          "label": "车船甲",
+          "max_level": 3,
+          "prefixes": []
+        }
+      ]
+    },
+    "Fenix": {
+      "tracks": [
+        {
+          "id": "ground_attack",
+          "label": "地攻",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "ground_armor",
+          "label": "地甲",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "shield",
+          "label": "盾",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "air_attack",
+          "label": "空攻",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "air_armor",
+          "label": "空甲",
+          "max_level": 3,
+          "prefixes": []
+        }
+      ]
+    },
+    "Dehaka": {
+      "attack": [
+        "DehakaPrimalWeaponsLevel"
+      ],
+      "defense": [
+        "DehakaPrimalArmorLevel"
+      ],
+      "tracks": [
+        {
+          "id": "attack",
+          "label": "攻",
+          "max_level": 3,
+          "prefixes": [
+            "DehakaPrimalWeaponsLevel"
+          ]
+        },
+        {
+          "id": "defense",
+          "label": "甲",
+          "max_level": 3,
+          "prefixes": [
+            "DehakaPrimalArmorLevel"
+          ]
+        }
+      ]
+    },
+    "Horner": {
+      "tracks": [
+        {
+          "id": "attack",
+          "label": "攻",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "defense",
+          "label": "甲",
+          "max_level": 3,
+          "prefixes": []
+        }
+      ]
+    },
+    "Tychus": {
+      "attack": [
+        "TychusOutlawWeaponsLevel"
+      ],
+      "defense": [
+        "TychusOutlawArmorsLevel"
+      ],
+      "tracks": [
+        {
+          "id": "attack",
+          "label": "攻",
+          "max_level": 5,
+          "prefixes": [
+            "TychusOutlawWeaponsLevel"
+          ]
+        },
+        {
+          "id": "defense",
+          "label": "生命甲",
+          "max_level": 5,
+          "prefixes": [
+            "TychusOutlawArmorsLevel"
+          ]
+        }
+      ]
+    },
+    "Zeratul": {
+      "tracks": []
+    },
+    "Stetmann": {
+      "attack": [
+        "StetmannMeleeWeaponsLevel",
+        "StetmannMissileWeaponsLevel"
+      ],
+      "defense": [
+        "StetmannGroundArmorsLevel"
+      ],
+      "tracks": [
+        {
+          "id": "melee_attack",
+          "label": "近攻",
+          "max_level": 3,
+          "prefixes": [
+            "StetmannMeleeWeaponsLevel"
+          ]
+        },
+        {
+          "id": "missile_attack",
+          "label": "远攻",
+          "max_level": 3,
+          "prefixes": [
+            "StetmannMissileWeaponsLevel"
+          ]
+        },
+        {
+          "id": "ground_armor",
+          "label": "地甲",
+          "max_level": 3,
+          "prefixes": [
+            "StetmannGroundArmorsLevel"
+          ]
+        },
+        {
+          "id": "air_attack",
+          "label": "空攻",
+          "max_level": 3,
+          "prefixes": []
+        },
+        {
+          "id": "air_armor",
+          "label": "空甲",
+          "max_level": 3,
+          "prefixes": []
+        }
+      ]
+    },
+    "Mengsk": {
+      "attack": [
+        "MengskTrooperWeaponsLevel"
+      ],
+      "defense": [
+        "MengskTrooperArmorsLevel"
+      ],
+      "tracks": [
+        {
+          "id": "attack",
+          "label": "攻",
+          "max_level": 3,
+          "prefixes": [
+            "MengskTrooperWeaponsLevel"
+          ]
+        },
+        {
+          "id": "defense",
+          "label": "防",
+          "max_level": 3,
+          "prefixes": [
+            "MengskTrooperArmorsLevel"
+          ]
+        }
+      ]
+    }
+  }
+}

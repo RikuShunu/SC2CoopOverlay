@@ -1,0 +1,402 @@
+{
+ "comps": [
+  {
+   "id": "Masters and Machines",
+   "race": "Protoss",
+   "race_zh": "星灵",
+   "zh": "大师机械",
+   "units": [
+    "Archon",
+    "Colossus",
+    "HighTemplar",
+    "Immortal",
+    "Stalker",
+    "Zealot"
+   ],
+   "tags": [
+    "ground",
+    "armored",
+    "caster",
+    "swarm"
+   ],
+   "advice": "地面重甲+AOE。优先不朽者/巨型单位/空军，部队散开，注意高阶圣堂的反馈和巨像扫线。"
+  },
+  {
+   "id": "Towering Walkers",
+   "race": "Protoss",
+   "race_zh": "星灵",
+   "zh": "步战机甲",
+   "units": [
+    "Colossus",
+    "Immortal",
+    "Scout",
+    "Sentry",
+    "Zealot"
+   ],
+   "tags": [
+    "ground",
+    "armored",
+    "air"
+   ],
+   "advice": "地面重甲为主，少量侦察机。出对地重甲克制单位，同时留一点对空。"
+  },
+  {
+   "id": "Disruptive Artillery",
+   "race": "Protoss",
+   "race_zh": "星灵",
+   "zh": "袭扰炮击",
+   "units": [
+    "Adept",
+    "Disruptor",
+    "Immortal",
+    "Reaver",
+    "Scout",
+    "Sentry"
+   ],
+   "tags": [
+    "ground",
+    "armored",
+    "siege",
+    "air"
+   ],
+   "advice": "干扰者、掠夺者远程AOE。别让部队扎堆，优先点杀干扰者/掠夺者，机动规避。"
+  },
+  {
+   "id": "Hope of the Khalai",
+   "race": "Protoss",
+   "race_zh": "星灵",
+   "zh": "卡莱的希望",
+   "units": [
+    "Carrier",
+    "Oracle",
+    "Scout",
+    "Stalker",
+    "VoidRay",
+    "Zealot"
+   ],
+   "tags": [
+    "air",
+    "ground",
+    "caster"
+   ],
+   "advice": "航母、虚空辉光舰配地面狂热者，留意先知。补足对空AOE和防空，别只出纯对地。"
+  },
+  {
+   "id": "Siege of Storms",
+   "race": "Protoss",
+   "race_zh": "星灵",
+   "zh": "风暴迫临",
+   "units": [
+    "Adept",
+    "Oracle",
+    "Phoenix",
+    "Stalker",
+    "Tempest",
+    "VoidRay"
+   ],
+   "tags": [
+    "air",
+    "caster"
+   ],
+   "advice": "纯空军倾向，风暴战舰射程长。堆对空、优先处理凤凰/先知，避免被风筝。"
+  },
+  {
+   "id": "Shadow Disruption",
+   "race": "Protoss",
+   "race_zh": "星灵",
+   "zh": "暗影袭扰",
+   "units": [
+    "Adept",
+    "DarkTemplar",
+    "Disruptor",
+    "Phoenix",
+    "Sentry",
+    "Stalker"
+   ],
+   "tags": [
+    "ground",
+    "cloak",
+    "caster",
+    "siege"
+   ],
+   "advice": "大量隐形黑暗圣堂武士+干扰者。必须带反隐，优先点杀干扰者，别让圣堂贴近后排。"
+  },
+  {
+   "id": "Vanguard of Aiur",
+   "race": "Protoss",
+   "race_zh": "星灵",
+   "zh": "艾尔先锋",
+   "units": [
+    "Arbiter",
+    "Archon",
+    "Dragoon",
+    "HighTemplar",
+    "Reaver",
+    "Zealot"
+   ],
+   "tags": [
+    "ground",
+    "armored",
+    "caster",
+    "siege"
+   ],
+   "advice": "龙骑士/掠夺者/高阶圣堂/执政官+仲裁者。重甲对地+AOE，注意仲裁者的静滞力场。"
+  },
+  {
+   "id": "Fleet of the Matriarch",
+   "race": "Protoss",
+   "race_zh": "星灵",
+   "zh": "族长之军",
+   "units": [
+    "Arbiter",
+    "Carrier",
+    "Corsair",
+    "Scout",
+    "Zealot"
+   ],
+   "tags": [
+    "air",
+    "ground",
+    "caster"
+   ],
+   "advice": "航母、侦察机、海盗船+仲裁者，制空压力大。优先对空AOE和高DPS对空。"
+  },
+  {
+   "id": "Raiding Party",
+   "race": "Terran",
+   "race_zh": "人类",
+   "zh": "突击团",
+   "units": [
+    "Battlecruiser",
+    "Firebat",
+    "Ghost",
+    "Marauder",
+    "Marine",
+    "Medic",
+    "Medivac",
+    "ScienceVessel",
+    "SiegeTank"
+   ],
+   "tags": [
+    "ground",
+    "bio",
+    "armored",
+    "air",
+    "siege",
+    "caster"
+   ],
+   "advice": "生化混编+坦克/战列巡航舰。AOE清陆战队员，点杀医疗运输机和科学船，防空靠战列巡航舰/维京。"
+  },
+  {
+   "id": "Machines of War",
+   "race": "Terran",
+   "race_zh": "人类",
+   "zh": "战争机械团",
+   "units": [
+    "Goliath",
+    "Hellbat",
+    "Hellion",
+    "ScienceVessel",
+    "SiegeTank",
+    "Thor",
+    "Warhound",
+    "WidowMine"
+   ],
+   "tags": [
+    "ground",
+    "mech",
+    "armored",
+    "siege",
+    "air"
+   ],
+   "advice": "机械化+雷神/坦克。对地重甲和远程火力优先，小心寡妇雷、恶火和科学船的保护。"
+  },
+  {
+   "id": "Shadow Tech",
+   "race": "Terran",
+   "race_zh": "人类",
+   "zh": "暗影科技团",
+   "units": [
+    "Battlecruiser",
+    "Cyclone",
+    "Liberator",
+    "Marauder",
+    "Raven",
+    "Reaper"
+   ],
+   "tags": [
+    "air",
+    "ground",
+    "armored",
+    "caster"
+   ],
+   "advice": "解放者、飓风、铁鸦混合。对空对地都要有，优先点铁鸦，别让解放者架好。"
+  },
+  {
+   "id": "Dominion Battlegroup",
+   "race": "Terran",
+   "race_zh": "人类",
+   "zh": "帝国战斗群",
+   "units": [
+    "Banshee",
+    "Battlecruiser",
+    "Liberator",
+    "Marine",
+    "Raven",
+    "Viking"
+   ],
+   "tags": [
+    "air",
+    "caster",
+    "armored"
+   ],
+   "advice": "维京、解放者、战列巡航舰重空军。优先对空和点杀铁鸦，准备好高DPS对空。"
+  },
+  {
+   "id": "Classic Infantry",
+   "race": "Terran",
+   "race_zh": "人类",
+   "zh": "旧世步兵团",
+   "units": [
+    "Firebat",
+    "Ghost",
+    "Marine",
+    "Medic",
+    "ScienceVessel",
+    "SiegeTank"
+   ],
+   "tags": [
+    "ground",
+    "bio",
+    "caster"
+   ],
+   "advice": "生化+坦克/幽灵。AOE清步兵，防幽灵核弹/狙击；防空压力相对小。"
+  },
+  {
+   "id": "Classic Mech",
+   "race": "Terran",
+   "race_zh": "人类",
+   "zh": "旧世机械团",
+   "units": [
+    "Battlecruiser",
+    "Goliath",
+    "ScienceVessel",
+    "SiegeTank",
+    "Vulture",
+    "Wraith"
+   ],
+   "tags": [
+    "ground",
+    "mech",
+    "armored",
+    "air",
+    "caster"
+   ],
+   "advice": "歌利亚武装机器人、秃鹫、怨灵战机、战列巡航舰。混合机械化，兼顾对地重甲与对空。"
+  },
+  {
+   "id": "Ravaging Infestation",
+   "race": "Zerg",
+   "race_zh": "异虫",
+   "zh": "肆虐扩散",
+   "units": [
+    "Hydralisk",
+    "Infestor",
+    "Lurker",
+    "Ravager",
+    "Roach",
+    "Ultralisk",
+    "Zergling"
+   ],
+   "tags": [
+    "ground",
+    "armored",
+    "caster",
+    "siege"
+   ],
+   "advice": "蟑螂/刺蛇/潜伏者/雷兽。地面重甲+潜伏者AOE，带反隐/侦测，优先点感染者。"
+  },
+  {
+   "id": "Broodling Corruption",
+   "race": "Zerg",
+   "race_zh": "异虫",
+   "zh": "滋生腐化",
+   "units": [
+    "Baneling",
+    "BroodLord",
+    "Corruptor",
+    "Infestor",
+    "Mutalisk",
+    "Zergling"
+   ],
+   "tags": [
+    "air",
+    "swarm",
+    "caster"
+   ],
+   "advice": "异龙/腐化者/巢虫领主+爆虫。对空AOE清异龙，部队散开防爆虫，优先处理感染者。"
+  },
+  {
+   "id": "Explosive Threats",
+   "race": "Zerg",
+   "race_zh": "异虫",
+   "zh": "爆炸威胁",
+   "units": [
+    "Aberration",
+    "Baneling",
+    "Mutalisk",
+    "Scourge",
+    "SwarmHost",
+    "Viper",
+    "Zergling"
+   ],
+   "tags": [
+    "ground",
+    "swarm",
+    "air",
+    "siege",
+    "caster"
+   ],
+   "advice": "爆虫、爆蚊、虫群宿主、飞蛇。散兵，优先点虫群宿主/飞蛇，准备对空和清群。"
+  },
+  {
+   "id": "Invasionary Swarm",
+   "race": "Zerg",
+   "race_zh": "异虫",
+   "zh": "侵略虫群",
+   "units": [
+    "BroodQueen",
+    "Hydralisk",
+    "Lurker",
+    "Ultralisk",
+    "Zergling"
+   ],
+   "tags": [
+    "ground",
+    "armored",
+    "siege"
+   ],
+   "advice": "刺蛇/潜伏者/雷兽/虫巢女王。地面高爆发，AOE/重甲对地，别被潜伏者伏击。"
+  },
+  {
+   "id": "Devouring Scourge",
+   "race": "Zerg",
+   "race_zh": "异虫",
+   "zh": "遮天蔽日",
+   "units": [
+    "BroodQueen",
+    "Devourer",
+    "Guardian",
+    "Mutalisk",
+    "Scourge",
+    "Zergling"
+   ],
+   "tags": [
+    "air",
+    "caster",
+    "swarm"
+   ],
+   "advice": "异龙、爆蚊、守护者、吞噬者。纯空军，堆对空和AOE，优先清爆蚊。"
+  }
+ ]
+}

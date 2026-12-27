@@ -1,0 +1,4853 @@
+{
+  "compositions": {
+    "Masters and Machines": {
+      "internal": "ProtBuildGateway",
+      "tiers": {
+        "T1": {
+          "units": [
+            {
+              "unit": "Zealot",
+              "base": 1.0,
+              "random": 1.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Zealot"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T2": {
+          "units": [
+            {
+              "unit": "Stalker",
+              "base": 0.3,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Zealot",
+              "base": 0.25,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Stalker",
+            "Zealot"
+          ],
+          "base_sum": 0.55,
+          "random_sum": 0.66
+        },
+        "T3": {
+          "units": [
+            {
+              "unit": "HighTemplar",
+              "base": 0.15,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Stalker",
+              "base": 0.25,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Zealot",
+              "base": 0.25,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "HighTemplar",
+            "Stalker",
+            "Zealot"
+          ],
+          "base_sum": 0.65,
+          "random_sum": 0.5
+        },
+        "T4": {
+          "units": [
+            {
+              "unit": "HighTemplar",
+              "base": 0.15,
+              "random": 0.25,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Immortal",
+              "base": 0.2,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Stalker",
+              "base": 0.4,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "HighTemplar",
+            "Immortal",
+            "Stalker"
+          ],
+          "base_sum": 0.75,
+          "random_sum": 0.75
+        },
+        "T5": {
+          "units": [
+            {
+              "unit": "Archon",
+              "base": 0.25,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "HighTemplar",
+              "base": 0.15,
+              "random": 0.25,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Stalker",
+              "base": 0.2,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Zealot",
+              "base": 0.2,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Archon",
+            "HighTemplar",
+            "Stalker",
+            "Zealot"
+          ],
+          "base_sum": 0.8,
+          "random_sum": 1.0
+        },
+        "T6": {
+          "units": [
+            {
+              "unit": "Colossus",
+              "base": 0.5,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Archon",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Stalker",
+              "base": 0.1,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Zealot",
+              "base": 0.1,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Archon",
+            "Colossus",
+            "Stalker",
+            "Zealot"
+          ],
+          "base_sum": 0.9,
+          "random_sum": 0.5
+        },
+        "T7": {
+          "units": [
+            {
+              "unit": "Colossus",
+              "base": 0.15,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Immortal",
+              "base": 0.1,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "HighTemplar",
+              "base": 0.15,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Stalker",
+              "base": 0.1,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Zealot",
+              "base": 0.05,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Colossus",
+            "HighTemplar",
+            "Immortal",
+            "Stalker",
+            "Zealot"
+          ],
+          "base_sum": 0.55,
+          "random_sum": 1.0
+        }
+      }
+    },
+    "Towering Walkers": {
+      "internal": "ProtBuildRoboColossus",
+      "tiers": {
+        "T1": {
+          "units": [
+            {
+              "unit": "Zealot",
+              "base": 1.0,
+              "random": 1.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Zealot"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T2": {
+          "units": [
+            {
+              "unit": "Sentry",
+              "base": 0.3,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Zealot",
+              "base": 0.7,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Sentry",
+            "Zealot"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T3": {
+          "units": [
+            {
+              "unit": "Immortal",
+              "base": 0.7,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Sentry",
+              "base": 0.15,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Immortal",
+            "Sentry"
+          ],
+          "base_sum": 0.85,
+          "random_sum": 1.0
+        },
+        "T4": {
+          "units": [
+            {
+              "unit": "Immortal",
+              "base": 0.2,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Scout",
+              "base": 0.2,
+              "random": 0.15,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Zealot",
+              "base": 0.2,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Immortal",
+            "Scout",
+            "Zealot"
+          ],
+          "base_sum": 0.6,
+          "random_sum": 0.81
+        },
+        "T5": {
+          "units": [
+            {
+              "unit": "Colossus",
+              "base": 0.4,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Scout",
+              "base": 0.2,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Sentry",
+              "base": 0.15,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Zealot",
+              "base": 0.0,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Colossus",
+            "Scout",
+            "Sentry",
+            "Zealot"
+          ],
+          "base_sum": 0.75,
+          "random_sum": 1.0
+        },
+        "T6": {
+          "units": [
+            {
+              "unit": "Colossus",
+              "base": 0.4,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Scout",
+              "base": 0.2,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Zealot",
+              "base": 0.1,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Colossus",
+            "Scout",
+            "Zealot"
+          ],
+          "base_sum": 0.7,
+          "random_sum": 0.99
+        },
+        "T7": {
+          "units": [
+            {
+              "unit": "Colossus",
+              "base": 0.3,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Immortal",
+              "base": 0.2,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Sentry",
+              "base": 0.1,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Zealot",
+              "base": 0.0,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Colossus",
+            "Immortal",
+            "Sentry",
+            "Zealot"
+          ],
+          "base_sum": 0.6,
+          "random_sum": 0.99
+        }
+      }
+    },
+    "Disruptive Artillery": {
+      "internal": "ProtBuildRoboReaver",
+      "tiers": {
+        "T1": {
+          "units": [
+            {
+              "unit": "Adept",
+              "base": 1.0,
+              "random": 1.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Adept"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T2": {
+          "units": [
+            {
+              "unit": "Sentry",
+              "base": 0.3,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Adept",
+              "base": 0.7,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Adept",
+            "Sentry"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T3": {
+          "units": [
+            {
+              "unit": "Immortal",
+              "base": 0.7,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Adept",
+              "base": 0.3,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Adept",
+            "Immortal"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T4": {
+          "units": [
+            {
+              "unit": "Immortal",
+              "base": 0.2,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Scout",
+              "base": 0.2,
+              "random": 0.15,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Adept",
+              "base": 0.2,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Adept",
+            "Immortal",
+            "Scout"
+          ],
+          "base_sum": 0.6,
+          "random_sum": 0.81
+        },
+        "T5": {
+          "units": [
+            {
+              "unit": "Disruptor",
+              "base": 0.25,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Reaver",
+              "base": 0.4,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Sentry",
+              "base": 0.2,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Adept",
+              "base": 0.15,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Adept",
+            "Disruptor",
+            "Reaver",
+            "Sentry"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T6": {
+          "units": [
+            {
+              "unit": "Disruptor",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Reaver",
+              "base": 0.4,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Scout",
+              "base": 0.2,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Adept",
+              "base": 0.1,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Adept",
+            "Disruptor",
+            "Reaver",
+            "Scout"
+          ],
+          "base_sum": 0.9,
+          "random_sum": 0.99
+        },
+        "T7": {
+          "units": [
+            {
+              "unit": "Disruptor",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Reaver",
+              "base": 0.3,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Immortal",
+              "base": 0.2,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Sentry",
+              "base": 0.1,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Disruptor",
+            "Immortal",
+            "Reaver",
+            "Sentry"
+          ],
+          "base_sum": 0.8,
+          "random_sum": 0.99
+        }
+      }
+    },
+    "Hope of the Khalai": {
+      "internal": "ProtBuildSkytossCarrier",
+      "tiers": {
+        "T1": {
+          "units": [
+            {
+              "unit": "Zealot",
+              "base": 1.0,
+              "random": 1.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Zealot"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T2": {
+          "units": [
+            {
+              "unit": "Scout",
+              "base": 0.4,
+              "random": 0.6,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Zealot",
+              "base": 0.3,
+              "random": 0.4,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Scout",
+            "Zealot"
+          ],
+          "base_sum": 0.7,
+          "random_sum": 1.0
+        },
+        "T3": {
+          "units": [
+            {
+              "unit": "Scout",
+              "base": 0.3,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Stalker",
+              "base": 0.3,
+              "random": 0.3,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Scout",
+            "Stalker"
+          ],
+          "base_sum": 0.6,
+          "random_sum": 0.8
+        },
+        "T4": {
+          "units": [
+            {
+              "unit": "Scout",
+              "base": 0.4,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Oracle",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Zealot",
+              "base": 0.2,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Oracle",
+            "Scout",
+            "Zealot"
+          ],
+          "base_sum": 0.7,
+          "random_sum": 0.75
+        },
+        "T5": {
+          "units": [
+            {
+              "unit": "VoidRay",
+              "base": 0.5,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Zealot",
+              "base": 0.2,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "VoidRay",
+            "Zealot"
+          ],
+          "base_sum": 0.7,
+          "random_sum": 1.0
+        },
+        "T6": {
+          "units": [
+            {
+              "unit": "Carrier",
+              "base": 0.4,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Oracle",
+              "base": 0.2,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Zealot",
+              "base": 0.1,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Carrier",
+            "Oracle",
+            "Zealot"
+          ],
+          "base_sum": 0.7,
+          "random_sum": 0.83
+        },
+        "T7": {
+          "units": [
+            {
+              "unit": "Carrier",
+              "base": 0.3,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "VoidRay",
+              "base": 0.3,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Oracle",
+              "base": 0.1,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Zealot",
+              "base": 0.1,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Carrier",
+            "Oracle",
+            "VoidRay",
+            "Zealot"
+          ],
+          "base_sum": 0.8,
+          "random_sum": 0.99
+        }
+      }
+    },
+    "Siege of Storms": {
+      "internal": "ProtBuildSkytossTempest",
+      "tiers": {
+        "T1": {
+          "units": [
+            {
+              "unit": "Adept",
+              "base": 1.0,
+              "random": 1.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Adept"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T2": {
+          "units": [
+            {
+              "unit": "Phoenix",
+              "base": 0.2,
+              "random": 0.6,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Adept",
+              "base": 0.3,
+              "random": 0.4,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Adept",
+            "Phoenix"
+          ],
+          "base_sum": 0.5,
+          "random_sum": 1.0
+        },
+        "T3": {
+          "units": [
+            {
+              "unit": "Phoenix",
+              "base": 0.3,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Adept",
+              "base": 0.1,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Adept",
+            "Phoenix"
+          ],
+          "base_sum": 0.4,
+          "random_sum": 0.75
+        },
+        "T4": {
+          "units": [
+            {
+              "unit": "Phoenix",
+              "base": 0.3,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Oracle",
+              "base": 0.3,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Stalker",
+              "base": 0.2,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Oracle",
+            "Phoenix",
+            "Stalker"
+          ],
+          "base_sum": 0.8,
+          "random_sum": 0.66
+        },
+        "T5": {
+          "units": [
+            {
+              "unit": "VoidRay",
+              "base": 0.4,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Adept",
+              "base": 0.2,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Adept",
+            "VoidRay"
+          ],
+          "base_sum": 0.6,
+          "random_sum": 1.0
+        },
+        "T6": {
+          "units": [
+            {
+              "unit": "Tempest",
+              "base": 0.4,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Oracle",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Adept",
+              "base": 0.2,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Adept",
+            "Oracle",
+            "Tempest"
+          ],
+          "base_sum": 0.7,
+          "random_sum": 0.66
+        },
+        "T7": {
+          "units": [
+            {
+              "unit": "Tempest",
+              "base": 0.3,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "VoidRay",
+              "base": 0.2,
+              "random": 0.2,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Oracle",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Adept",
+              "base": 0.1,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Adept",
+            "Oracle",
+            "Tempest",
+            "VoidRay"
+          ],
+          "base_sum": 0.7,
+          "random_sum": 0.7
+        }
+      }
+    },
+    "Shadow Disruption": {
+      "internal": "ProtBuildTechy",
+      "tiers": {
+        "T1": {
+          "units": [
+            {
+              "unit": "Adept",
+              "base": 1.0,
+              "random": 1.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Adept"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T2": {
+          "units": [
+            {
+              "unit": "Stalker",
+              "base": 0.5,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Adept",
+              "base": 0.25,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Adept",
+            "Stalker"
+          ],
+          "base_sum": 0.75,
+          "random_sum": 0.66
+        },
+        "T3": {
+          "units": [
+            {
+              "unit": "Sentry",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Stalker",
+              "base": 0.33,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Adept",
+              "base": 0.33,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Adept",
+            "Sentry",
+            "Stalker"
+          ],
+          "base_sum": 0.86,
+          "random_sum": 0.5
+        },
+        "T4": {
+          "units": [
+            {
+              "unit": "DarkTemplar",
+              "base": 0.3,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Stalker",
+              "base": 0.2,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Adept",
+              "base": 0.3,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Sentry",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Adept",
+            "DarkTemplar",
+            "Sentry",
+            "Stalker"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 0.5
+        },
+        "T5": {
+          "units": [
+            {
+              "unit": "Phoenix",
+              "base": 0.2,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "DarkTemplar",
+              "base": 0.2,
+              "random": 0.25,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Adept",
+              "base": 0.2,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Sentry",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Adept",
+            "DarkTemplar",
+            "Phoenix",
+            "Sentry"
+          ],
+          "base_sum": 0.7,
+          "random_sum": 0.75
+        },
+        "T6": {
+          "units": [
+            {
+              "unit": "Disruptor",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "DarkTemplar",
+              "base": 0.3,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Stalker",
+              "base": 0.2,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Adept",
+              "base": 0.2,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Sentry",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Adept",
+            "DarkTemplar",
+            "Disruptor",
+            "Sentry",
+            "Stalker"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 0.5
+        },
+        "T7": {
+          "units": [
+            {
+              "unit": "Disruptor",
+              "base": 0.4,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "DarkTemplar",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Phoenix",
+              "base": 0.2,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Adept",
+              "base": 0.1,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Sentry",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Adept",
+            "DarkTemplar",
+            "Disruptor",
+            "Phoenix",
+            "Sentry"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 0.5
+        }
+      }
+    },
+    "Vanguard of Aiur": {
+      "internal": "ProtBuildGroundClassic",
+      "tiers": {
+        "T1": {
+          "units": [
+            {
+              "unit": "Zealot",
+              "base": 1.0,
+              "random": 1.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Zealot"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T2": {
+          "units": [
+            {
+              "unit": "Zealot",
+              "base": 0.4,
+              "random": 0.4,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Dragoon",
+              "base": 0.5998,
+              "random": 0.5998,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Dragoon",
+            "Zealot"
+          ],
+          "base_sum": 0.9998,
+          "random_sum": 0.9998
+        },
+        "T3": {
+          "units": [
+            {
+              "unit": "Zealot",
+              "base": 0.4,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Dragoon",
+              "base": 0.4,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "HighTemplar",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Dragoon",
+            "HighTemplar",
+            "Zealot"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T4": {
+          "units": [
+            {
+              "unit": "Dragoon",
+              "base": 0.75,
+              "random": 0.75,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Reaver",
+              "base": 0.25,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Dragoon",
+            "Reaver"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T5": {
+          "units": [
+            {
+              "unit": "Zealot",
+              "base": 0.2,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "HighTemplar",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Archon",
+              "base": 0.4,
+              "random": 0.75,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Reaver",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Archon",
+            "HighTemplar",
+            "Reaver",
+            "Zealot"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T6": {
+          "units": [
+            {
+              "unit": "Zealot",
+              "base": 0.4,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Dragoon",
+              "base": 0.4,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "HighTemplar",
+              "base": 0.0998,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "ArbiterMP",
+              "base": 0.0998,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "ArbiterMP",
+            "Dragoon",
+            "HighTemplar",
+            "Zealot"
+          ],
+          "base_sum": 0.9996,
+          "random_sum": 1.0
+        },
+        "T7": {
+          "units": [
+            {
+              "unit": "Zealot",
+              "base": 0.15,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Dragoon",
+              "base": 0.15,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "HighTemplar",
+              "base": 0.15,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Archon",
+              "base": 0.25,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Reaver",
+              "base": 0.2,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "ArbiterMP",
+              "base": 0.0998,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "ArbiterMP",
+            "Archon",
+            "Dragoon",
+            "HighTemplar",
+            "Reaver",
+            "Zealot"
+          ],
+          "base_sum": 0.9998,
+          "random_sum": 1.0
+        }
+      }
+    },
+    "Fleet of the Matriarch": {
+      "internal": "ProtBuildAirClassic",
+      "tiers": {
+        "T1": {
+          "units": [
+            {
+              "unit": "Zealot",
+              "base": 1.0,
+              "random": 1.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Zealot"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T2": {
+          "units": [
+            {
+              "unit": "Zealot",
+              "base": 0.4,
+              "random": 0.4,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Scout",
+              "base": 0.5998,
+              "random": 0.5998,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Scout",
+            "Zealot"
+          ],
+          "base_sum": 0.9998,
+          "random_sum": 0.9998
+        },
+        "T3": {
+          "units": [
+            {
+              "unit": "Zealot",
+              "base": 0.2,
+              "random": 0.2998,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Scout",
+              "base": 0.5,
+              "random": 0.7,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "CorsairMP",
+              "base": 0.2998,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "CorsairMP",
+            "Scout",
+            "Zealot"
+          ],
+          "base_sum": 0.9998,
+          "random_sum": 0.9998
+        },
+        "T4": {
+          "units": [
+            {
+              "unit": "Scout",
+              "base": 0.7,
+              "random": 0.7,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "CorsairMP",
+              "base": 0.2998,
+              "random": 0.2998,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "CorsairMP",
+            "Scout"
+          ],
+          "base_sum": 0.9998,
+          "random_sum": 0.9998
+        },
+        "T5": {
+          "units": [
+            {
+              "unit": "Scout",
+              "base": 0.5,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Carrier",
+              "base": 0.5,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Carrier",
+            "Scout"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T6": {
+          "units": [
+            {
+              "unit": "Scout",
+              "base": 0.4,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Carrier",
+              "base": 0.4,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "ArbiterMP",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "ArbiterMP",
+            "Carrier",
+            "Scout"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T7": {
+          "units": [
+            {
+              "unit": "Scout",
+              "base": 0.2,
+              "random": 0.2,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "CorsairMP",
+              "base": 0.2998,
+              "random": 0.2998,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Carrier",
+              "base": 0.4,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "ArbiterMP",
+              "base": 0.0998,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "ArbiterMP",
+            "Carrier",
+            "CorsairMP",
+            "Scout"
+          ],
+          "base_sum": 0.9996,
+          "random_sum": 0.9998
+        }
+      }
+    },
+    "Raiding Party": {
+      "internal": "TerrBuildBioMechStar",
+      "tiers": {
+        "T1": {
+          "units": [
+            {
+              "unit": "Marine",
+              "base": 0.5,
+              "random": 1.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Medic",
+              "base": 0.5,
+              "random": 0.0,
+              "min_difficulty": 4,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Marine",
+            "Medic"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T2": {
+          "units": [
+            {
+              "unit": "Marine",
+              "base": 0.33,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Marauder",
+              "base": 0.33,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Medic",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Marauder",
+            "Marine",
+            "Medic"
+          ],
+          "base_sum": 0.86,
+          "random_sum": 1.0
+        },
+        "T3": {
+          "units": [
+            {
+              "unit": "Marauder",
+              "base": 0.33,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Firebat",
+              "base": 0.33,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Medic",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Firebat",
+            "Marauder",
+            "Medic"
+          ],
+          "base_sum": 0.86,
+          "random_sum": 1.0
+        },
+        "T4": {
+          "units": [
+            {
+              "unit": "SiegeTank",
+              "base": 0.25,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Ghost",
+              "base": 0.25,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Medivac",
+              "base": 0.25,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Marine",
+              "base": 0.25,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Ghost",
+            "Marine",
+            "Medivac",
+            "SiegeTank"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 0.66
+        },
+        "T5": {
+          "units": [
+            {
+              "unit": "SiegeTank",
+              "base": 0.3,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Medivac",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Marauder",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Marine",
+              "base": 0.3,
+              "random": 1.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Marauder",
+            "Marine",
+            "Medivac",
+            "SiegeTank"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T6": {
+          "units": [
+            {
+              "unit": "ScienceVessel",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "SiegeTank",
+              "base": 0.3,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Ghost",
+              "base": 0.2,
+              "random": 0.5,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Marauder",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Marine",
+              "base": 0.2,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Ghost",
+            "Marauder",
+            "Marine",
+            "ScienceVessel",
+            "SiegeTank"
+          ],
+          "base_sum": 0.9,
+          "random_sum": 1.0
+        },
+        "T7": {
+          "units": [
+            {
+              "unit": "Battlecruiser",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "ScienceVessel",
+              "base": 0.15,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "SiegeTank",
+              "base": 0.2,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Ghost",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Marine",
+              "base": 0.2,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Battlecruiser",
+            "Ghost",
+            "Marine",
+            "ScienceVessel",
+            "SiegeTank"
+          ],
+          "base_sum": 0.75,
+          "random_sum": 0.66
+        }
+      }
+    },
+    "Machines of War": {
+      "internal": "TerrBuildMechStarport",
+      "tiers": {
+        "T1": {
+          "units": [
+            {
+              "unit": "Hellion",
+              "base": 1.0,
+              "random": 1.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Hellion"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T2": {
+          "units": [
+            {
+              "unit": "Goliath",
+              "base": 0.5,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": "WarHound",
+              "alternate_chance": 0.5
+            },
+            {
+              "unit": "Hellion",
+              "base": 0.5,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Goliath",
+            "Hellion",
+            "WarHound"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T3": {
+          "units": [
+            {
+              "unit": "SiegeTank",
+              "base": 0.5,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Goliath",
+              "base": 0.3,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": "WarHound",
+              "alternate_chance": 0.5
+            },
+            {
+              "unit": "HellionTank",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Goliath",
+            "HellionTank",
+            "SiegeTank",
+            "WarHound"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T4": {
+          "units": [
+            {
+              "unit": "SiegeTank",
+              "base": 0.4,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Goliath",
+              "base": 0.3,
+              "random": 0.2,
+              "min_difficulty": 1,
+              "alternate": "WarHound",
+              "alternate_chance": 0.5
+            },
+            {
+              "unit": "HellionTank",
+              "base": 0.2,
+              "random": 0.4,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "WidowMine",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Goliath",
+            "HellionTank",
+            "SiegeTank",
+            "WarHound",
+            "WidowMine"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 0.6
+        },
+        "T5": {
+          "units": [
+            {
+              "unit": "SiegeTank",
+              "base": 0.4,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Goliath",
+              "base": 0.3,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": "WarHound",
+              "alternate_chance": 0.5
+            },
+            {
+              "unit": "ScienceVessel",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "WidowMine",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Goliath",
+            "ScienceVessel",
+            "SiegeTank",
+            "WarHound",
+            "WidowMine"
+          ],
+          "base_sum": 0.9,
+          "random_sum": 0.75
+        },
+        "T6": {
+          "units": [
+            {
+              "unit": "Thor",
+              "base": 0.3,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Goliath",
+              "base": 0.3,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": "WarHound",
+              "alternate_chance": 0.5
+            },
+            {
+              "unit": "ScienceVessel",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "WidowMine",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Goliath",
+            "ScienceVessel",
+            "Thor",
+            "WarHound",
+            "WidowMine"
+          ],
+          "base_sum": 0.8,
+          "random_sum": 0.66
+        },
+        "T7": {
+          "units": [
+            {
+              "unit": "Thor",
+              "base": 0.3,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "SiegeTank",
+              "base": 0.3,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "ScienceVessel",
+              "base": 0.15,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "ScienceVessel",
+            "SiegeTank",
+            "Thor"
+          ],
+          "base_sum": 0.75,
+          "random_sum": 0.66
+        }
+      }
+    },
+    "Shadow Tech": {
+      "internal": "TerrBuildShadowTech",
+      "tiers": {
+        "T1": {
+          "units": [
+            {
+              "unit": "Reaper",
+              "base": 1.0,
+              "random": 1.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Reaper"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T2": {
+          "units": [
+            {
+              "unit": "Reaper",
+              "base": 1.0,
+              "random": 1.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Marauder",
+              "base": 0.0,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Marauder",
+            "Reaper"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T3": {
+          "units": [
+            {
+              "unit": "Liberator",
+              "base": 0.2,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Marauder",
+              "base": 0.2,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Reaper",
+              "base": 0.2,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Liberator",
+            "Marauder",
+            "Reaper"
+          ],
+          "base_sum": 0.6,
+          "random_sum": 0.99
+        },
+        "T4": {
+          "units": [
+            {
+              "unit": "Liberator",
+              "base": 0.2,
+              "random": 0.2,
+              "min_difficulty": 1,
+              "alternate": "Cyclone",
+              "alternate_chance": 0.5
+            },
+            {
+              "unit": "Marauder",
+              "base": 0.2,
+              "random": 0.2,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Reaper",
+              "base": 0.2,
+              "random": 0.2,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Cyclone",
+            "Liberator",
+            "Marauder",
+            "Reaper"
+          ],
+          "base_sum": 0.6,
+          "random_sum": 0.6
+        },
+        "T5": {
+          "units": [
+            {
+              "unit": "Cyclone",
+              "base": 0.2,
+              "random": 0.2,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Marauder",
+              "base": 0.2,
+              "random": 0.2,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Liberator",
+              "base": 0.2,
+              "random": 0.2,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Raven",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Cyclone",
+            "Liberator",
+            "Marauder",
+            "Raven"
+          ],
+          "base_sum": 0.7,
+          "random_sum": 0.6
+        },
+        "T6": {
+          "units": [
+            {
+              "unit": "Battlecruiser",
+              "base": 0.2,
+              "random": 0.2,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Cyclone",
+              "base": 0.2,
+              "random": 0.2,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Marauder",
+              "base": 0.2,
+              "random": 0.2,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Raven",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Battlecruiser",
+            "Cyclone",
+            "Marauder",
+            "Raven"
+          ],
+          "base_sum": 0.7,
+          "random_sum": 0.6
+        },
+        "T7": {
+          "units": [
+            {
+              "unit": "Battlecruiser",
+              "base": 0.2,
+              "random": 0.2,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Cyclone",
+              "base": 0.2,
+              "random": 0.2,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Liberator",
+              "base": 0.2,
+              "random": 0.2,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Marauder",
+              "base": 0.2,
+              "random": 0.2,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Raven",
+              "base": 0.15,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Battlecruiser",
+            "Cyclone",
+            "Liberator",
+            "Marauder",
+            "Raven"
+          ],
+          "base_sum": 0.95,
+          "random_sum": 0.8
+        }
+      }
+    },
+    "Dominion Battlegroup": {
+      "internal": "TerrBuildSkyTerran",
+      "tiers": {
+        "T1": {
+          "units": [
+            {
+              "unit": "VikingFighter",
+              "base": 1.0,
+              "random": 1.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "VikingFighter"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T2": {
+          "units": [
+            {
+              "unit": "VikingFighter",
+              "base": 0.7,
+              "random": 1.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Banshee",
+              "base": 0.3,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Banshee",
+            "VikingFighter"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T3": {
+          "units": [
+            {
+              "unit": "VikingFighter",
+              "base": 0.7,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": "Banshee",
+              "alternate_chance": 0.5
+            },
+            {
+              "unit": "Marine",
+              "base": 0.3,
+              "random": 1.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Banshee",
+            "Marine",
+            "VikingFighter"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T4": {
+          "units": [
+            {
+              "unit": "Banshee",
+              "base": 0.3,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": "Liberator",
+              "alternate_chance": 0.5
+            },
+            {
+              "unit": "VikingFighter",
+              "base": 0.3,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Marine",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Banshee",
+              "base": 0.0,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Banshee",
+            "Liberator",
+            "Marine",
+            "VikingFighter"
+          ],
+          "base_sum": 0.7,
+          "random_sum": 0.66
+        },
+        "T5": {
+          "units": [
+            {
+              "unit": "Liberator",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Banshee",
+              "base": 0.2,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "VikingFighter",
+              "base": 0.2,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Raven",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Banshee",
+            "Liberator",
+            "Raven",
+            "VikingFighter"
+          ],
+          "base_sum": 0.7,
+          "random_sum": 0.66
+        },
+        "T6": {
+          "units": [
+            {
+              "unit": "Battlecruiser",
+              "base": 0.3,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Liberator",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Banshee",
+              "base": 0.2,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": "VikingFighter",
+              "alternate_chance": 0.5
+            },
+            {
+              "unit": "Raven",
+              "base": 0.15,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Marine",
+              "base": 0.0,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Banshee",
+            "Battlecruiser",
+            "Liberator",
+            "Marine",
+            "Raven",
+            "VikingFighter"
+          ],
+          "base_sum": 0.85,
+          "random_sum": 0.99
+        },
+        "T7": {
+          "units": [
+            {
+              "unit": "Battlecruiser",
+              "base": 0.4,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Banshee",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": "Liberator",
+              "alternate_chance": 0.5
+            },
+            {
+              "unit": "VikingFighter",
+              "base": 0.2,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Raven",
+              "base": 0.15,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Banshee",
+            "Battlecruiser",
+            "Liberator",
+            "Raven",
+            "VikingFighter"
+          ],
+          "base_sum": 0.95,
+          "random_sum": 0.66
+        }
+      }
+    },
+    "Classic Infantry": {
+      "internal": "TerrBuildBioClassic",
+      "tiers": {
+        "T1": {
+          "units": [
+            {
+              "unit": "Marine",
+              "base": 1.0,
+              "random": 1.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Marine"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T2": {
+          "units": [
+            {
+              "unit": "Marine",
+              "base": 0.5,
+              "random": 1.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Medic",
+              "base": 0.5,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Marine",
+            "Medic"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T3": {
+          "units": [
+            {
+              "unit": "Marine",
+              "base": 0.2998,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Firebat",
+              "base": 0.2998,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Medic",
+              "base": 0.4,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Firebat",
+            "Marine",
+            "Medic"
+          ],
+          "base_sum": 0.9996,
+          "random_sum": 1.0
+        },
+        "T4": {
+          "units": [
+            {
+              "unit": "Marine",
+              "base": 0.3298,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Medic",
+              "base": 0.3298,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "SiegeTank",
+              "base": 0.3298,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Marine",
+            "Medic",
+            "SiegeTank"
+          ],
+          "base_sum": 0.9894,
+          "random_sum": 1.0
+        },
+        "T5": {
+          "units": [
+            {
+              "unit": "Marine",
+              "base": 0.25,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Medic",
+              "base": 0.25,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "SiegeTank",
+              "base": 0.25,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Ghost",
+              "base": 0.25,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Ghost",
+            "Marine",
+            "Medic",
+            "SiegeTank"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T6": {
+          "units": [
+            {
+              "unit": "Marine",
+              "base": 0.2,
+              "random": 0.3298,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Firebat",
+              "base": 0.2,
+              "random": 0.3298,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Medic",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "SiegeTank",
+              "base": 0.2,
+              "random": 0.3298,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "ScienceVessel",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Firebat",
+            "Marine",
+            "Medic",
+            "ScienceVessel",
+            "SiegeTank"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 0.9894
+        },
+        "T7": {
+          "units": [
+            {
+              "unit": "Marine",
+              "base": 0.2,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Medic",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "SiegeTank",
+              "base": 0.2,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Ghost",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "ScienceVessel",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Ghost",
+            "Marine",
+            "Medic",
+            "ScienceVessel",
+            "SiegeTank"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        }
+      }
+    },
+    "Classic Mech": {
+      "internal": "TerrBuildMechClassic",
+      "tiers": {
+        "T1": {
+          "units": [
+            {
+              "unit": "Vulture",
+              "base": 1.0,
+              "random": 1.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Vulture"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T2": {
+          "units": [
+            {
+              "unit": "Vulture",
+              "base": 0.2998,
+              "random": 0.2998,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Goliath",
+              "base": 0.7,
+              "random": 0.7,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Goliath",
+            "Vulture"
+          ],
+          "base_sum": 0.9998,
+          "random_sum": 0.9998
+        },
+        "T3": {
+          "units": [
+            {
+              "unit": "Vulture",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Goliath",
+              "base": 0.4,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Wraith",
+              "base": 0.4,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Goliath",
+            "Vulture",
+            "Wraith"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T4": {
+          "units": [
+            {
+              "unit": "Vulture",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Goliath",
+              "base": 0.2,
+              "random": 0.3298,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Wraith",
+              "base": 0.2,
+              "random": 0.3298,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "SiegeTank",
+              "base": 0.4,
+              "random": 0.3298,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Goliath",
+            "SiegeTank",
+            "Vulture",
+            "Wraith"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 0.9894
+        },
+        "T5": {
+          "units": [
+            {
+              "unit": "Vulture",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Goliath",
+              "base": 0.2,
+              "random": 0.3298,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "SiegeTank",
+              "base": 0.2998,
+              "random": 0.3298,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Battlecruiser",
+              "base": 0.2998,
+              "random": 0.3298,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Battlecruiser",
+            "Goliath",
+            "SiegeTank",
+            "Vulture"
+          ],
+          "base_sum": 0.9996,
+          "random_sum": 0.9894
+        },
+        "T6": {
+          "units": [
+            {
+              "unit": "Goliath",
+              "base": 0.3298,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Battlecruiser",
+              "base": 0.3298,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "ScienceVessel",
+              "base": 0.3298,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Battlecruiser",
+            "Goliath",
+            "ScienceVessel"
+          ],
+          "base_sum": 0.9894,
+          "random_sum": 1.0
+        },
+        "T7": {
+          "units": [
+            {
+              "unit": "Goliath",
+              "base": 0.25,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "SiegeTank",
+              "base": 0.25,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Battlecruiser",
+              "base": 0.25,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "ScienceVessel",
+              "base": 0.25,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Battlecruiser",
+            "Goliath",
+            "ScienceVessel",
+            "SiegeTank"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        }
+      }
+    },
+    "Ravaging Infestation": {
+      "internal": "ZergBuildGround",
+      "tiers": {
+        "T1": {
+          "units": [
+            {
+              "unit": "Roach",
+              "base": 1.0,
+              "random": 1.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Roach"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T2": {
+          "units": [
+            {
+              "unit": "Roach",
+              "base": 0.6,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Zergling",
+              "base": 0.2,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Roach",
+            "Zergling"
+          ],
+          "base_sum": 0.8,
+          "random_sum": 1.0
+        },
+        "T3": {
+          "units": [
+            {
+              "unit": "Hydralisk",
+              "base": 0.4,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Roach",
+              "base": 0.3,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Hydralisk",
+            "Roach"
+          ],
+          "base_sum": 0.7,
+          "random_sum": 0.66
+        },
+        "T4": {
+          "units": [
+            {
+              "unit": "LurkerMP",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Hydralisk",
+              "base": 0.1,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Roach",
+              "base": 0.2,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Ravager",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Hydralisk",
+            "LurkerMP",
+            "Ravager",
+            "Roach"
+          ],
+          "base_sum": 0.7,
+          "random_sum": 0.5
+        },
+        "T5": {
+          "units": [
+            {
+              "unit": "LurkerMP",
+              "base": 0.3,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Infestor",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Hydralisk",
+              "base": 0.2,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Roach",
+              "base": 0.1,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Hydralisk",
+            "Infestor",
+            "LurkerMP",
+            "Roach"
+          ],
+          "base_sum": 0.7,
+          "random_sum": 0.5
+        },
+        "T6": {
+          "units": [
+            {
+              "unit": "Ultralisk",
+              "base": 0.2,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Infestor",
+              "base": 0.15,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Hydralisk",
+              "base": 0.3,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Ravager",
+              "base": 0.1,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Roach",
+              "base": 0.0,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Hydralisk",
+            "Infestor",
+            "Ravager",
+            "Roach",
+            "Ultralisk"
+          ],
+          "base_sum": 0.75,
+          "random_sum": 1.25
+        },
+        "T7": {
+          "units": [
+            {
+              "unit": "Ultralisk",
+              "base": 0.2,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Infestor",
+              "base": 0.15,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Ravager",
+              "base": 0.15,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Hydralisk",
+              "base": 0.2,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Roach",
+              "base": 0.0,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Hydralisk",
+            "Infestor",
+            "Ravager",
+            "Roach",
+            "Ultralisk"
+          ],
+          "base_sum": 0.7,
+          "random_sum": 1.0
+        }
+      }
+    },
+    "Broodling Corruption": {
+      "internal": "ZergBuildMutaLing",
+      "tiers": {
+        "T1": {
+          "units": [
+            {
+              "unit": "Zergling",
+              "base": 1.0,
+              "random": 1.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Zergling"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T2": {
+          "units": [
+            {
+              "unit": "Mutalisk",
+              "base": 0.25,
+              "random": 1.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Zergling",
+              "base": 0.75,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Mutalisk",
+            "Zergling"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T3": {
+          "units": [
+            {
+              "unit": "Mutalisk",
+              "base": 0.3,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Zergling",
+              "base": 0.3,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Baneling",
+              "base": 0.3,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Baneling",
+            "Mutalisk",
+            "Zergling"
+          ],
+          "base_sum": 0.9,
+          "random_sum": 1.0
+        },
+        "T4": {
+          "units": [
+            {
+              "unit": "Infestor",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Mutalisk",
+              "base": 0.4,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Zergling",
+              "base": 0.2,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Infestor",
+            "Mutalisk",
+            "Zergling"
+          ],
+          "base_sum": 0.7,
+          "random_sum": 1.0
+        },
+        "T5": {
+          "units": [
+            {
+              "unit": "Corruptor",
+              "base": 0.25,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Infestor",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Mutalisk",
+              "base": 0.4,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Zergling",
+              "base": 0.1,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Corruptor",
+            "Infestor",
+            "Mutalisk",
+            "Zergling"
+          ],
+          "base_sum": 0.85,
+          "random_sum": 0.75
+        },
+        "T6": {
+          "units": [
+            {
+              "unit": "BroodLord",
+              "base": 0.2,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Infestor",
+              "base": 0.15,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Mutalisk",
+              "base": 0.2,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Zergling",
+              "base": 0.1,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "BroodLord",
+            "Infestor",
+            "Mutalisk",
+            "Zergling"
+          ],
+          "base_sum": 0.65,
+          "random_sum": 0.99
+        },
+        "T7": {
+          "units": [
+            {
+              "unit": "BroodLord",
+              "base": 0.3,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Corruptor",
+              "base": 0.1,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Infestor",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Mutalisk",
+              "base": 0.2,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "BroodLord",
+            "Corruptor",
+            "Infestor",
+            "Mutalisk"
+          ],
+          "base_sum": 0.8,
+          "random_sum": 0.99
+        }
+      }
+    },
+    "Explosive Threats": {
+      "internal": "ZergBuildSwarmy",
+      "tiers": {
+        "T1": {
+          "units": [
+            {
+              "unit": "Zergling",
+              "base": 1.0,
+              "random": 1.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Zergling"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T2": {
+          "units": [
+            {
+              "unit": "Zergling",
+              "base": 0.5,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Baneling",
+              "base": 0.25,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Baneling",
+            "Zergling"
+          ],
+          "base_sum": 0.75,
+          "random_sum": 0.66
+        },
+        "T3": {
+          "units": [
+            {
+              "unit": "InfestedAbomination",
+              "base": 0.3,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Zergling",
+              "base": 0.2,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Scourge",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Viper",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Mutalisk",
+              "base": 0.1,
+              "random": 0.33,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "InfestedAbomination",
+            "Mutalisk",
+            "Scourge",
+            "Viper",
+            "Zergling"
+          ],
+          "base_sum": 0.8,
+          "random_sum": 0.99
+        },
+        "T4": {
+          "units": [
+            {
+              "unit": "SwarmHostMP",
+              "base": 0.3,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "InfestedAbomination",
+              "base": 0.2,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Zergling",
+              "base": 0.1,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Scourge",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Mutalisk",
+              "base": 0.1,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "InfestedAbomination",
+            "Mutalisk",
+            "Scourge",
+            "SwarmHostMP",
+            "Zergling"
+          ],
+          "base_sum": 0.8,
+          "random_sum": 1.0
+        },
+        "T5": {
+          "units": [
+            {
+              "unit": "Viper",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "InfestedAbomination",
+              "base": 0.3,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Baneling",
+              "base": 0.1,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Zergling",
+              "base": 0.1,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Scourge",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Mutalisk",
+              "base": 0.1,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Baneling",
+            "InfestedAbomination",
+            "Mutalisk",
+            "Scourge",
+            "Viper",
+            "Zergling"
+          ],
+          "base_sum": 0.9,
+          "random_sum": 1.0
+        },
+        "T6": {
+          "units": [
+            {
+              "unit": "SwarmHostMP",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Viper",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Baneling",
+              "base": 0.2,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Zergling",
+              "base": 0.2,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Scourge",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Mutalisk",
+              "base": 0.1,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Baneling",
+            "Mutalisk",
+            "Scourge",
+            "SwarmHostMP",
+            "Viper",
+            "Zergling"
+          ],
+          "base_sum": 0.9,
+          "random_sum": 0.75
+        },
+        "T7": {
+          "units": [
+            {
+              "unit": "SwarmHostMP",
+              "base": 0.2,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Viper",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "InfestedAbomination",
+              "base": 0.2,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Baneling",
+              "base": 0.1,
+              "random": 0.1,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Scourge",
+              "base": 0.1,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Mutalisk",
+              "base": 0.1,
+              "random": 0.25,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Baneling",
+            "InfestedAbomination",
+            "Mutalisk",
+            "Scourge",
+            "SwarmHostMP",
+            "Viper"
+          ],
+          "base_sum": 0.9,
+          "random_sum": 0.85
+        }
+      }
+    },
+    "Invasionary Swarm": {
+      "internal": "ZergBuildGroundClassic",
+      "tiers": {
+        "T1": {
+          "units": [
+            {
+              "unit": "Zergling",
+              "base": 1.0,
+              "random": 1.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Zergling"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T2": {
+          "units": [
+            {
+              "unit": "Zergling",
+              "base": 0.5,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Hydralisk",
+              "base": 0.5,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Hydralisk",
+            "Zergling"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T3": {
+          "units": [
+            {
+              "unit": "Zergling",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Hydralisk",
+              "base": 0.5,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "LurkerMP",
+              "base": 0.2998,
+              "random": 0.5,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Hydralisk",
+            "LurkerMP",
+            "Zergling"
+          ],
+          "base_sum": 0.9998,
+          "random_sum": 1.0
+        },
+        "T4": {
+          "units": [
+            {
+              "unit": "Hydralisk",
+              "base": 0.5,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "LurkerMP",
+              "base": 0.5,
+              "random": 0.5,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Hydralisk",
+            "LurkerMP"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T5": {
+          "units": [
+            {
+              "unit": "Hydralisk",
+              "base": 0.4,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "LurkerMP",
+              "base": 0.4,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "QueenClassic",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Hydralisk",
+            "LurkerMP",
+            "QueenClassic"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T6": {
+          "units": [
+            {
+              "unit": "Zergling",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Hydralisk",
+              "base": 0.5,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Ultralisk",
+              "base": 0.2998,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Hydralisk",
+            "Ultralisk",
+            "Zergling"
+          ],
+          "base_sum": 0.9998,
+          "random_sum": 1.0
+        },
+        "T7": {
+          "units": [
+            {
+              "unit": "Zergling",
+              "base": 0.0998,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Hydralisk",
+              "base": 0.2998,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "LurkerMP",
+              "base": 0.0998,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Ultralisk",
+              "base": 0.4,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "QueenClassic",
+              "base": 0.0998,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Hydralisk",
+            "LurkerMP",
+            "QueenClassic",
+            "Ultralisk",
+            "Zergling"
+          ],
+          "base_sum": 0.9992,
+          "random_sum": 1.0
+        }
+      }
+    },
+    "Devouring Scourge": {
+      "internal": "ZergBuildAirClassic",
+      "tiers": {
+        "T1": {
+          "units": [
+            {
+              "unit": "Zergling",
+              "base": 1.0,
+              "random": 1.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Zergling"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T2": {
+          "units": [
+            {
+              "unit": "Zergling",
+              "base": 0.75,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Mutalisk",
+              "base": 0.25,
+              "random": 1.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Mutalisk",
+            "Zergling"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T3": {
+          "units": [
+            {
+              "unit": "Zergling",
+              "base": 0.4,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Mutalisk",
+              "base": 0.4,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Scourge",
+              "base": 0.0998,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "QueenClassic",
+              "base": 0.0998,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Mutalisk",
+            "QueenClassic",
+            "Scourge",
+            "Zergling"
+          ],
+          "base_sum": 0.9996,
+          "random_sum": 1.0
+        },
+        "T4": {
+          "units": [
+            {
+              "unit": "Zergling",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Mutalisk",
+              "base": 0.4,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Scourge",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Guardian",
+              "base": 0.2,
+              "random": 0.5,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Guardian",
+            "Mutalisk",
+            "Scourge",
+            "Zergling"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T5": {
+          "units": [
+            {
+              "unit": "Mutalisk",
+              "base": 0.4,
+              "random": 0.4,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Guardian",
+              "base": 0.4,
+              "random": 0.4,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Devourer",
+              "base": 0.2,
+              "random": 0.2,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Devourer",
+            "Guardian",
+            "Mutalisk"
+          ],
+          "base_sum": 1.0,
+          "random_sum": 1.0
+        },
+        "T6": {
+          "units": [
+            {
+              "unit": "Mutalisk",
+              "base": 0.2,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Guardian",
+              "base": 0.4,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Devourer",
+              "base": 0.2998,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "QueenClassic",
+              "base": 0.0998,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Devourer",
+            "Guardian",
+            "Mutalisk",
+            "QueenClassic"
+          ],
+          "base_sum": 0.9996,
+          "random_sum": 1.0
+        },
+        "T7": {
+          "units": [
+            {
+              "unit": "Guardian",
+              "base": 0.5,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Devourer",
+              "base": 0.2998,
+              "random": 0.5,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "Scourge",
+              "base": 0.0998,
+              "random": 0.0,
+              "min_difficulty": 1,
+              "alternate": null,
+              "alternate_chance": null
+            },
+            {
+              "unit": "QueenClassic",
+              "base": 0.0998,
+              "random": 0.0,
+              "min_difficulty": 3,
+              "alternate": null,
+              "alternate_chance": null
+            }
+          ],
+          "possible_units": [
+            "Devourer",
+            "Guardian",
+            "QueenClassic",
+            "Scourge"
+          ],
+          "base_sum": 0.9994,
+          "random_sum": 1.0
+        }
+      }
+    }
+  }
+}

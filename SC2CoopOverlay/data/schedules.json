@@ -1,0 +1,1749 @@
+{
+  "maps": {
+    "亡者之夜": {
+      "events": []
+    },
+    "克哈裂痕": {
+      "events": [
+        {
+          "t": 120,
+          "wave": true,
+          "label": "红点",
+          "meta": "T1"
+        },
+        {
+          "t": 300,
+          "wave": true,
+          "label": "红点",
+          "meta": "T2"
+        },
+        {
+          "t": 480,
+          "wave": true,
+          "label": "红点",
+          "meta": "T3"
+        },
+        {
+          "t": 660,
+          "wave": true,
+          "label": "红点",
+          "meta": "T4"
+        },
+        {
+          "t": 840,
+          "wave": true,
+          "label": "红点",
+          "meta": "T5"
+        },
+        {
+          "t": 1020,
+          "wave": true,
+          "label": "红点",
+          "meta": "T6"
+        },
+        {
+          "t": 1230,
+          "wave": true,
+          "label": "红点",
+          "meta": "T7"
+        },
+        {
+          "t": 1470,
+          "wave": true,
+          "label": "红点",
+          "meta": "T7"
+        },
+        {
+          "t": 1590,
+          "wave": true,
+          "label": "红点",
+          "meta": "T7"
+        },
+        {
+          "t": 1710,
+          "wave": true,
+          "label": "红点",
+          "meta": "T7"
+        },
+        {
+          "t": 1800,
+          "wave": true,
+          "label": "红点",
+          "meta": "T7"
+        }
+      ]
+    },
+    "净网行动": {
+      "events": [
+        {
+          "t": 228,
+          "wave": true,
+          "label": "攻基地 · 两处随机",
+          "meta": "T1"
+        },
+        {
+          "t": 606,
+          "wave": true,
+          "label": "攻基地 · 两处随机（估）",
+          "meta": "T3",
+          "estimated": true,
+          "window": [
+            581,
+            648
+          ]
+        },
+        {
+          "t": 1038,
+          "wave": true,
+          "label": "攻基地 · 右上（估）",
+          "meta": "T4",
+          "estimated": true,
+          "window": [
+            981,
+            1106
+          ]
+        }
+      ]
+    },
+    "天界封锁": {
+      "events": [
+        {
+          "t": 240,
+          "wave": true,
+          "label": "红点-左",
+          "meta": "T1"
+        },
+        {
+          "t": 480,
+          "wave": true,
+          "label": "红点-右",
+          "meta": "T2"
+        },
+        {
+          "t": 660,
+          "wave": true,
+          "label": "红点-左＋右",
+          "meta": "T3"
+        },
+        {
+          "t": 840,
+          "wave": true,
+          "label": "红点-左＋右",
+          "meta": "T3"
+        },
+        {
+          "t": 1020,
+          "wave": true,
+          "label": "红点-左＋右",
+          "meta": "T4"
+        },
+        {
+          "t": 1140,
+          "wave": true,
+          "label": "红点-左＋右",
+          "meta": "T5"
+        },
+        {
+          "t": 1260,
+          "wave": true,
+          "label": "红点-左＋右",
+          "meta": "T6"
+        },
+        {
+          "t": 1380,
+          "wave": true,
+          "label": "红点-左＋右",
+          "meta": "T4"
+        },
+        {
+          "t": 1500,
+          "wave": true,
+          "label": "红点-左＋右",
+          "meta": "T7"
+        },
+        {
+          "t": 1620,
+          "wave": true,
+          "label": "红点-左＋右",
+          "meta": "T5"
+        },
+        {
+          "t": 1740,
+          "wave": true,
+          "label": "红点-左＋右",
+          "meta": "T6"
+        },
+        {
+          "t": 1860,
+          "wave": true,
+          "label": "红点-左＋右",
+          "meta": "T4"
+        },
+        {
+          "t": 1980,
+          "wave": true,
+          "label": "红点-左＋右",
+          "meta": "T7"
+        },
+        {
+          "t": 2100,
+          "wave": true,
+          "label": "红点-左＋右",
+          "meta": "T5"
+        },
+        {
+          "t": 2220,
+          "wave": true,
+          "label": "红点-左＋右",
+          "meta": "T6"
+        },
+        {
+          "t": 2340,
+          "wave": true,
+          "label": "红点-左＋右",
+          "meta": "T4"
+        },
+        {
+          "t": 2460,
+          "wave": true,
+          "label": "红点-左＋右",
+          "meta": "T7"
+        }
+      ]
+    },
+    "往日神庙-A": {
+      "events": [
+        {
+          "t": 182,
+          "wave": true,
+          "label": "红点-左下",
+          "meta": "T1"
+        },
+        {
+          "t": 195,
+          "wave": false,
+          "label": "播报红点",
+          "meta": ""
+        },
+        {
+          "t": 257,
+          "wave": true,
+          "label": "红点-左下",
+          "meta": "T2"
+        },
+        {
+          "t": 362,
+          "wave": true,
+          "label": "红点-左下",
+          "meta": "T2|hybriddestroyer"
+        },
+        {
+          "t": 407,
+          "wave": true,
+          "label": "红点-左下",
+          "meta": "T1"
+        },
+        {
+          "t": 452,
+          "wave": true,
+          "label": "红点-左下",
+          "meta": "T2"
+        },
+        {
+          "t": 495,
+          "wave": false,
+          "label": "虚空撕裂者-左下",
+          "meta": ""
+        },
+        {
+          "t": 542,
+          "wave": true,
+          "label": "红点-左上＋右下",
+          "meta": "T3"
+        },
+        {
+          "t": 602,
+          "wave": true,
+          "label": "红点-左上T4＋右下T2",
+          "meta": "T4|hybriddestroyer*2"
+        },
+        {
+          "t": 662,
+          "wave": true,
+          "label": "红点-左上T4＋右下T3",
+          "meta": "T4"
+        },
+        {
+          "t": 722,
+          "wave": true,
+          "label": "红点-左下",
+          "meta": "T3"
+        },
+        {
+          "t": 752,
+          "wave": true,
+          "label": "红点-左下",
+          "meta": "T4|hybriddestroyer*3"
+        },
+        {
+          "t": 797,
+          "wave": true,
+          "label": "红点-左下",
+          "meta": "T5"
+        },
+        {
+          "t": 825,
+          "wave": false,
+          "label": "虚空撕裂者-右下",
+          "meta": ""
+        },
+        {
+          "t": 902,
+          "wave": true,
+          "label": "红点-右上",
+          "meta": "T3|hybridnemesis"
+        },
+        {
+          "t": 922,
+          "wave": true,
+          "label": "红点-右上",
+          "meta": "T4|hybridnemesis"
+        },
+        {
+          "t": 972,
+          "wave": true,
+          "label": "空投-上方",
+          "meta": "T2"
+        },
+        {
+          "t": 1002,
+          "wave": true,
+          "label": "空投-上方",
+          "meta": "T3"
+        },
+        {
+          "t": 1015,
+          "wave": false,
+          "label": "虚空撕裂者-左上",
+          "meta": ""
+        },
+        {
+          "t": 1082,
+          "wave": true,
+          "label": "红点-左上",
+          "meta": "T5|hybridnemesis|hybriddestroyer*3|hybridbehemoth"
+        },
+        {
+          "t": 1097,
+          "wave": true,
+          "label": "红点-右下",
+          "meta": "T3|hybridnemesis|hybriddestroyer*3|hybridbehemoth"
+        },
+        {
+          "t": 1157,
+          "wave": true,
+          "label": "红点-右上",
+          "meta": "T4"
+        },
+        {
+          "t": 1202,
+          "wave": true,
+          "label": "红点-左下",
+          "meta": "T5"
+        },
+        {
+          "t": 1217,
+          "wave": true,
+          "label": "空投-右上",
+          "meta": "T3"
+        },
+        {
+          "t": 1248,
+          "wave": true,
+          "label": "空投-右下",
+          "meta": "T4"
+        },
+        {
+          "t": 1279,
+          "wave": true,
+          "label": "空投-左下",
+          "meta": "T3"
+        },
+        {
+          "t": 1295,
+          "wave": true,
+          "label": "空投-随机方位",
+          "meta": "T2"
+        },
+        {
+          "t": 1325,
+          "wave": true,
+          "label": "红点-左下",
+          "meta": "T6"
+        },
+        {
+          "t": 1352,
+          "wave": true,
+          "label": "红点-左上＋右下",
+          "meta": "T6"
+        },
+        {
+          "t": 1412,
+          "wave": true,
+          "label": "红点-左上",
+          "meta": "T5|hybridnemesis*2|hybriddestroyer*4|hybridbehemoth*2"
+        },
+        {
+          "t": 1422,
+          "wave": true,
+          "label": "红点-右下",
+          "meta": "T3|hybridnemesis*2|hybriddestroyer*3|hybridbehemoth*2"
+        },
+        {
+          "t": 1482,
+          "wave": true,
+          "label": "红点-左上＋左下＋右下",
+          "meta": "T7"
+        }
+      ]
+    },
+    "往日神庙-B": {
+      "events": [
+        {
+          "t": 182,
+          "wave": true,
+          "label": "红点-左下",
+          "meta": "T1"
+        },
+        {
+          "t": 190,
+          "wave": false,
+          "label": "播报红点",
+          "meta": ""
+        },
+        {
+          "t": 252,
+          "wave": true,
+          "label": "红点-左下",
+          "meta": "T2"
+        },
+        {
+          "t": 362,
+          "wave": true,
+          "label": "红点-左下",
+          "meta": "T2|hybriddestroyer"
+        },
+        {
+          "t": 407,
+          "wave": true,
+          "label": "红点-左下",
+          "meta": "T1"
+        },
+        {
+          "t": 452,
+          "wave": true,
+          "label": "红点-左下",
+          "meta": "T2"
+        },
+        {
+          "t": 495,
+          "wave": false,
+          "label": "虚空撕裂者-左下",
+          "meta": ""
+        },
+        {
+          "t": 542,
+          "wave": true,
+          "label": "红点-左上或右下",
+          "meta": "T3"
+        },
+        {
+          "t": 602,
+          "wave": true,
+          "label": "红点-左上＋右下",
+          "meta": "T4|hybriddestroyer*2"
+        },
+        {
+          "t": 662,
+          "wave": true,
+          "label": "红点-左上或右下",
+          "meta": "T4"
+        },
+        {
+          "t": 722,
+          "wave": true,
+          "label": "红点-左下",
+          "meta": "T3"
+        },
+        {
+          "t": 752,
+          "wave": true,
+          "label": "红点-左下",
+          "meta": "T4|hybriddestroyer*3"
+        },
+        {
+          "t": 817,
+          "wave": true,
+          "label": "红点-右下",
+          "meta": "T5"
+        },
+        {
+          "t": 825,
+          "wave": false,
+          "label": "虚空撕裂者-右下",
+          "meta": ""
+        },
+        {
+          "t": 902,
+          "wave": true,
+          "label": "空投-上方",
+          "meta": "T2|hybridnemesis"
+        },
+        {
+          "t": 932,
+          "wave": true,
+          "label": "空投-上方",
+          "meta": "T3|hybridnemesis"
+        },
+        {
+          "t": 945,
+          "wave": false,
+          "label": "虚空撕裂者-左上",
+          "meta": ""
+        },
+        {
+          "t": 997,
+          "wave": true,
+          "label": "红点-右上",
+          "meta": "T3"
+        },
+        {
+          "t": 1017,
+          "wave": true,
+          "label": "红点-右上",
+          "meta": "T4"
+        },
+        {
+          "t": 1082,
+          "wave": true,
+          "label": "红点-左上或左下",
+          "meta": "T5|hybridnemesis|hybriddestroyer*3|hybridbehemoth"
+        },
+        {
+          "t": 1097,
+          "wave": true,
+          "label": "红点-右下或左下",
+          "meta": "T3|hybridnemesis|hybriddestroyer*3|hybridbehemoth"
+        },
+        {
+          "t": 1157,
+          "wave": true,
+          "label": "红点-右上",
+          "meta": "T4"
+        },
+        {
+          "t": 1202,
+          "wave": true,
+          "label": "虚空撕裂者 & 红点-左下",
+          "meta": "T4"
+        },
+        {
+          "t": 1222,
+          "wave": true,
+          "label": "红点-右上",
+          "meta": "T3"
+        },
+        {
+          "t": 1242,
+          "wave": true,
+          "label": "红点-右上",
+          "meta": "T2"
+        },
+        {
+          "t": 1352,
+          "wave": true,
+          "label": "红点-左上＋右下",
+          "meta": "T6"
+        },
+        {
+          "t": 1412,
+          "wave": true,
+          "label": "红点-左上",
+          "meta": "T5|hybridnemesis*2|hybriddestroyer*4|hybridbehemoth*2"
+        },
+        {
+          "t": 1422,
+          "wave": true,
+          "label": "红点-右下",
+          "meta": "T3|hybridnemesis*2|hybriddestroyer*3|hybridbehemoth*2"
+        },
+        {
+          "t": 1482,
+          "wave": true,
+          "label": "红点-左上＋左下＋右下",
+          "meta": "T7"
+        }
+      ]
+    },
+    "机会渺茫": {
+      "events": [
+        {
+          "t": 180,
+          "wave": true,
+          "label": "红点-右侧",
+          "meta": ""
+        },
+        {
+          "t": 300,
+          "wave": true,
+          "label": "红点-采集点",
+          "meta": ""
+        },
+        {
+          "t": 325,
+          "wave": true,
+          "label": "红点-采集点",
+          "meta": ""
+        },
+        {
+          "t": 495,
+          "wave": true,
+          "label": "红点-采集点",
+          "meta": ""
+        },
+        {
+          "t": 515,
+          "wave": true,
+          "label": "红点-采集点",
+          "meta": ""
+        },
+        {
+          "t": 535,
+          "wave": true,
+          "label": "红点-采集点",
+          "meta": ""
+        },
+        {
+          "t": 555,
+          "wave": true,
+          "label": "红点-采集点",
+          "meta": ""
+        },
+        {
+          "t": 600,
+          "wave": true,
+          "label": "红点-左侧",
+          "meta": ""
+        },
+        {
+          "t": 745,
+          "wave": true,
+          "label": "红点-采集点",
+          "meta": ""
+        },
+        {
+          "t": 765,
+          "wave": true,
+          "label": "红点-采集点",
+          "meta": ""
+        },
+        {
+          "t": 785,
+          "wave": true,
+          "label": "红点-采集点",
+          "meta": ""
+        },
+        {
+          "t": 805,
+          "wave": true,
+          "label": "红点-采集点",
+          "meta": ""
+        },
+        {
+          "t": 825,
+          "wave": true,
+          "label": "红点-采集点",
+          "meta": ""
+        },
+        {
+          "t": 845,
+          "wave": true,
+          "label": "红点-中间",
+          "meta": ""
+        },
+        {
+          "t": 930,
+          "wave": true,
+          "label": "红点-右侧",
+          "meta": ""
+        },
+        {
+          "t": 1118,
+          "wave": true,
+          "label": "红点-采集点",
+          "meta": ""
+        },
+        {
+          "t": 1148,
+          "wave": true,
+          "label": "红点-采集点",
+          "meta": ""
+        },
+        {
+          "t": 1178,
+          "wave": true,
+          "label": "红点-采集点",
+          "meta": ""
+        },
+        {
+          "t": 1208,
+          "wave": true,
+          "label": "红点-采集点",
+          "meta": ""
+        },
+        {
+          "t": 1238,
+          "wave": true,
+          "label": "红点-采集点",
+          "meta": ""
+        },
+        {
+          "t": 1275,
+          "wave": true,
+          "label": "红点-左侧",
+          "meta": ""
+        },
+        {
+          "t": 1508,
+          "wave": true,
+          "label": "红点-采集点",
+          "meta": ""
+        },
+        {
+          "t": 1523,
+          "wave": false,
+          "label": "采集点-右侧",
+          "meta": ""
+        },
+        {
+          "t": 1538,
+          "wave": true,
+          "label": "红点-采集点",
+          "meta": ""
+        },
+        {
+          "t": 1553,
+          "wave": true,
+          "label": "红点-采集点",
+          "meta": ""
+        },
+        {
+          "t": 1583,
+          "wave": true,
+          "label": "红点-采集点",
+          "meta": ""
+        },
+        {
+          "t": 1613,
+          "wave": true,
+          "label": "红点-采集点",
+          "meta": ""
+        },
+        {
+          "t": 1643,
+          "wave": false,
+          "label": "采集点-右侧",
+          "meta": ""
+        },
+        {
+          "t": 1673,
+          "wave": true,
+          "label": "红点-采集点",
+          "meta": ""
+        },
+        {
+          "t": 1686,
+          "wave": true,
+          "label": "红点-左侧",
+          "meta": ""
+        },
+        {
+          "t": 1703,
+          "wave": true,
+          "label": "红点-采集点",
+          "meta": ""
+        }
+      ]
+    },
+    "死亡摇篮": {
+      "events": [
+        {
+          "t": 240,
+          "wave": true,
+          "label": "红点",
+          "meta": "T1"
+        },
+        {
+          "t": 360,
+          "wave": true,
+          "label": "红点",
+          "meta": "T1"
+        },
+        {
+          "t": 540,
+          "wave": true,
+          "label": "红点",
+          "meta": "T2"
+        },
+        {
+          "t": 720,
+          "wave": true,
+          "label": "红点",
+          "meta": "T3"
+        },
+        {
+          "t": 900,
+          "wave": true,
+          "label": "红点",
+          "meta": "T4"
+        },
+        {
+          "t": 1080,
+          "wave": true,
+          "label": "红点",
+          "meta": "T4"
+        },
+        {
+          "t": 1260,
+          "wave": true,
+          "label": "红点",
+          "meta": "T5"
+        },
+        {
+          "t": 1500,
+          "wave": true,
+          "label": "红点",
+          "meta": "T6"
+        },
+        {
+          "t": 1740,
+          "wave": true,
+          "label": "红点",
+          "meta": "T7"
+        },
+        {
+          "t": 1980,
+          "wave": true,
+          "label": "红点",
+          "meta": "T7"
+        }
+      ]
+    },
+    "湮灭快车": {
+      "events": [
+        {
+          "t": 240,
+          "wave": true,
+          "label": "红点-左",
+          "meta": ""
+        },
+        {
+          "t": 300,
+          "wave": false,
+          "label": "上车",
+          "meta": ""
+        },
+        {
+          "t": 360,
+          "wave": true,
+          "label": "红点-右",
+          "meta": ""
+        },
+        {
+          "t": 420,
+          "wave": true,
+          "label": "红点-左",
+          "meta": ""
+        },
+        {
+          "t": 480,
+          "wave": false,
+          "label": "下车",
+          "meta": ""
+        },
+        {
+          "t": 600,
+          "wave": true,
+          "label": "红点-右",
+          "meta": ""
+        },
+        {
+          "t": 660,
+          "wave": false,
+          "label": "上车",
+          "meta": ""
+        },
+        {
+          "t": 720,
+          "wave": false,
+          "label": "奖励车",
+          "meta": ""
+        },
+        {
+          "t": 780,
+          "wave": true,
+          "label": "红点-左",
+          "meta": ""
+        },
+        {
+          "t": 840,
+          "wave": false,
+          "label": "上&下一起",
+          "meta": ""
+        },
+        {
+          "t": 960,
+          "wave": true,
+          "label": "红点-左",
+          "meta": ""
+        },
+        {
+          "t": 1020,
+          "wave": false,
+          "label": "下车",
+          "meta": ""
+        },
+        {
+          "t": 1140,
+          "wave": true,
+          "label": "红点-右",
+          "meta": ""
+        },
+        {
+          "t": 1200,
+          "wave": false,
+          "label": "上&下一起",
+          "meta": ""
+        },
+        {
+          "t": 1260,
+          "wave": false,
+          "label": "奖励车",
+          "meta": ""
+        },
+        {
+          "t": 1320,
+          "wave": true,
+          "label": "红点-左",
+          "meta": ""
+        },
+        {
+          "t": 1380,
+          "wave": false,
+          "label": "下车",
+          "meta": ""
+        },
+        {
+          "t": 1440,
+          "wave": true,
+          "label": "红点-右",
+          "meta": ""
+        },
+        {
+          "t": 1500,
+          "wave": false,
+          "label": "上/下",
+          "meta": ""
+        }
+      ]
+    },
+    "熔火危机": {
+      "events": [
+        {
+          "t": 210,
+          "wave": true,
+          "label": "红点-左侧地面",
+          "meta": "T1"
+        },
+        {
+          "t": 360,
+          "wave": true,
+          "label": "红点-左侧空投点",
+          "meta": "T2"
+        },
+        {
+          "t": 540,
+          "wave": true,
+          "label": "红点-左侧(预估时间)",
+          "meta": "T3"
+        },
+        {
+          "t": 720,
+          "wave": true,
+          "label": "红点-左侧(预估时间)",
+          "meta": "T3"
+        },
+        {
+          "t": 900,
+          "wave": true,
+          "label": "红点-左侧＋右侧(预估时间)",
+          "meta": "T5"
+        },
+        {
+          "t": 1080,
+          "wave": true,
+          "label": "红点-左侧(预估时间)",
+          "meta": "T5"
+        },
+        {
+          "t": 1260,
+          "wave": true,
+          "label": "红点-左侧(预估时间)",
+          "meta": "T5"
+        },
+        {
+          "t": 1440,
+          "wave": true,
+          "label": "红点-左侧(预估时间)",
+          "meta": "T6"
+        },
+        {
+          "t": 1620,
+          "wave": true,
+          "label": "红点-左侧(预估时间)",
+          "meta": "T5"
+        },
+        {
+          "t": 1800,
+          "wave": true,
+          "label": "红点-左侧(预估时间)",
+          "meta": "T5"
+        },
+        {
+          "t": 1980,
+          "wave": true,
+          "label": "红点-左侧(预估时间)",
+          "meta": "T5"
+        },
+        {
+          "t": 2160,
+          "wave": true,
+          "label": "红点-左侧(预估时间)",
+          "meta": "T5"
+        },
+        {
+          "t": 2340,
+          "wave": true,
+          "label": "红点-左侧(预估时间)",
+          "meta": "T5"
+        },
+        {
+          "t": 2520,
+          "wave": true,
+          "label": "红点-左侧(预估时间)",
+          "meta": "T5"
+        }
+      ]
+    },
+    "聚铁成兵": {
+      "events": [
+        {
+          "t": 225,
+          "wave": true,
+          "label": "红点-上或右",
+          "meta": "T1"
+        },
+        {
+          "t": 390,
+          "wave": true,
+          "label": "红点-右或上",
+          "meta": "T2"
+        },
+        {
+          "t": 600,
+          "wave": true,
+          "label": "红点-左或下",
+          "meta": "T3"
+        },
+        {
+          "t": 846,
+          "wave": true,
+          "label": "红点-上或右",
+          "meta": "T4"
+        },
+        {
+          "t": 1032,
+          "wave": true,
+          "label": "红点-左或下",
+          "meta": "T5"
+        },
+        {
+          "t": 1200,
+          "wave": true,
+          "label": "红点-上或右",
+          "meta": "T6"
+        },
+        {
+          "t": 1440,
+          "wave": true,
+          "label": "红点-上或右",
+          "meta": "T7"
+        },
+        {
+          "t": 1620,
+          "wave": true,
+          "label": "红点-上或右",
+          "meta": "T5"
+        },
+        {
+          "t": 1800,
+          "wave": true,
+          "label": "红点-上或右",
+          "meta": "T6"
+        }
+      ]
+    },
+    "营救矿工": {
+      "events": [
+        {
+          "t": 225,
+          "wave": false,
+          "label": "飞船发射",
+          "meta": ""
+        },
+        {
+          "t": 390,
+          "wave": true,
+          "label": "红点-左或右",
+          "meta": "T2"
+        },
+        {
+          "t": 480,
+          "wave": false,
+          "label": "敌军正冲向飞船",
+          "meta": ""
+        },
+        {
+          "t": 540,
+          "wave": false,
+          "label": "疾疫传播体奖励",
+          "meta": ""
+        },
+        {
+          "t": 720,
+          "wave": false,
+          "label": "飞船发射",
+          "meta": ""
+        },
+        {
+          "t": 780,
+          "wave": true,
+          "label": "红点-上",
+          "meta": "T3"
+        },
+        {
+          "t": 900,
+          "wave": false,
+          "label": "根除者机器人奖励",
+          "meta": ""
+        },
+        {
+          "t": 912,
+          "wave": false,
+          "label": "敌军正冲向飞船",
+          "meta": ""
+        },
+        {
+          "t": 990,
+          "wave": false,
+          "label": "飞船发射",
+          "meta": ""
+        },
+        {
+          "t": 1050,
+          "wave": true,
+          "label": "红点-右或左",
+          "meta": "T4"
+        },
+        {
+          "t": 1158,
+          "wave": false,
+          "label": "敌军正冲向飞船",
+          "meta": ""
+        },
+        {
+          "t": 1380,
+          "wave": true,
+          "label": "红点-左或右",
+          "meta": "T5"
+        },
+        {
+          "t": 1410,
+          "wave": false,
+          "label": "飞船发射",
+          "meta": ""
+        },
+        {
+          "t": 1560,
+          "wave": false,
+          "label": "敌军正冲向飞船",
+          "meta": ""
+        },
+        {
+          "t": 1590,
+          "wave": true,
+          "label": "红点-右或左",
+          "meta": "T4"
+        },
+        {
+          "t": 1620,
+          "wave": false,
+          "label": "飞船发射",
+          "meta": ""
+        },
+        {
+          "t": 1680,
+          "wave": true,
+          "label": "红点-左或右",
+          "meta": "T6"
+        },
+        {
+          "t": 1740,
+          "wave": false,
+          "label": "飞船发射",
+          "meta": ""
+        },
+        {
+          "t": 1920,
+          "wave": true,
+          "label": "红点-左或右",
+          "meta": "T6"
+        }
+      ]
+    },
+    "虚空撕裂-右": {
+      "events": [
+        {
+          "t": 180,
+          "wave": true,
+          "label": "红点-右",
+          "meta": "T1"
+        },
+        {
+          "t": 270,
+          "wave": false,
+          "label": "第一组撕裂者",
+          "meta": ""
+        },
+        {
+          "t": 360,
+          "wave": true,
+          "label": "红点-右",
+          "meta": "T2"
+        },
+        {
+          "t": 540,
+          "wave": true,
+          "label": "红点-左",
+          "meta": "T3"
+        },
+        {
+          "t": 560,
+          "wave": false,
+          "label": "第二组撕裂者",
+          "meta": ""
+        },
+        {
+          "t": 720,
+          "wave": true,
+          "label": "红点-左",
+          "meta": "T4"
+        },
+        {
+          "t": 820,
+          "wave": false,
+          "label": "第三组撕裂者",
+          "meta": ""
+        },
+        {
+          "t": 900,
+          "wave": true,
+          "label": "红点-右",
+          "meta": "T5"
+        },
+        {
+          "t": 1080,
+          "wave": true,
+          "label": "第四组撕裂者 & 红点-右",
+          "meta": "T6"
+        },
+        {
+          "t": 1260,
+          "wave": true,
+          "label": "红点-左",
+          "meta": "T7"
+        },
+        {
+          "t": 1440,
+          "wave": true,
+          "label": "红点-右",
+          "meta": "T7"
+        },
+        {
+          "t": 1620,
+          "wave": true,
+          "label": "红点-左＋右",
+          "meta": "T7"
+        },
+        {
+          "t": 1800,
+          "wave": true,
+          "label": "红点-左＋右",
+          "meta": "T7"
+        },
+        {
+          "t": 1980,
+          "wave": true,
+          "label": "红点-左＋右",
+          "meta": "T7"
+        },
+        {
+          "t": 2160,
+          "wave": true,
+          "label": "红点-左＋右",
+          "meta": "T7"
+        },
+        {
+          "t": 2340,
+          "wave": true,
+          "label": "红点-左＋右",
+          "meta": "T7"
+        },
+        {
+          "t": 2520,
+          "wave": true,
+          "label": "红点-左＋右",
+          "meta": "T7"
+        }
+      ]
+    },
+    "虚空撕裂-左": {
+      "events": [
+        {
+          "t": 240,
+          "wave": true,
+          "label": "红点-左",
+          "meta": "T1"
+        },
+        {
+          "t": 270,
+          "wave": false,
+          "label": "第一组撕裂者",
+          "meta": ""
+        },
+        {
+          "t": 480,
+          "wave": true,
+          "label": "红点-右",
+          "meta": "T2"
+        },
+        {
+          "t": 560,
+          "wave": false,
+          "label": "第二组撕裂者",
+          "meta": ""
+        },
+        {
+          "t": 600,
+          "wave": true,
+          "label": "红点-左",
+          "meta": "T3"
+        },
+        {
+          "t": 820,
+          "wave": false,
+          "label": "第三组撕裂者",
+          "meta": ""
+        },
+        {
+          "t": 840,
+          "wave": true,
+          "label": "红点-左",
+          "meta": "T4"
+        },
+        {
+          "t": 960,
+          "wave": true,
+          "label": "红点-右",
+          "meta": "T5"
+        },
+        {
+          "t": 1080,
+          "wave": false,
+          "label": "第四组撕裂者",
+          "meta": ""
+        },
+        {
+          "t": 1200,
+          "wave": true,
+          "label": "红点-左",
+          "meta": "T6"
+        },
+        {
+          "t": 1320,
+          "wave": true,
+          "label": "红点-右",
+          "meta": "T7"
+        },
+        {
+          "t": 1560,
+          "wave": true,
+          "label": "红点-左",
+          "meta": "T7"
+        },
+        {
+          "t": 1740,
+          "wave": true,
+          "label": "红点-左＋右",
+          "meta": "T7"
+        },
+        {
+          "t": 1920,
+          "wave": true,
+          "label": "红点-左＋右",
+          "meta": "T7"
+        },
+        {
+          "t": 2100,
+          "wave": true,
+          "label": "红点-左＋右",
+          "meta": "T7"
+        },
+        {
+          "t": 2280,
+          "wave": true,
+          "label": "红点-左＋右",
+          "meta": "T7"
+        },
+        {
+          "t": 2460,
+          "wave": true,
+          "label": "红点-左＋右",
+          "meta": "T7"
+        }
+      ]
+    },
+    "虚空降临": {
+      "events": [
+        {
+          "t": 180,
+          "wave": true,
+          "label": "红点-右",
+          "meta": "T1"
+        },
+        {
+          "t": 300,
+          "wave": true,
+          "label": "红点-左",
+          "meta": "T2"
+        },
+        {
+          "t": 450,
+          "wave": true,
+          "label": "红点",
+          "meta": "T2|hybriddestroyer*2"
+        },
+        {
+          "t": 600,
+          "wave": true,
+          "label": "红点-右",
+          "meta": "T3|hybriddestroyer*2"
+        },
+        {
+          "t": 660,
+          "wave": true,
+          "label": "红点-左",
+          "meta": "T3|hybriddestroyer*3"
+        },
+        {
+          "t": 840,
+          "wave": true,
+          "label": "红点",
+          "meta": "T3|hybriddestroyer*3"
+        },
+        {
+          "t": 980,
+          "wave": true,
+          "label": "奖励红点-右",
+          "meta": "T2"
+        },
+        {
+          "t": 1008,
+          "wave": true,
+          "label": "红点-左",
+          "meta": "T4|hybridbehemoth*2"
+        },
+        {
+          "t": 1158,
+          "wave": true,
+          "label": "红点-右",
+          "meta": "T5|hybridbehemoth*2"
+        },
+        {
+          "t": 1300,
+          "wave": true,
+          "label": "奖励红点-左",
+          "meta": "T2"
+        },
+        {
+          "t": 1308,
+          "wave": true,
+          "label": "红点-右",
+          "meta": "T6|hybriddestroyer*2|hybridbehemoth*2"
+        },
+        {
+          "t": 1458,
+          "wave": true,
+          "label": "红点-右",
+          "meta": "T7|hybriddestroyer*2|hybridbehemoth*2"
+        }
+      ]
+    },
+    "黑暗杀星": {
+      "events": [
+        {
+          "t": 168,
+          "wave": true,
+          "label": "红点-上或左",
+          "meta": "T1"
+        },
+        {
+          "t": 420,
+          "wave": true,
+          "label": "红点-上或左",
+          "meta": "T2|hybriddestroyer*2"
+        },
+        {
+          "t": 540,
+          "wave": true,
+          "label": "红点-左",
+          "meta": "T3|hybriddestroyer*2"
+        },
+        {
+          "t": 750,
+          "wave": true,
+          "label": "红点-上",
+          "meta": "T4|hybriddestroyer*2|hybridbehemoth"
+        },
+        {
+          "t": 960,
+          "wave": true,
+          "label": "红点-上或左",
+          "meta": "T5|hybriddestroyer*2|hybridbehemoth"
+        },
+        {
+          "t": 1140,
+          "wave": true,
+          "label": "红点-上或左",
+          "meta": "T6|hybriddestroyer*2|hybridbehemoth"
+        },
+        {
+          "t": 1320,
+          "wave": true,
+          "label": "红点-上或左",
+          "meta": "T5|hybriddestroyer*2|hybridbehemoth"
+        },
+        {
+          "t": 1440,
+          "wave": true,
+          "label": "红点-上或左",
+          "meta": "T6|hybriddestroyer*2|hybridbehemoth"
+        },
+        {
+          "t": 1560,
+          "wave": true,
+          "label": "红点-上或左",
+          "meta": "T6|hybriddestroyer*2|hybridbehemoth"
+        }
+      ]
+    },
+    "升格之链": {
+      "events": [
+        {
+          "t": 210,
+          "wave": true,
+          "label": "卫队+红点",
+          "meta": "T2"
+        },
+        {
+          "t": 300,
+          "wave": false,
+          "label": "卫队",
+          "meta": "T1"
+        },
+        {
+          "t": 420,
+          "wave": true,
+          "label": "卫队+红点",
+          "meta": "T5"
+        },
+        {
+          "t": 540,
+          "wave": false,
+          "label": "卫队 + 第一波混合体",
+          "meta": "T1"
+        },
+        {
+          "t": 780,
+          "wave": true,
+          "label": "卫队+红点",
+          "meta": "T4"
+        },
+        {
+          "t": 840,
+          "wave": false,
+          "label": "卫队",
+          "meta": "T2"
+        },
+        {
+          "t": 900,
+          "wave": false,
+          "label": "卫队 + 第二波混合体",
+          "meta": ""
+        },
+        {
+          "t": 1080,
+          "wave": true,
+          "label": "红点",
+          "meta": "T5"
+        },
+        {
+          "t": 1140,
+          "wave": false,
+          "label": "卫队",
+          "meta": "T2"
+        },
+        {
+          "t": 1200,
+          "wave": false,
+          "label": "卫队",
+          "meta": "T3"
+        },
+        {
+          "t": 1230,
+          "wave": false,
+          "label": "卫队",
+          "meta": "T3"
+        },
+        {
+          "t": 1290,
+          "wave": false,
+          "label": "卫队",
+          "meta": "T4"
+        },
+        {
+          "t": 1320,
+          "wave": true,
+          "label": "红点",
+          "meta": "T4"
+        },
+        {
+          "t": 1350,
+          "wave": false,
+          "label": "卫队",
+          "meta": "T4"
+        },
+        {
+          "t": 1380,
+          "wave": false,
+          "label": "卫队 + 第三波混合体",
+          "meta": ""
+        },
+        {
+          "t": 1560,
+          "wave": false,
+          "label": "卫队",
+          "meta": "T5"
+        },
+        {
+          "t": 1590,
+          "wave": false,
+          "label": "卫队",
+          "meta": "T4"
+        },
+        {
+          "t": 1650,
+          "wave": true,
+          "label": "卫队+红点",
+          "meta": "T7"
+        },
+        {
+          "t": 1680,
+          "wave": false,
+          "label": "卫队",
+          "meta": "T3"
+        },
+        {
+          "t": 1740,
+          "wave": false,
+          "label": "卫队",
+          "meta": "T4"
+        },
+        {
+          "t": 1800,
+          "wave": false,
+          "label": "卫队 + 第四波混合体",
+          "meta": "T4"
+        },
+        {
+          "t": 1980,
+          "wave": false,
+          "label": "卫队",
+          "meta": "T4"
+        },
+        {
+          "t": 2010,
+          "wave": true,
+          "label": "卫队+红点",
+          "meta": "T7"
+        },
+        {
+          "t": 2040,
+          "wave": false,
+          "label": "卫队",
+          "meta": "T5"
+        },
+        {
+          "t": 2100,
+          "wave": false,
+          "label": "卫队",
+          "meta": "T5"
+        },
+        {
+          "t": 2160,
+          "wave": false,
+          "label": "卫队",
+          "meta": "T4"
+        },
+        {
+          "t": 2220,
+          "wave": false,
+          "label": "卫队",
+          "meta": "T4"
+        },
+        {
+          "t": 2280,
+          "wave": false,
+          "label": "卫队",
+          "meta": "T5"
+        },
+        {
+          "t": 2340,
+          "wave": false,
+          "label": "卫队",
+          "meta": "T5"
+        }
+      ]
+    }
+  }
+}

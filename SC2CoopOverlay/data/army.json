@@ -1,0 +1,1133 @@
+{
+  "Abathur": {
+    "RoachVile": [
+      2.0,
+      0,
+      "重甲"
+    ],
+    "RoachVileBurrowed": [
+      2.0,
+      0,
+      "重甲"
+    ],
+    "Roach": [
+      2.0,
+      0,
+      "重甲"
+    ],
+    "RoachBurrowed": [
+      2.0,
+      0,
+      "重甲"
+    ],
+    "RavagerAbathur": [
+      3.0,
+      0,
+      "无甲标记"
+    ],
+    "RavagerAbathurBurrowed": [
+      3.0,
+      0,
+      "无甲标记"
+    ],
+    "SwarmHost": [
+      3.0,
+      0,
+      "重甲"
+    ],
+    "SwarmHostBurrowed": [
+      3.0,
+      0,
+      "重甲"
+    ],
+    "Mutalisk": [
+      2.0,
+      -1,
+      "轻甲"
+    ],
+    "GuardianMP": [
+      2.0,
+      -1,
+      "重甲"
+    ],
+    "Devourer": [
+      2.0,
+      -1,
+      "重甲"
+    ],
+    "Viper": [
+      3.0,
+      -1,
+      "重甲"
+    ],
+    "Queen": [
+      2.0,
+      0,
+      "重甲"
+    ],
+    "QueenBurrowed": [
+      2.0,
+      0,
+      "重甲"
+    ],
+    "Brutalisk": [
+      2.0,
+      0,
+      "重甲"
+    ],
+    "BrutaliskBurrowed": [
+      2.0,
+      0,
+      "重甲"
+    ],
+    "HotSLeviathan": [
+      2.0,
+      -1,
+      "无甲标记"
+    ]
+  },
+  "Alarak": {
+    "Supplicant": [
+      2.0,
+      0,
+      "轻甲"
+    ],
+    "Stalker": [
+      2.0,
+      0,
+      "重甲"
+    ],
+    "StalkerTaldarim": [
+      2.0,
+      0,
+      "重甲"
+    ],
+    "HighTemplarTaldarim": [
+      2.0,
+      0,
+      "轻甲"
+    ],
+    "ImmortalTaldarim": [
+      4.0,
+      0,
+      "重甲"
+    ],
+    "ColossusTaldarim": [
+      6.0,
+      0,
+      "重甲"
+    ],
+    "Monitor": [
+      1.0,
+      0,
+      "轻甲"
+    ]
+  },
+  "Artanis": {
+    "ZealotAiur": [
+      2.0,
+      0,
+      "轻甲"
+    ],
+    "Zealot": [
+      2.0,
+      0,
+      "轻甲"
+    ],
+    "Dragoon": [
+      2.0,
+      0,
+      "重甲"
+    ],
+    "HighTemplarAiur": [
+      2.0,
+      0,
+      "轻甲"
+    ],
+    "HighTemplar": [
+      2.0,
+      0,
+      "轻甲"
+    ],
+    "Archon": [
+      4.0,
+      0,
+      "无甲标记"
+    ],
+    "ArchonAiur": [
+      4.0,
+      0,
+      "无甲标记"
+    ],
+    "ImmortalAiur": [
+      4.0,
+      0,
+      "重甲"
+    ],
+    "Immortal": [
+      4.0,
+      0,
+      "重甲"
+    ],
+    "Reaver": [
+      6.0,
+      0,
+      "重甲"
+    ],
+    "PhoenixAiur": [
+      2.0,
+      -1,
+      "轻甲"
+    ],
+    "Phoenix": [
+      2.0,
+      -1,
+      "轻甲"
+    ],
+    "Tempest": [
+      4.0,
+      -1,
+      "重甲"
+    ],
+    "TempestAiur": [
+      4.0,
+      -1,
+      "重甲"
+    ]
+  },
+  "Dehaka": {
+    "DehakaZerglingLevel2": [
+      1.0,
+      0,
+      "轻甲"
+    ],
+    "DehakaZerglingLevel2Burrowed": [
+      1.0,
+      0,
+      "轻甲"
+    ],
+    "DehakaRavasaur": [
+      2.0,
+      0,
+      "重甲"
+    ],
+    "DehakaRavasaurBurrowed": [
+      2.0,
+      0,
+      "重甲"
+    ],
+    "DehakaRoachLevel2": [
+      2.0,
+      0,
+      "重甲"
+    ],
+    "DehakaRoachLevel2Burrowed": [
+      2.0,
+      0,
+      "重甲"
+    ],
+    "DehakaRoachLevel3": [
+      3.0,
+      0,
+      "重甲"
+    ],
+    "DehakaRoachLevel3Burrowed": [
+      3.0,
+      0,
+      "重甲"
+    ],
+    "DehakaGuardian": [
+      3.0,
+      -1,
+      "重甲"
+    ],
+    "DehakaHydraliskLevel2": [
+      2.0,
+      0,
+      "轻甲"
+    ],
+    "DehakaHydraliskLevel2Burrowed": [
+      2.0,
+      0,
+      "轻甲"
+    ],
+    "DehakaMutaliskLevel3": [
+      3.0,
+      -1,
+      "轻甲"
+    ],
+    "ImpalerDehaka": [
+      3.0,
+      0,
+      "重甲"
+    ],
+    "ImpalerDehakaBurrowed": [
+      3.0,
+      0,
+      "重甲"
+    ],
+    "DehakaSwarmHost": [
+      3.0,
+      0,
+      "重甲"
+    ],
+    "DehakaSwarmHostBurrowed": [
+      3.0,
+      0,
+      "重甲"
+    ],
+    "DehakaPrimalSwarmHost": [
+      5.0,
+      0,
+      "重甲"
+    ],
+    "DehakaPrimalSwarmHostBurrowed": [
+      5.0,
+      0,
+      "重甲"
+    ],
+    "DehakaUltraliskLevel2": [
+      6.0,
+      0,
+      "重甲"
+    ],
+    "DehakaUltraliskLevel2Burrowed": [
+      6.0,
+      0,
+      "重甲"
+    ],
+    "DehakaUltraliskLevel3": [
+      9.0,
+      0,
+      "重甲"
+    ],
+    "DehakaUltraliskLevel3Burrowed": [
+      9.0,
+      0,
+      "重甲"
+    ]
+  },
+  "Fenix": {
+    "ZealotPurifier": [
+      3.0,
+      0,
+      "轻甲"
+    ],
+    "AdeptFenix": [
+      2.0,
+      0,
+      "轻甲"
+    ],
+    "SentryFenix": [
+      2.0,
+      0,
+      "轻甲"
+    ],
+    "Immortal": [
+      4.0,
+      0,
+      "重甲"
+    ],
+    "ColossusPurifier": [
+      6.0,
+      0,
+      "重甲"
+    ],
+    "Disruptor": [
+      4.0,
+      0,
+      "重甲"
+    ],
+    "Scout": [
+      3.0,
+      -1,
+      "重甲"
+    ],
+    "Carrier": [
+      6.0,
+      -1,
+      "重甲"
+    ],
+    "FenixKaldalisZealot": [
+      3.0,
+      0,
+      "轻甲"
+    ],
+    "FenixTalisAdept": [
+      2.0,
+      0,
+      "轻甲"
+    ],
+    "FenixTaldarinImmortal": [
+      4.0,
+      0,
+      "重甲"
+    ],
+    "FenixWarbringerColossus": [
+      6.0,
+      0,
+      "重甲"
+    ],
+    "FenixMojoScout": [
+      3.0,
+      -1,
+      "重甲"
+    ],
+    "FenixClolarionCarrier": [
+      6.0,
+      -1,
+      "重甲"
+    ]
+  },
+  "Horner": {
+    "HHReaper": [
+      1.0,
+      0,
+      "轻甲"
+    ],
+    "HHReaperFlying": [
+      1.0,
+      -1,
+      "轻甲"
+    ],
+    "HHWidowMine": [
+      2.0,
+      0,
+      "轻甲"
+    ],
+    "HHWidowMineBurrowed": [
+      2.0,
+      0,
+      "轻甲"
+    ],
+    "HHHellion": [
+      2.0,
+      0,
+      "轻甲"
+    ],
+    "HHHellionTank": [
+      2.0,
+      0,
+      "轻甲"
+    ],
+    "HHWraith": [
+      4.0,
+      -1,
+      "重甲"
+    ],
+    "HHVikingFighter": [
+      4.0,
+      -1,
+      "重甲"
+    ],
+    "HHVikingAssault": [
+      4.0,
+      0,
+      "重甲"
+    ],
+    "HHBattlecruiser": [
+      10.0,
+      -1,
+      "重甲"
+    ],
+    "HHRaven": [
+      2.0,
+      -1,
+      "轻甲"
+    ],
+    "HHRavenSiegeMode": [
+      2.0,
+      -1,
+      "轻甲"
+    ]
+  },
+  "Karax": {
+    "ZealotPurifier": [
+      2.0,
+      0,
+      "轻甲"
+    ],
+    "SentryPurifier": [
+      2.0,
+      0,
+      "轻甲"
+    ],
+    "ImmortalAiur": [
+      4.0,
+      0,
+      "重甲"
+    ],
+    "Immortal": [
+      4.0,
+      0,
+      "重甲"
+    ],
+    "ColossusPurifier": [
+      6.0,
+      0,
+      "重甲"
+    ],
+    "PhoenixPurifier": [
+      2.0,
+      -1,
+      "轻甲"
+    ],
+    "CarrierAiur": [
+      6.0,
+      -1,
+      "重甲"
+    ],
+    "Carrier": [
+      6.0,
+      -1,
+      "重甲"
+    ]
+  },
+  "Kerrigan": {
+    "QueenCoop": [
+      2.0,
+      1,
+      "重甲"
+    ],
+    "QueenCoopBurrowed": [
+      2.0,
+      1,
+      "重甲"
+    ],
+    "Queen": [
+      2.0,
+      1,
+      "重甲"
+    ],
+    "QueenBurrowed": [
+      2.0,
+      1,
+      "重甲"
+    ],
+    "HotSRaptor": [
+      0.5,
+      0,
+      "轻甲"
+    ],
+    "HotSRaptorBurrowed": [
+      0.5,
+      0,
+      "轻甲"
+    ],
+    "Zergling": [
+      0.5,
+      0,
+      "轻甲"
+    ],
+    "ZerglingBurrowed": [
+      0.5,
+      0,
+      "轻甲"
+    ],
+    "HydraliskLurker": [
+      2.0,
+      1,
+      "轻甲"
+    ],
+    "HydraliskLurkerBurrowed": [
+      2.0,
+      1,
+      "轻甲"
+    ],
+    "Hydralisk": [
+      2.0,
+      1,
+      "轻甲"
+    ],
+    "HydraliskBurrowed": [
+      2.0,
+      1,
+      "轻甲"
+    ],
+    "Lurker": [
+      3.0,
+      1,
+      "重甲"
+    ],
+    "LurkerBurrowed": [
+      3.0,
+      1,
+      "重甲"
+    ],
+    "Ultralisk": [
+      6.0,
+      0,
+      "重甲"
+    ],
+    "UltraliskBurrowed": [
+      6.0,
+      0,
+      "重甲"
+    ],
+    "HotSTorrasque": [
+      6.0,
+      0,
+      "重甲"
+    ],
+    "HotSTorrasqueBurrowed": [
+      6.0,
+      0,
+      "重甲"
+    ],
+    "MutaliskBroodlord": [
+      2.0,
+      -1,
+      "轻甲"
+    ],
+    "Mutalisk": [
+      2.0,
+      -1,
+      "轻甲"
+    ],
+    "BroodLord": [
+      4.0,
+      -1,
+      "重甲"
+    ]
+  },
+  "Nova": {
+    "Marine_BlackOps": [
+      1.0,
+      0,
+      "轻甲"
+    ],
+    "Marauder_BlackOps": [
+      2.0,
+      0,
+      "重甲"
+    ],
+    "Ghost_BlackOps": [
+      2.0,
+      0,
+      "无甲标记"
+    ],
+    "GhostFemale_BlackOps": [
+      2.0,
+      0,
+      "无甲标记"
+    ],
+    "HellbatBlackOps": [
+      2.0,
+      1,
+      "轻甲"
+    ],
+    "HellionBlackOps": [
+      2.0,
+      1,
+      "轻甲"
+    ],
+    "Goliath_BlackOps": [
+      3.0,
+      1,
+      "重甲"
+    ],
+    "SiegeTank_BlackOps": [
+      3.0,
+      1,
+      "重甲"
+    ],
+    "SiegeTankSieged_BlackOps": [
+      3.0,
+      1,
+      "重甲"
+    ],
+    "Liberator_BlackOps": [
+      3.0,
+      -1,
+      "重甲"
+    ],
+    "LiberatorAG_BlackOps": [
+      3.0,
+      -1,
+      "重甲"
+    ],
+    "Banshee_BlackOps": [
+      3.0,
+      -1,
+      "轻甲"
+    ],
+    "Raven_BlackOps": [
+      2.0,
+      -1,
+      "轻甲"
+    ]
+  },
+  "Raynor": {
+    "Marine": [
+      1.0,
+      0,
+      "轻甲"
+    ],
+    "Marauder": [
+      2.0,
+      0,
+      "重甲"
+    ],
+    "Firebat": [
+      2.0,
+      0,
+      "重甲"
+    ],
+    "Medic": [
+      2.0,
+      0,
+      "轻甲"
+    ],
+    "Vulture": [
+      2.0,
+      1,
+      "轻甲"
+    ],
+    "SiegeTank": [
+      3.0,
+      1,
+      "重甲"
+    ],
+    "SiegeTankSieged": [
+      3.0,
+      1,
+      "重甲"
+    ],
+    "VikingFighter": [
+      2.0,
+      -1,
+      "重甲"
+    ],
+    "VikingAssault": [
+      2.0,
+      1,
+      "重甲"
+    ],
+    "Banshee": [
+      3.0,
+      -1,
+      "轻甲"
+    ],
+    "Battlecruiser": [
+      6.0,
+      -1,
+      "重甲"
+    ]
+  },
+  "Stukov": {
+    "SIInfestedMarine": [
+      1.0,
+      0,
+      "轻甲"
+    ],
+    "SIInfestedMarineBurrowed": [
+      1.0,
+      0,
+      "轻甲"
+    ],
+    "StukovInfestedDiamondBack": [
+      3.0,
+      1,
+      "重甲"
+    ],
+    "StukovInfestedSiegeTankUprooted": [
+      3.0,
+      1,
+      "重甲"
+    ],
+    "StukovInfestedSiegeTank": [
+      3.0,
+      1,
+      "重甲"
+    ],
+    "SILiberator": [
+      3.0,
+      -1,
+      "重甲"
+    ],
+    "StukovInfestedBanshee": [
+      3.0,
+      -1,
+      "轻甲"
+    ],
+    "StukovInfestedBansheeBurrowed": [
+      3.0,
+      -1,
+      "轻甲"
+    ],
+    "SIQueen": [
+      2.0,
+      -1,
+      "无甲标记"
+    ]
+  },
+  "Swann": {
+    "HellionTank": [
+      2.0,
+      0,
+      "轻甲"
+    ],
+    "Goliath": [
+      2.0,
+      0,
+      "重甲"
+    ],
+    "SiegeTank": [
+      3.0,
+      0,
+      "重甲"
+    ],
+    "SiegeTankSieged": [
+      3.0,
+      0,
+      "重甲"
+    ],
+    "Cyclone": [
+      3.0,
+      0,
+      "重甲"
+    ],
+    "Thor": [
+      6.0,
+      0,
+      "重甲"
+    ],
+    "Hellion": [
+      2.0,
+      0,
+      "轻甲"
+    ],
+    "Wraith": [
+      2.0,
+      -1,
+      "重甲"
+    ],
+    "ScienceVessel": [
+      2.0,
+      -1,
+      "轻甲"
+    ]
+  },
+  "Tychus": {
+    "TychusReaper": [
+      10.0,
+      0,
+      "轻甲"
+    ],
+    "TychusFirebat": [
+      10.0,
+      0,
+      "重甲"
+    ],
+    "TychusWarhound": [
+      10.0,
+      0,
+      "重甲"
+    ],
+    "TychusHERC": [
+      10.0,
+      0,
+      "无甲标记"
+    ],
+    "TychusGhost": [
+      10.0,
+      0,
+      "无甲标记"
+    ],
+    "TychusSpectre": [
+      10.0,
+      0,
+      "无甲标记"
+    ],
+    "TychusMedic": [
+      10.0,
+      0,
+      "轻甲"
+    ],
+    "TychusMarauder": [
+      10.0,
+      0,
+      "重甲"
+    ],
+    "TychusCoop": [
+      10.0,
+      0,
+      "无甲标记"
+    ]
+  },
+  "Vorazun": {
+    "ZealotShakuras": [
+      2.0,
+      0,
+      "轻甲"
+    ],
+    "StalkerShakuras": [
+      2.0,
+      0,
+      "重甲"
+    ],
+    "DarkTemplarShakuras": [
+      2.0,
+      0,
+      "轻甲"
+    ],
+    "DarkArchon": [
+      4.0,
+      0,
+      "无甲标记"
+    ],
+    "CorsairMP": [
+      2.0,
+      -1,
+      "轻甲"
+    ],
+    "VoidRayShakuras": [
+      4.0,
+      -1,
+      "重甲"
+    ],
+    "Oracle": [
+      3.0,
+      -1,
+      "轻甲"
+    ]
+  },
+  "Zagara": {
+    "QueenCoop": [
+      1.0,
+      0,
+      "重甲"
+    ],
+    "QueenCoopBurrowed": [
+      1.0,
+      0,
+      "重甲"
+    ],
+    "HotSSwarmling": [
+      0.5,
+      0,
+      "轻甲"
+    ],
+    "HotSSwarmlingBurrowed": [
+      0.5,
+      0,
+      "轻甲"
+    ],
+    "Zergling": [
+      0.5,
+      0,
+      "轻甲"
+    ],
+    "ZerglingBurrowed": [
+      0.5,
+      0,
+      "轻甲"
+    ],
+    "HotSSplitterlingBig": [
+      0.5,
+      0,
+      "无甲标记"
+    ],
+    "HotSSplitterlingBigBurrowed": [
+      0.5,
+      0,
+      "无甲标记"
+    ],
+    "HotSHunter": [
+      0.5,
+      0,
+      "无甲标记"
+    ],
+    "HotSHunterBurrowed": [
+      0.5,
+      0,
+      "无甲标记"
+    ],
+    "BanelingBurrowed": [
+      0.5,
+      0,
+      "无甲标记"
+    ],
+    "Baneling": [
+      0.5,
+      0,
+      "无甲标记"
+    ],
+    "InfestedAbomination": [
+      3.0,
+      0,
+      "重甲"
+    ],
+    "InfestedAbominationBurrowed": [
+      3.0,
+      0,
+      "重甲"
+    ],
+    "ZagaraCorruptor": [
+      2.0,
+      -1,
+      "重甲"
+    ],
+    "Scourge": [
+      0.5,
+      -1,
+      "轻甲"
+    ],
+    "Corruptor": [
+      2.0,
+      -1,
+      "重甲"
+    ]
+  },
+  "Zeratul": {
+    "ZeratulStalker": [
+      2.0,
+      0,
+      "重甲"
+    ],
+    "ZeratulSentry": [
+      1.0,
+      0,
+      "轻甲"
+    ],
+    "ZeratulDarkTemplar": [
+      2.0,
+      0,
+      "轻甲"
+    ],
+    "ZeratulImmortal": [
+      4.0,
+      0,
+      "重甲"
+    ],
+    "ZeratulDisruptor": [
+      3.0,
+      0,
+      "重甲"
+    ]
+  },
+  "Stetmann": {
+    "ZerglingStetmann": [
+      0.5,
+      0,
+      "轻甲"
+    ],
+    "BanelingStetmann": [
+      0.5,
+      0,
+      "无甲标记"
+    ],
+    "HydraliskStetmann": [
+      2.0,
+      1,
+      "轻甲"
+    ],
+    "LurkerStetmann": [
+      3.0,
+      1,
+      "重甲"
+    ],
+    "LurkerStetmannBurrowed": [
+      3.0,
+      1,
+      "重甲"
+    ],
+    "CorruptorStetmann": [
+      2.0,
+      -1,
+      "重甲"
+    ],
+    "BroodLordStetmann": [
+      8.0,
+      -1,
+      "重甲"
+    ],
+    "InfestorStetmann": [
+      2.0,
+      1,
+      "重甲"
+    ],
+    "InfestorStetmannBurrowed": [
+      2.0,
+      1,
+      "重甲"
+    ],
+    "UltraliskStetmann": [
+      6.0,
+      0,
+      "重甲"
+    ]
+  },
+  "Mengsk": {
+    "TrooperMengsk": [
+      1.0,
+      0,
+      "轻甲"
+    ],
+    "TrooperMengskImproved": [
+      1.0,
+      0,
+      "轻甲"
+    ],
+    "TrooperMengskFlamethrower": [
+      1.0,
+      0,
+      "重甲"
+    ],
+    "TrooperMengskAA": [
+      1.0,
+      0,
+      "轻甲"
+    ],
+    "MarauderMengsk": [
+      4.0,
+      0,
+      "重甲"
+    ],
+    "GhostMengsk": [
+      4.0,
+      0,
+      "无甲标记"
+    ],
+    "SiegeTankMengsk": [
+      6.0,
+      0,
+      "重甲"
+    ],
+    "SiegeTankMengskSieged": [
+      6.0,
+      0,
+      "重甲"
+    ],
+    "ThorMengsk": [
+      8.0,
+      0,
+      "重甲"
+    ],
+    "ThorMengskSieged": [
+      8.0,
+      0,
+      "重甲"
+    ],
+    "VikingMengskFighter": [
+      4.0,
+      -1,
+      "重甲"
+    ],
+    "VikingMengskAssault": [
+      4.0,
+      0,
+      "重甲"
+    ],
+    "MedivacMengsk": [
+      2.0,
+      -1,
+      "重甲"
+    ],
+    "BattlecruiserMengsk": [
+      10.0,
+      -1,
+      "重甲"
+    ]
+  }
+}

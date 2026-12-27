@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.wav binary
+*.ico binary
+*.ps1 -text
+*.py text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+licenses/* -text -whitespace

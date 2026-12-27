@@ -1,0 +1,744 @@
+{
+ "T1@Masters and Machines": [
+  7,
+  600,
+  300,
+  900,
+  1800
+ ],
+ "T1@Disruptive Artillery": [
+  5,
+  360,
+  360,
+  720,
+  1260
+ ],
+ "T1@Hope of the Khalai": [
+  7,
+  600,
+  300,
+  900,
+  1800
+ ],
+ "T1@Shadow Disruption": [
+  6,
+  360,
+  360,
+  720,
+  720
+ ],
+ "T1@Vanguard of Aiur": [
+  7,
+  600,
+  300,
+  900,
+  2130
+ ],
+ "T1@Fleet of the Matriarch": [
+  9,
+  600,
+  300,
+  900,
+  900
+ ],
+ "T1@Raiding Party": [
+  11,
+  435,
+  0,
+  435,
+  870
+ ],
+ "T1@Machines of War": [
+  7,
+  540,
+  0,
+  540,
+  540
+ ],
+ "T1@Dominion Battlegroup": [
+  10,
+  375,
+  0,
+  375,
+  1030
+ ],
+ "T1@Classic Mech": [
+  8,
+  600,
+  0,
+  600,
+  735
+ ],
+ "T1@Ravaging Infestation": [
+  12,
+  870,
+  0,
+  870,
+  1740
+ ],
+ "T1@Broodling Corruption": [
+  14,
+  840,
+  0,
+  840,
+  1680
+ ],
+ "T1@Explosive Threats": [
+  11,
+  840,
+  0,
+  840,
+  1680
+ ],
+ "T1@Invasionary Swarm": [
+  11,
+  840,
+  0,
+  840,
+  1680
+ ],
+ "T1@Devouring Scourge": [
+  9,
+  840,
+  0,
+  840,
+  1680
+ ],
+ "T2@Masters and Machines": [
+  7,
+  780,
+  630,
+  1390,
+  2750
+ ],
+ "T2@Disruptive Artillery": [
+  5,
+  570,
+  570,
+  1040,
+  2100
+ ],
+ "T2@Hope of the Khalai": [
+  11,
+  950,
+  550,
+  1200,
+  3400
+ ],
+ "T2@Shadow Disruption": [
+  11,
+  590,
+  590,
+  660,
+  2920
+ ],
+ "T2@Vanguard of Aiur": [
+  5,
+  1600,
+  1040,
+  1470,
+  2640
+ ],
+ "T2@Fleet of the Matriarch": [
+  11,
+  950,
+  550,
+  1350,
+  3350
+ ],
+ "T2@Raiding Party": [
+  12,
+  1135,
+  0,
+  870,
+  1935
+ ],
+ "T2@Machines of War": [
+  9,
+  1800,
+  0,
+  510,
+  2900
+ ],
+ "T2@Dominion Battlegroup": [
+  13,
+  810,
+  0,
+  765,
+  2765
+ ],
+ "T2@Classic Mech": [
+  10,
+  1050,
+  0,
+  1050,
+  1875
+ ],
+ "T2@Ravaging Infestation": [
+  11,
+  1765,
+  0,
+  1725,
+  3125
+ ],
+ "T2@Broodling Corruption": [
+  15,
+  1500,
+  0,
+  1500,
+  2565
+ ],
+ "T2@Explosive Threats": [
+  11,
+  1220,
+  0,
+  1145,
+  2170
+ ],
+ "T2@Invasionary Swarm": [
+  19,
+  1160,
+  0,
+  580,
+  2930
+ ],
+ "T2@Devouring Scourge": [
+  11,
+  1500,
+  0,
+  1500,
+  1645
+ ],
+ "T3@Masters and Machines": [
+  7,
+  1400,
+  1000,
+  1310,
+  2540
+ ],
+ "T3@Disruptive Artillery": [
+  5,
+  1270,
+  770,
+  1920,
+  2040
+ ],
+ "T3@Hope of the Khalai": [
+  10,
+  1070,
+  820,
+  1730,
+  5280
+ ],
+ "T3@Shadow Disruption": [
+  13,
+  1620,
+  1320,
+  1080,
+  11100
+ ],
+ "T3@Vanguard of Aiur": [
+  6,
+  1480,
+  960,
+  2380,
+  2440
+ ],
+ "T3@Fleet of the Matriarch": [
+  11,
+  1340,
+  770,
+  1960,
+  5460
+ ],
+ "T3@Raiding Party": [
+  11,
+  1730,
+  0,
+  1060,
+  2705
+ ],
+ "T3@Machines of War": [
+  11,
+  2275,
+  300,
+  160,
+  10505
+ ],
+ "T3@Dominion Battlegroup": [
+  9,
+  1465,
+  0,
+  1425,
+  2230
+ ],
+ "T3@Classic Mech": [
+  8,
+  1545,
+  0,
+  1535,
+  2595
+ ],
+ "T3@Ravaging Infestation": [
+  11,
+  1945,
+  0,
+  1060,
+  3780
+ ],
+ "T3@Broodling Corruption": [
+  14,
+  1780,
+  0,
+  1055,
+  3815
+ ],
+ "T3@Explosive Threats": [
+  11,
+  1945,
+  0,
+  1030,
+  2135
+ ],
+ "T3@Invasionary Swarm": [
+  22,
+  2475,
+  0,
+  800,
+  10515
+ ],
+ "T3@Devouring Scourge": [
+  9,
+  2010,
+  0,
+  1145,
+  3660
+ ],
+ "T4@Masters and Machines": [
+  9,
+  1520,
+  1120,
+  2360,
+  9200
+ ],
+ "T4@Disruptive Artillery": [
+  5,
+  1780,
+  1230,
+  2790,
+  4730
+ ],
+ "T4@Hope of the Khalai": [
+  8,
+  2050,
+  1210,
+  3060,
+  9610
+ ],
+ "T4@Shadow Disruption": [
+  10,
+  2440,
+  2680,
+  2540,
+  8500
+ ],
+ "T4@Vanguard of Aiur": [
+  7,
+  1900,
+  1500,
+  3040,
+  9630
+ ],
+ "T4@Fleet of the Matriarch": [
+  5,
+  1560,
+  980,
+  2470,
+  6540
+ ],
+ "T4@Raiding Party": [
+  12,
+  2160,
+  0,
+  45,
+  6290
+ ],
+ "T4@Machines of War": [
+  10,
+  3340,
+  300,
+  2620,
+  9115
+ ],
+ "T4@Dominion Battlegroup": [
+  8,
+  1995,
+  0,
+  1955,
+  6060
+ ],
+ "T4@Classic Mech": [
+  7,
+  2270,
+  0,
+  2110,
+  6280
+ ],
+ "T4@Ravaging Infestation": [
+  10,
+  3335,
+  0,
+  2920,
+  7700
+ ],
+ "T4@Broodling Corruption": [
+  12,
+  2530,
+  0,
+  2460,
+  6600
+ ],
+ "T4@Explosive Threats": [
+  8,
+  2690,
+  0,
+  2280,
+  6700
+ ],
+ "T4@Invasionary Swarm": [
+  17,
+  3160,
+  0,
+  1960,
+  7860
+ ],
+ "T4@Devouring Scourge": [
+  7,
+  2310,
+  0,
+  2220,
+  6960
+ ],
+ "T5@Masters and Machines": [
+  7,
+  2110,
+  2530,
+  4380,
+  5030
+ ],
+ "T5@Disruptive Artillery": [
+  4,
+  1950,
+  1800,
+  2300,
+  3970
+ ],
+ "T5@Hope of the Khalai": [
+  7,
+  2850,
+  1650,
+  4000,
+  8350
+ ],
+ "T5@Shadow Disruption": [
+  8,
+  1820,
+  1900,
+  2140,
+  11180
+ ],
+ "T5@Vanguard of Aiur": [
+  5,
+  1330,
+  3210,
+  4330,
+  4850
+ ],
+ "T5@Fleet of the Matriarch": [
+  4,
+  2550,
+  1450,
+  3800,
+  8000
+ ],
+ "T5@Raiding Party": [
+  11,
+  4030,
+  0,
+  2970,
+  8155
+ ],
+ "T5@Machines of War": [
+  5,
+  3440,
+  0,
+  2310,
+  9180
+ ],
+ "T5@Dominion Battlegroup": [
+  7,
+  2910,
+  0,
+  2800,
+  6985
+ ],
+ "T5@Classic Mech": [
+  3,
+  4155,
+  0,
+  3795,
+  8230
+ ],
+ "T5@Ravaging Infestation": [
+  6,
+  4025,
+  0,
+  3750,
+  8025
+ ],
+ "T5@Broodling Corruption": [
+  8,
+  3755,
+  0,
+  3670,
+  7825
+ ],
+ "T5@Explosive Threats": [
+  8,
+  4235,
+  0,
+  3865,
+  8180
+ ],
+ "T5@Invasionary Swarm": [
+  14,
+  3080,
+  0,
+  1960,
+  10520
+ ],
+ "T5@Devouring Scourge": [
+  7,
+  2450,
+  0,
+  2330,
+  6825
+ ],
+ "T6@Masters and Machines": [
+  3,
+  3190,
+  3260,
+  6310,
+  12850
+ ],
+ "T6@Shadow Disruption": [
+  3,
+  2580,
+  2900,
+  5480,
+  7580
+ ],
+ "T6@Vanguard of Aiur": [
+  3,
+  5170,
+  3330,
+  8380,
+  15350
+ ],
+ "T6@Fleet of the Matriarch": [
+  3,
+  3450,
+  2450,
+  5700,
+  11700
+ ],
+ "T6@Raiding Party": [
+  7,
+  7070,
+  0,
+  3090,
+  10750
+ ],
+ "T6@Machines of War": [
+  3,
+  8370,
+  0,
+  5630,
+  9350
+ ],
+ "T6@Dominion Battlegroup": [
+  4,
+  5400,
+  0,
+  4820,
+  11015
+ ],
+ "T6@Classic Mech": [
+  3,
+  5500,
+  0,
+  5400,
+  11400
+ ],
+ "T6@Ravaging Infestation": [
+  4,
+  6515,
+  0,
+  5945,
+  12650
+ ],
+ "T6@Broodling Corruption": [
+  5,
+  4460,
+  0,
+  4135,
+  10490
+ ],
+ "T6@Explosive Threats": [
+  6,
+  5240,
+  0,
+  5040,
+  11110
+ ],
+ "T6@Invasionary Swarm": [
+  7,
+  6495,
+  0,
+  6075,
+  12495
+ ],
+ "T6@Devouring Scourge": [
+  6,
+  3600,
+  0,
+  3500,
+  9215
+ ],
+ "T7@Classic Mech": [
+  3,
+  6800,
+  0,
+  45,
+  6890
+ ],
+ "T7@Ravaging Infestation": [
+  3,
+  9075,
+  0,
+  8295,
+  14875
+ ],
+ "T7@Devouring Scourge": [
+  4,
+  4615,
+  0,
+  285,
+  10375
+ ],
+ "T1@Towering Walkers": [
+  4,
+  1200,
+  600,
+  900,
+  2040
+ ],
+ "T7@Invasionary Swarm": [
+  6,
+  14010,
+  0,
+  7750,
+  16220
+ ],
+ "T1@Shadow Tech": [
+  5,
+  300,
+  0,
+  300,
+  300
+ ],
+ "T2@Shadow Tech": [
+  8,
+  725,
+  0,
+  725,
+  1175
+ ],
+ "T3@Shadow Tech": [
+  6,
+  1540,
+  0,
+  1390,
+  2190
+ ],
+ "T4@Shadow Tech": [
+  5,
+  2350,
+  0,
+  1600,
+  6500
+ ],
+ "T5@Shadow Tech": [
+  3,
+  3750,
+  0,
+  3565,
+  7860
+ ],
+ "T6@Hope of the Khalai": [
+  3,
+  8900,
+  4610,
+  7360,
+  13780
+ ],
+ "T7@Raiding Party": [
+  4,
+  10295,
+  0,
+  135,
+  11850
+ ],
+ "T7@Dominion Battlegroup": [
+  3,
+  6575,
+  0,
+  6215,
+  12515
+ ],
+ "T7@Broodling Corruption": [
+  3,
+  5350,
+  0,
+  4960,
+  11150
+ ],
+ "T7@Explosive Threats": [
+  3,
+  6665,
+  0,
+  6305,
+  12290
+ ],
+ "T2@Towering Walkers": [
+  6,
+  980,
+  530,
+  1440,
+  3510
+ ],
+ "T5@Towering Walkers": [
+  3,
+  2100,
+  1550,
+  2260,
+  8640
+ ],
+ "T3@Towering Walkers": [
+  4,
+  2620,
+  920,
+  1740,
+  4960
+ ]
+}
