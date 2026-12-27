@@ -1,7 +1,9 @@
-"""本地短句。Tk 只排一个续句，下一波或新对局会取消它。"""
+"""本地短句。Tk 只排一串续句，下一波或新对局会取消它。"""
 
 from functools import lru_cache
+import hashlib
 import math
+import re
 import time
 import wave
 import winsound
@@ -20,6 +22,25 @@ def wave_clips(kind, remaining, report):
     return kind, "kw_spread" if report.spread else ""
 
 
+def direction_text(label):
+    """Normalize a wave.lane() label into a short spoken direction."""
+    text = str(label or "").strip()
+    if not text or text == "红点":
+        return ""
+    text = re.sub(r"[（(][^）)]*[）)]", "", text)
+    text = text.replace("＋", "和").replace("+", "和").replace("&", "和")
+    text = text.replace("·", "").replace(" ", "")
+    return text.strip()
+
+
+def direction_clip(label):
+    """Return the clip name for a spoken direction, or empty for no direction."""
+    text = direction_text(label)
+    if not text:
+        return ""
+    return "dir_" + hashlib.sha1(text.encode("utf-8")).hexdigest()[:12]
+
+
 @lru_cache(maxsize=64)
 def duration(path):
     try:
@@ -33,18 +54,25 @@ class Player:
     def __init__(self, root, folder, enabled):
         self.root, self.folder, self.enabled = root, folder, enabled
         self.pending = None
+        self._followups = []
+        self._direction = ""
         self.busy_until = 0
         self._repeat_until = {}
 
     def reset(self):
         self._repeat_until.clear()
         self._cancel_keyword()
+        self._direction = ""
 
     def _cancel_keyword(self):
         if self.pending is not None:
             self.root.after_cancel(self.pending)
             self.pending = None
+        self._followups = []
         self.busy_until = 0
+
+    def set_direction(self, label):
+        self._direction = direction_clip(label)
 
     def _start(self, name):
         path = self.folder / f"act_{name}.wav"
@@ -77,9 +105,16 @@ class Player:
         if name in GENERIC_REMINDERS:
             self._repeat_until[name] = now + REPEAT_SECONDS
         self.busy_until = time.monotonic() + max(1.8, seconds)
+        followups = []
+        if name.startswith("red_") and self._direction:
+            followups.append(self._direction)
+        self._direction = ""
         if keyword:
+            followups.append(keyword)
+        self._followups = followups
+        if self._followups:
             self.pending = self.root.after(
-                math.ceil(seconds * 1000) + 60, self._follow, keyword
+                math.ceil(seconds * 1000) + 60, self._follow, self._followups.pop(0)
             )
 
     def _follow(self, keyword):
@@ -87,3 +122,9 @@ class Player:
         if self.enabled():
             seconds = self._start(keyword)
             self.busy_until = max(self.busy_until, time.monotonic() + seconds)
+            if self._followups:
+                self.pending = self.root.after(
+                    max(60, math.ceil(seconds * 1000) + 60),
+                    self._follow,
+                    self._followups.pop(0),
+                )

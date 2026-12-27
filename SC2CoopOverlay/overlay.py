@@ -26,7 +26,7 @@ def checked_config():
         current = src = config.Path(config.config_path())
         # 首次启动只读旧版设置。Runtime.shutdown 始终写回本版的独立目录。
         if not src.exists() and src.parent.name == config.PROFILE:
-            for version in ("test18fix", "test18", "commander-lab", "v075", "v074", "v073", "v072", "v071"):
+            for version in ("radar-preview", "test18fix", "test18", "commander-lab", "v075", "v074", "v073", "v072", "v071"):
                 legacy = src.parents[1] / version / src.name
                 if legacy.is_file():
                     src = legacy
@@ -235,6 +235,7 @@ class Overlay(SyncUI, Interface, Tactics, Runtime):
             bool(now % 1),
             self._mutation_ticks(now),
             self._commander_clock(),
+            self.train_view(),
             lead,
             self._ocr_token,
         )

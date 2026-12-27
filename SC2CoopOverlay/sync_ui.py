@@ -10,6 +10,8 @@ import zagara, vorazun
 import live, temple, temple_clock, clearance, ascension
 import balance, griffin, resync
 import lock_stop
+import train_clock
+import mutation_watch
 import upgrade_alerts
 
 
@@ -22,6 +24,8 @@ class SyncUI:
             self._lock_stop = None
         if self.current_map == ascension.MAP and not self.demo:
             return self._chain.align(schedule)
+        if self.current_map == train_clock.MAP:
+            return self._trains.align(schedule)
         if self.current_map.startswith("往日神庙") and self._sections:
             selection = {
                 t for k, g in self._sections if k == self.current_map for t in g
@@ -64,6 +68,8 @@ class SyncUI:
 
     def reset_readings(self):
         self._lock_stop = None
+        self._trains = train_clock.Timetable()
+        self._factors = mutation_watch.Watch()
         self._temple = temple.Temple()
         self._chain = ascension.Tracker()
         self._sections = set()
@@ -207,6 +213,11 @@ class SyncUI:
                 self._sync_commander_applied = self._auto_prestige = False
         frame = self._calibration.review(frame)
         self._live_time = frame.t
+        if self.cfg.get("auto_mutators", True):
+            new = self._factors.observe(getattr(frame, "factors", None), frame.t, self.game_time)
+            for key in new:
+                if key in self.mutations:
+                    self.preferences[key].set(True)
         self._primal.observe(frame)
         self._couple.observe(frame)
         self._pump.observe(frame)
@@ -301,6 +312,10 @@ class SyncUI:
         if known and frame.cid == "Artanis" and frame.ally:
             self._hierarch.ally = frame.ally
         clock_map = self.current_map
+        if clock_map == train_clock.MAP and not self.manual_map and not self.demo:
+            self._trains.observe(frame, self._live_owner, self.data, self.game_time)
+        else:
+            self._trains.previous = None
         if clock_map == lock_stop.MAP and not self.manual_map:
             if self._lock_stop is None:
                 self._lock_stop = lock_stop.Tracker()

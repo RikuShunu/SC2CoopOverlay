@@ -1,5 +1,6 @@
 import raynor, bridge, queen, kerrigan
 import waveclock, fenixstrip, hierarch, spear, fenix
+from dataclasses import replace as replace_view
 import blueprint, battle
 import brood_ui, zagara, swarm_panel
 import eclipse, vorazun
@@ -19,6 +20,7 @@ from launch_row import LaunchRow
 
 import tkinter as tk
 import upgrade_alerts
+import mutation_watch
 import balance, petview, dial
 from tkinter import ttk
 import math
@@ -313,6 +315,7 @@ class Interface(petview.PetControls):
             self.update_pet()
 
     def _toggle_collapsed(self):
+        self._radar.hide()
         self._pressed = None
         self._clear_hover()
         self._positions[self.collapsed] = self.root.winfo_x(), self.root.winfo_y()
@@ -518,6 +521,7 @@ class Interface(petview.PetControls):
             return seq[0][2] + (f"等{len(seq)}项" if len(seq) > 1 else "")
 
         alerts = []
+        train = self.train_view()
         if urgent:
             alerts.append(view.header)
             if danger:
@@ -526,6 +530,8 @@ class Interface(petview.PetControls):
                 alerts[0] = "预计攻基地 · 看运输机位置" + (
                     (" · " + self.risk(wave, comp).warning) if danger else ""
                 )
+        if train:
+            alerts.append(train.bubble[1])
         finished = self._finish.message if self.in_game else None
         if finished:
             alerts.append(finished.names + "升级完成")
@@ -537,25 +543,31 @@ class Interface(petview.PetControls):
         if first and not alerts:
             alerts.append(brief(first) + "还没开始")
         nuclear_level = self._nuclear.level(now) if self.in_game and not self.demo and cid not in self._coach_off else 0
+        mutations = []
         if self.in_game and not alerts:
-            mutations = []
-            for key in ("rift", "revive"):
+            for key in ("rift", "revive", "deploy"):
                 if self.preferences[key].get():
-                    desc, wait = mutator(key, now, self._revive_anchor)
+                    if key == "revive" and self._factors.notice(now):
+                        mutations.append((0, f"虚空重生者 ×{self._factors.reading(now)}", "seen"))
+                        continue
+                    desc, wait = self._mutation_eta(key, now)
                     if wait is not None and 0 < wait <= 10:
                         text = self.mutations[key] + desc + f" {math.ceil(wait)} 秒"
-                        mutations.append((wait, text))
+                        mutations.append((wait, text, key))
             # 同时进入十秒窗时，两行按实际到期先后排列。红点和攻防仍优先。
-            alerts.extend(text for _, text in sorted(mutations))
-            if len(mutations) == 1 and nuclear_level == 2:
-                alerts.append("防核·基地留反隐")
+            mutations.sort()
+            alerts.extend(text for _, text, _ in mutations)
+            if mutations and nuclear_level == 2:
+                alerts.insert(1, "防核·基地留反隐")
         has_regroup = "regroup" in petview.REACTIONS.get(cid, ())
         same_match = self._loss.identity in (None, (self.current_map, cid))
         loss = (self._loss.until > now and same_match) or (
             self.demo and 1385.2 < now < 1389
         )
         # 只让出当前画面，不重置战损截止时间。
-        regroup = self.in_game and loss and not alerts and nuclear_level != 2
+        # 第一班车可能与上一波战损相接。预告前五秒共用两行，最后十秒还给列车。
+        share_train = bool(train and train.seconds > 10 and alerts == [train.bubble[1]])
+        regroup = self.in_game and loss and (not alerts or share_train) and nuclear_level != 2
         if cid == "Swann":
             if self.demo:
                 regroup = 1388 <= now < 1388 + battle.SWANN_LOSS_SECONDS and not alerts
@@ -818,6 +830,38 @@ class Interface(petview.PetControls):
             # 气泡和挂件同时缩小时，保留最末的反隐动作。
             detail = "有核弹·基地留反隐" if L.b < 0.33 else "敌方有核弹 · 基地留反隐"
             speech = ("red", "幽灵可能潜入", detail)
+        forecast_seconds = None
+        if mutations:
+            # 不把普通波次的敌军、方位套在突变上，尤其是动态选点的进攻部署。
+            detail = {"deploy": "留意部队附近的空投", "rift": "及时清理裂隙",
+                      "revive": "优先击杀重生者", "seen": "同步时在场 · 优先清理"}
+            speech = ("gold", alerts[0], alerts[1] if len(alerts) > 1 else detail[mutations[0][2]])
+            if mutations[0][0] > 0:
+                forecast_seconds = math.ceil(mutations[0][0])
+        elif (not active and not urgent and not alerts and not self._hover and not nuclear_level
+              and (not wave or self.current_map == "亡者之夜")
+              and self.in_game and self.cfg["persistent_bubble"] and not regroup):
+            # 亡者之夜的常规空投可能还很远。较早到达的部署优先，不能覆盖真正的红点。
+            status = []
+            if self.preferences["deploy"].get():
+                _, left = self._mutation_eta("deploy", now)
+                if not wave or left < wave["t"] - now:
+                    forecast_seconds = math.ceil(left)
+                    status.append("进攻部署 · 预计空投")
+            if ((status or not wave) and self.preferences["revive"].get()
+                    and "revive" in self._factors.detected):
+                desc, _ = self._mutation_eta("revive", now)
+                status.append("重生者 " + desc)
+            if status:
+                speech = ("cyan", status[0], status[1] if len(status) > 1 else "突变提醒 · 测试中")
+        if train and not urgent and nuclear_level != 2 and not (finished or countdown):
+            speech = ("gold", dialogue.LOSS_TITLE, train.bubble[1]) if regroup else train.bubble
+            forecast_seconds = train.seconds
+        if forecast_seconds is not None:
+            # 只有挂件表盘跟随当前气泡。量谱、战术和下一波判断始终按真正的红点计算。
+            sec, active, danger = forecast_seconds, False, []
+            self._dial_text = eta = self._m.fmt_time(sec)
+            view = replace_view(view, seconds=sec, active=False, following=None)
         self._speech = speech
         # 连续刻度或独立技能阈值仍逐秒刷新。分段圆表只在下一格或资料变化时重绘。
         tick_mark = eta if cid in ("Zagara", "Tychus", "Fenix") else dial.steps(sec, active)
@@ -1794,22 +1838,29 @@ class Interface(petview.PetControls):
         }
         self._deploy_anchor = self._revive_anchor = None
         self.mutbar = self._txt(self.header, "", GOLD, 8, True, wraplength=p(355))
-        self._txt(parent, "本局突变", FG, 10, True).pack(anchor="w")
-        self._txt(
+        self._txt(parent, "本局突变  ·  测试中", FG, 10, True).pack(anchor="w")
+        self.preferences["auto_mutators"] = tk.BooleanVar(value=self.cfg["auto_mutators"])
+        tk.Checkbutton(
+            parent, text="自动匹配已验证的因子", variable=self.preferences["auto_mutators"],
+            bg=BG, fg=FG, selectcolor=PANEL, activebackground=BG, activeforeground=ICE,
+            font=(FONT, 9), highlightthickness=0, command=self.apply_prefs,
+        ).pack(anchor="w")
+        self.factor_note = self._txt(
             parent,
-            "手选已启用的因子。收起后保留计时，结束后清空。",
+            "",
             DIM,
             9,
             wraplength=p(348),
-        ).pack(anchor="w", pady=p(5))
+        )
+        self.factor_note.pack(anchor="w", pady=p(5))
         self.mutdetail = {}
         tips = [
             "靠近会同化，优先远程击杀。每只基础生命 450。",
-            "首轮约 04:50，后续可能偏移。可按实际落地校时。",
+            "约 04:50 起每 2 分 10 秒一轮，提前 10 秒提示。可按落地校时。",
             "显示英雄池补充时间，英雄随符合条件的波次出场。",
             "敌方单位永久隐形，每波都要带反隐。",
             "02:20 起每 90 秒刷新，08:20 起每次 4 个。",
-            "首杀后约 10 秒，之后约每 55 秒。最多同时 4 只。",
+            "自动按同步快照报数量增加，可能晚约 30 游戏秒。手动计时仅供参考。",
         ]
         for (key, name), tip in zip(self.mutations.items(), tips):
             v = self.preferences[key] = tk.BooleanVar(value=False)
@@ -1843,7 +1894,7 @@ class Interface(petview.PetControls):
                 self.preferences["revive"].set(True)
                 self.changed()
 
-        controls = self._frame(parent)
+        self.revive_controls = controls = self._frame(parent)
         controls.pack(fill="x", pady=p(2))
         for title, first in (("刚击杀首个敌人", True), ("重生者刚出现", False)):
             self._btn(controls, title, lambda v=first: reanchor(v), SOFT, ICE).pack(
@@ -1856,9 +1907,8 @@ class Interface(petview.PetControls):
                 self.preferences["deploy"].set(True)
                 self.changed()
 
-        self._btn(parent, "进攻部署刚落地，重新计时", calibrate, SOFT, ICE).pack(
-            fill="x", pady=p(5)
-        )
+        self.deploy_reset = self._btn(parent, "进攻部署刚落地，重新计时", calibrate, SOFT, ICE)
+        self.deploy_reset.pack(fill="x", pady=p(5))
 
     def _mutation_ticks(self, now):
         # 手动校时会落在非整秒。周期为整数，按与锚点的整秒差刷新两层缓存。
@@ -1869,20 +1919,35 @@ class Interface(petview.PetControls):
             )
         )
 
+    def _mutation_eta(self, key, now):
+        if key == "revive" and "revive" in self._factors.detected:
+            count = self._factors.reading(now)
+            if count is None:
+                return "待同步", None
+            return f"上次同步 {count}/4", None
+        anchor = self._revive_anchor if key == "revive" else self._deploy_anchor
+        return mutator(key, now, anchor)
+
     def mutation_display(self):
         now = self.game_time
         highlights = []
+        names = [info[2] + ("（仅识别）" if key == "outbreak" else "")
+                 for key, info in mutation_watch.PROVEN.items() if key in self._factors.detected]
+        note = "已识别　" + "、".join(names) if names else "可手动勾选，取消后本局不再自动开启。"
+        if self.factor_note.cget("text") != note:
+            self.factor_note.configure(text=note)
+            if "revive" in self._factors.detected:
+                self.revive_controls.pack_forget()
+            elif not self.revive_controls.winfo_manager():
+                self.revive_controls.pack(fill="x", pady=self.px(2), before=self.deploy_reset)
+            self.root.after_idle(self._fit_height)
         for key, name in self.mutations.items():
             selected = self.preferences[key].get()
             text = "未开启"
             if selected:
                 text = "等待开局"
                 if self.in_game:
-                    desc, eta = mutator(
-                        key,
-                        now,
-                        self._revive_anchor if key == "revive" else self._deploy_anchor,
-                    )
+                    desc, eta = self._mutation_eta(key, now)
                     text = desc
                     if eta is not None:
                         text += "  " + self._m.fmt_time(math.ceil(eta))
@@ -1901,6 +1966,8 @@ class Interface(petview.PetControls):
                         )
                     elif key == "unseen":
                         highlights.append((999, "全隐"))
+                    elif key == "revive" and key in self._factors.detected:
+                        highlights.append((998, "重生者 " + text))
             self.mutdetail[key].configure(text=text, fg=ICE if selected else DIM)
         if highlights:
             highlights.sort()
@@ -1947,7 +2014,7 @@ class Interface(petview.PetControls):
                 f, var, list(map(str, opts)), width=9, on_change=self.apply_prefs
             ).pack(side="right")
         for key, label in [
-            ("sound", "语音提醒（红点、关键词和攻防）"),
+            ("sound", "语音提醒（红点、攻防、列车和突变）"),
             ("ocr_auto", "悬停识别敌方编队"),
             ("auto_upgrades", "自动读取支持的升级线"),
             ("suggest_first", "额外提醒还没点过的升级（首升）"),
@@ -1990,6 +2057,11 @@ class Interface(petview.PetControls):
 
     def apply_prefs(self):
         old = self.cfg["auto_army"]
+        if self.cfg["auto_mutators"] and not self.preferences["auto_mutators"].get():
+            for key in self._factors.detected:
+                if key in self.mutations:
+                    self.preferences[key].set(False)
+            self._factors = mutation_watch.Watch()
         for key, v in self.preferences.items():
             if key in self.mutations:
                 continue
@@ -2317,6 +2389,7 @@ class Interface(petview.PetControls):
         panel = (
             focus.active,
             focus.urgent,
+            self.train_view(),
             focus.lanes if ev else "",
             focus.gathering,
             focus.following and focus.following["t"],
@@ -2421,12 +2494,18 @@ class Interface(petview.PetControls):
             sub += (
                 f"  /  {waveclock.lane(imminent)} {math.ceil(imminent['t'] - now)} 秒"
             )
+        train = self.train_view() if not focus.urgent else None
+        if train:
+            sub = train.bubble[2]
+            title = train.title
+            remaining = train.seconds
+            tag, shade, clock = "列车预报", GOLD, fmt(remaining)
         self.timer.configure(
             text=clock,
             fg=shade,
             font=("Consolas", 19 if len(clock) > 5 else 23, "bold"),
         )
-        self.timer_tag.configure(text=tag if ev else "红点计时", fg=shade)
+        self.timer_tag.configure(text=tag if ev or train else "红点计时", fg=shade)
         self.strip.configure(bg=shade)
         self.headline.configure(text=title)
         if self.in_game or self.demo:
@@ -2439,7 +2518,7 @@ class Interface(petview.PetControls):
         width = self.px(364)
         frac = (
             max(0, min(1, 1 - remaining / max(60, self.cfg["lead_seconds"])))
-            if ev
+            if ev or train
             else 0
         )
         self.progress.coords(self.fill, 0, 0, int(frac * width), self.px(3))
@@ -2924,10 +3003,7 @@ def mutator(key, now, anchor=None):
         amount = 1 if t < 748 else 2 if t < 1108 else 4 if t < 1428 else 5
         return "×" + str(amount), t - now
     if key == "deploy":
-        t = anchor if anchor is not None else 290
-        if now >= t:
-            t += 130 * (int((now - t) // 130) + 1)
-        return "约", t - now
+        return "约", mutation_watch.deployment(now, anchor)[1]
     if key == "hero":
         t = next(
             (t for t in (*range(300, 841, 90), *range(900, 1201, 60)) if t > now), None

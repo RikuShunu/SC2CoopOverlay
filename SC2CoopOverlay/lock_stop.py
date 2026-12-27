@@ -19,7 +19,8 @@ STEP = 1 / 16
 PERIOD = 240
 
 
-def _reading(frame, owner, comps):
+def stop_sample(frame, owner):
+    """天锁和列车共用本人时停证据。校时量分别由各自的地图决定。"""
     s = frame.eclipse
     if (
         frame.cid != "Vorazun"
@@ -36,10 +37,18 @@ def _reading(frame, owner, comps):
         or s.stop % STEP
     ):
         return
+    return (owner, s.p), frame.t, s.stop
+
+
+def _reading(frame, owner, comps):
+    sample = stop_sample(frame, owner)
+    if not sample:
+        return
     # 只用 probe.enemy 校验过的当前帧完整标题，不能用下拉框或上一帧的值。
     matches = [c["id"] for c in comps if c["zh"] == frame.comp]
     if len(matches) == 1 and matches[0] in ENTRY:
-        return (owner, s.p, matches[0]), frame.t, s.stop
+        identity, t, stop = sample
+        return (*identity, matches[0]), t, stop
 
 
 class Tracker:

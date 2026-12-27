@@ -1,7 +1,8 @@
-"""用真实 WAV 与模拟播放设备验证两段式提醒。运行测试不会发声。"""
+"""用真实 WAV 与模拟播放设备验证主句、方位及风险。运行测试不会发声。"""
 
 from pathlib import Path
 from unittest.mock import patch
+import json
 import wave
 
 import danger
@@ -9,6 +10,7 @@ import engine
 import main
 from ui import risk
 import voice
+import waveclock
 
 
 def assess(units=(), unseen=False, profile="通用混编", t=800):
@@ -39,8 +41,9 @@ def verify():
         "upgrade_any",
         "upgrade_both",
     )
-    for n in names:
-        path = folder / f"act_{n}.wav"
+    files = sorted(folder.glob("act_*.wav"))
+    assert {folder / f"act_{n}.wav" for n in names} <= set(files)
+    for path in files:
         assert 0.25 < voice.duration(path) < 4
         with wave.open(str(path)) as src:
             assert (src.getframerate(), src.getsampwidth(), src.getnchannels()) == (
@@ -49,6 +52,18 @@ def verify():
                 1,
             )
             assert len(src.readframes(src.getnframes())) == src.getnframes() * 2
+    maps = json.loads((engine.DATA / "schedules.json").read_text(encoding="utf-8"))["maps"]
+    directions = set()
+    for schedule in maps.values():
+        for event in schedule.get("events", []):
+            if event.get("wave"):
+                clip = voice.direction_clip(waveclock.lane(event))
+                if clip:
+                    directions.add(clip)
+                    assert 0.25 < voice.duration(folder / f"act_{clip}.wav") < 4
+    assert len(directions) == 38
+    assert directions == {p.stem[4:] for p in folder.glob("act_dir_*.wav")}
+    assert not voice.direction_clip("红点")
 
     for units, unseen, key in (
         ((), False, ""),
@@ -76,7 +91,7 @@ def verify():
     assert not assess(("Banshee",), t=710).detection
     assert assess(("SiegeTank",), profile="重装地面").spread
     assert not assess(("SiegeTank",), profile="密集空军").spread
-    print("10 PCM clips / red warnings / threat combinations OK")
+    print(len(files), "PCM clips /", len(directions), "directions / threat combinations OK")
 
 
 def playback(a):
@@ -146,6 +161,18 @@ def playback(a):
             a._play_alert("red_soon", event, 15)
             a._speaker.reset()
             assert not queue
+            a._play_alert("red_soon", dict(event, label="红点-左上+右下"), 15)
+            assert a._play_alert("train_pair") is False
+            advance()
+            assert a._play_alert("mut_deploy") is False
+            advance()
+            assert played[-3:] == ["red_soon", voice.direction_clip("左上＋右下"), "kw_stealth"]
+            for extra in ("train_upper", "train_middle", "train_pair", "train_bonus",
+                          "train_extra", "mut_reanimator", "mut_deploy"):
+                a._speaker.reset()
+                a._play_alert(extra)
+                assert played[-1] == extra and not queue
+            a._speaker.reset()
             a._play_alert("attack_due")
             assert played[-1] == "attack_due"
             a.demo = True
@@ -200,9 +227,39 @@ def nearby_research():
     print("Nearby reminders merge, priority, missing files and reset OK")
 
 
+def direction_sequence():
+    class Root:
+        def __init__(self):
+            self.jobs = []
+
+        def after(self, ms, fn, arg):
+            self.jobs.append((ms, fn, arg))
+            return len(self.jobs)
+
+        def after_cancel(self, job):
+            pass
+
+    root = Root()
+    player = voice.Player(root, engine.DATA / "voice", lambda: True)
+    played = []
+    with patch.object(
+        voice.winsound,
+        "PlaySound",
+        lambda p, f: played.append(Path(p).stem[4:]),
+    ):
+        player.set_direction("左上")
+        player.play("red_soon", "kw_both")
+        while root.jobs:
+            _ms, fn, arg = root.jobs.pop(0)
+            fn(arg)
+    assert played == ["red_soon", voice.direction_clip("左上"), "kw_both"], played
+    print("Direction, then threat keyword sequence OK")
+
+
 if __name__ == "__main__":
     verify()
     nearby_research()
+    direction_sequence()
     instance = main.create(["--test"])
     try:
         playback(instance)

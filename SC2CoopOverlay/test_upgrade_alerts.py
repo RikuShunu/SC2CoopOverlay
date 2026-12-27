@@ -40,9 +40,9 @@ def verify_clips(a):
                 batches += 1
     folder = engine.DATA / "voice"
     present = {p.stem[4:] for p in folder.glob("act_*.wav")}
-    assert heard == present - {s for s in present if s.startswith(("kw_", "red_"))}, (
-        present - heard
-    )
+    # 红点的方向、关键词与列车在各自的测试中穷举。升级集合依旧严格相等。
+    upgrades = {s for s in present if not s.startswith(("kw_", "red_", "dir_", "train_", "mut_"))}
+    assert heard == upgrades, (heard - upgrades, upgrades - heard)
     for k in present:
         with wave.open(str(folder / f"act_{k}.wav")) as wav:
             assert wav.getparams()[0:3] == (1, 2, 24000)

@@ -850,7 +850,8 @@
         {
           "t": 300,
           "wave": false,
-          "label": "上车",
+          "train": "upper",
+          "label": "上路列车",
           "meta": ""
         },
         {
@@ -868,7 +869,8 @@
         {
           "t": 480,
           "wave": false,
-          "label": "下车",
+          "train": "middle",
+          "label": "中路列车",
           "meta": ""
         },
         {
@@ -880,13 +882,15 @@
         {
           "t": 660,
           "wave": false,
-          "label": "上车",
+          "train": "upper",
+          "label": "上路列车",
           "meta": ""
         },
         {
           "t": 720,
           "wave": false,
-          "label": "奖励车",
+          "train": "bonus",
+          "label": "下路奖励列车",
           "meta": ""
         },
         {
@@ -898,7 +902,8 @@
         {
           "t": 840,
           "wave": false,
-          "label": "上&下一起",
+          "train": "pair",
+          "label": "上中双列车",
           "meta": ""
         },
         {
@@ -910,7 +915,8 @@
         {
           "t": 1020,
           "wave": false,
-          "label": "下车",
+          "train": "middle",
+          "label": "中路列车",
           "meta": ""
         },
         {
@@ -922,13 +928,15 @@
         {
           "t": 1200,
           "wave": false,
-          "label": "上&下一起",
+          "train": "pair",
+          "label": "上中双列车",
           "meta": ""
         },
         {
           "t": 1260,
           "wave": false,
-          "label": "奖励车",
+          "train": "bonus",
+          "label": "下路奖励列车",
           "meta": ""
         },
         {
@@ -940,7 +948,8 @@
         {
           "t": 1380,
           "wave": false,
-          "label": "下车",
+          "train": "middle",
+          "label": "中路列车",
           "meta": ""
         },
         {
@@ -952,7 +961,8 @@
         {
           "t": 1500,
           "wave": false,
-          "label": "上/下",
+          "train": "extra",
+          "label": "可能加开列车",
           "meta": ""
         }
       ]

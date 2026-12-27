@@ -90,6 +90,28 @@ def review(a):
     assert not any(a.preferences[k].get() for k in a.mutations)
     assert a._revive_anchor is None and a._deploy_anchor is None
     assert not a.mutbar.winfo_manager()
+    start("亡者之夜", 270, "Nova")
+    a.preferences["deploy"].set(True)
+    a.changed()
+    for t, left in ((279.99, None), (280, 10), (289.5, 1), (290, None),
+                    (410, 10), (420, None), (670, 10)):
+        snapshot(t)
+        if left is None:
+            assert "进攻部署" not in a._message
+        else:
+            assert labels(a, "speech_text") == (f"进攻部署约 {left} 秒", "留意部队附近的空投")
+    a.preferences["rift"].set(True)
+    snapshot(672)
+    assert set(labels(a, "speech_text")) == {"进攻部署约 8 秒", "虚空裂隙×4 8 秒"}
+    a.preferences["rift"].set(False)
+    snapshot(683.5)
+    deploy.invoke()
+    snapshot(800)
+    assert "进攻部署" not in a._message
+    snapshot(804)
+    assert "进攻部署约 10 秒" in a._message
+    snapshot(2)
+    assert not a.preferences["deploy"].get() and a._deploy_anchor is None
     print("Fractional anchors, two mutation orders and tie, upgrade/red priority, reset OK")
 
 

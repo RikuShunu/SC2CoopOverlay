@@ -40,6 +40,31 @@ def check_migration():
         assert json.loads(old.read_text(encoding="utf8")) == value
 
 
+def check_update():
+    # 0.8.0 用户保留原偏好。只用过试用版时才继承该目录，且不迁移身份字段。
+    with tempfile.TemporaryDirectory() as tmp:
+        current = Path(tmp) / "public" / "settings.json"
+        trial = Path(tmp) / "radar-preview" / "settings.json"
+        trial.parent.mkdir()
+        trial.write_text(json.dumps(dict(pet_x=-850, pet_zoom=155, local_handle="dummy",
+                                        train_alerts=False, wave_radar=False)), encoding="utf8")
+        saved = trial.read_bytes()
+        with patch.object(engine, "STATE", current.parent):
+            assert engine.PROFILE == "public" and engine.config_path() == current
+            cfg = overlay.checked_config()
+            assert (cfg["pet_x"], cfg["pet_zoom"]) == (-850, 155)
+            assert not (cfg["train_alerts"] or cfg["wave_radar"] or cfg["local_handle"])
+            assert not current.exists()
+            current.parent.mkdir()
+            current.write_text(json.dumps(dict(pet_zoom=120, sound=False, pet_x=-126, lead_seconds=10)), encoding="utf8")
+            old = current.read_bytes()
+            cfg = overlay.checked_config()
+            assert (cfg["pet_x"], cfg["pet_zoom"], cfg["lead_seconds"]) == (-126, 120, 10)
+            assert not cfg["sound"]
+            assert cfg["wave_radar"] and cfg["train_alerts"] and cfg["auto_mutators"]
+            assert current.read_bytes() == old and trial.read_bytes() == saved
+
+
 def check_data():
     tables = engine.Tables()
     assert len(tables.commanders) == 18 and len(tables.comps) == 19
@@ -66,5 +91,6 @@ def check_data():
 if __name__ == "__main__":
     check_logs()
     check_migration()
+    check_update()
     check_data()
     print("Public diagnostic, settings migration, missions and aggregates OK")

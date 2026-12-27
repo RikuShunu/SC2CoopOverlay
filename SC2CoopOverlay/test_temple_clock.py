@@ -428,7 +428,7 @@ def closed_waves(app):
 
 
 def joined_risks(app):
-    # 旧世机械团 T5 有坦克但没有怨灵，T3 有怨灵。同一秒要同时提醒散开与反隐。
+    # 旧世机械团 T5 有坦克但没有怨灵，T3 有怨灵。同一秒要同时提醒分散与反隐。
     comp = next(c for c in app.data.comps if c["zh"] == "旧世机械团")
 
     def start(together):

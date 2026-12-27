@@ -1,4 +1,6 @@
 import waveclock
+import train_clock
+import radar_window
 import ascension
 import desktop, tray
 import ctypes as ct
@@ -59,6 +61,7 @@ class Runtime:
         self.sync_stop = threading.Event()
         self._last_exit = -1
         self._speaker = voice.Player(self.root, m.DATA / "voice", self._voice_enabled)
+        self._radar = radar_window.Satellite()
         self._cursor = None
         self._stable = self._scanned = time.monotonic()
         self.reset_readings()
@@ -366,8 +369,10 @@ class Runtime:
         if not self._voice_enabled():
             return
         if event is None:
+            self._speaker.set_direction("")
             return self._speaker.play(kind)
         report = self.risk(event, self._current_comp())
+        self._speaker.set_direction(waveclock.lane(event))
         self._speaker.play(*voice.wave_clips(kind, remaining, report))
 
     def _open_intel(self):
@@ -413,6 +418,11 @@ class Runtime:
                 self._clearance.rearm(self.current_map, base, prior[base])
             if event["t"] > limit:
                 self.alerted.discard((self.current_map, base, "next"))
+
+    def train_view(self):
+        if (self.in_game and self.current_map == train_clock.MAP
+                and self.cfg["train_alerts"]):
+            return train_clock.upcoming(self.active_schedule().get("events", ()), self.game_time)
 
     def wave_view(self):
         events = self.active_schedule().get("events", []) if self.in_game else []
@@ -504,6 +514,7 @@ class Runtime:
                 self.track_marks[key] = self.game_time
 
     def _reset(self):
+        self._radar.hide()
         self._ocr_token += 1
         self._sync_token += 1
         self.sync_stop.set()
@@ -561,10 +572,17 @@ class Runtime:
         # 先取本秒的攻防进度，避免演示先画上一秒的进度又立刻重画。
         self._refresh_upgrade_controls()
         self._refresh_wave()
+        if not self._reading and self.current_map == train_clock.MAP:
+            self._trains.report(self.train_view(), self._play_alert)
         # 让当前波的预警和关键词先播。只有播放设备正忙时才短暂保留满级提示。
         if not self._reading and self._finish.voice:
             if self._play_alert(self._finish.voice) is not False:
                 self._finish.voice = None
+        if self.in_game and not self.demo and not self._reading:
+            self._factors.speak(
+                self.game_time, self.preferences["deploy"].get(), self._deploy_anchor,
+                self.preferences["revive"].get(), self._play_alert,
+            )
         self._refresh_status()
 
     def _handle_snapshot(self, s, status):
@@ -764,6 +782,7 @@ class Runtime:
                 self.refresh_clock()
             elif self.in_game:
                 self._hover_scan()
+            self._radar.update(self)
         except Exception:
             self.logger.exception("tick")
         finally:
@@ -774,6 +793,7 @@ class Runtime:
         if self._closing:
             return
         self._closing = True
+        self._radar.close()
         self.stop.set()
         self.sync_stop.set()
         if self.tray:

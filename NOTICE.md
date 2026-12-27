@@ -16,7 +16,9 @@ SC2 合作助手是玩家制作的非官方工具，与暴雪娱乐、网易没�
 
 指挥官立绘使用 ImageGen 制作。部分动作、表情和笑点参考了游戏及 [CarbotAnimations](https://www.youtube.com/watch?v=LCjOKt1vv6E) 的合作任务动画。挂件、仪表和单位图标参考游戏内造型绘制。游戏客户端和原始贴图不在发行包中。
 
-语音包括 v0.5 的五条录音、项目提供的「反隐」录音及使用原版离线晓晓语音组件生成的 36 条短句。原组件相关权利归 ACT.TTS_CN 作者和 Microsoft 等权利人所有。发行包只包含播放所需的短音频，不包含语音模型、合成器或密钥。
+当前版本包含 87 条离线短音频，沿用原版和朋友 0.8.1 版的录音，新增列车和突变提示使用原版离线晓晓组件生成。原组件相关权利归 ACT.TTS_CN 作者和 Microsoft 等权利人所有。发行包只含播放所需的短音频，不含语音模型、合成器或密钥。
+
+雷达地标采用固定任务目标的相对位置。列车和突变机制对照了游戏事件与 SC2 Co-op 的[湮灭快车](https://starcraft2coop.com/missions/oblivionexpress)、[进攻部署](https://starcraft2coop.com/mutators/aggressive-deployment)和[虚空重生者](https://starcraft2coop.com/mutators/void-reanimators)资料。重生者间隔在实际对局中会变化，自动模式按已观察到的数量变化提醒。
 
 ## 运行环境
 

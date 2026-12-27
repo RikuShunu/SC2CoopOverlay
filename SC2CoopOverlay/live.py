@@ -12,6 +12,7 @@ import zagara, vorazun, karax, abathur, alarak, nova, stukov
 import re
 from dataclasses import dataclass, field
 from probe import records, enemy
+import mutation_watch
 import army, temple, temple_clock, clearance, nuclear, ascension
 
 # P1、P2、P3 专属升级，不接受共享光环、天赋、技能等相似名称。
@@ -135,6 +136,7 @@ class Frame:
     prophecy: zeratul.Sample | None = None
     lab: stetmann.Sample | None = None
     empire: mengsk.Sample | None = None
+    factors: mutation_watch.Sample | None = None
 
 
 def identities(blob, handles, known):
@@ -254,6 +256,7 @@ def read_frame(blob, handles, tables, seconds):
     extra_units = {}
     data = records(blob, invalid=invalid, extra_units=extra_units)
     if data["unit"]:
+        frame.factors = mutation_watch.read(blob, data, invalid)
         frame.hybrids = temple.sample(data["created"])
         frame.hostile = clearance.sample(data, tables.comps, invalid)
         # 熔火危机的进攻波归第五、六槽。沿用同一组已核实的战斗兵种。

@@ -389,7 +389,7 @@ class PetControls:
             self._fit_height()
 
         self._btn(
-            parent, "挂件缩放与常驻气泡  ›", enter_settings, SOFT, ICE, pady=p(4)
+            parent, "挂件缩放与常驻气泡 · 雷达和列车  ›", enter_settings, SOFT, ICE, pady=p(4)
         ).pack(fill="x", pady=p(3))
         body = self.zoom_page
         self._btn(body, "‹  返回设置", return_settings, SOFT, ICE).pack(
@@ -431,6 +431,16 @@ class PetControls:
                 width=p(14),
                 bd=0,
             ).pack(side="left", fill="x", expand=True, padx=p(4))
+        for key, label in (
+            ("wave_radar", "来向雷达 · 出兵前最后 15 秒显示"),
+            ("train_alerts", "湮灭快车 · 列车、双车与奖励车提醒"),
+        ):
+            flag = self.preferences[key] = tk.BooleanVar(value=self.cfg.get(key, True))
+            tk.Checkbutton(
+                body, text=label, variable=flag, bg=BG, fg=ICE, selectcolor=SOFT,
+                activebackground=BG, activeforeground=ICE, highlightthickness=0,
+                font=(FONT, 9), command=self.apply_prefs,
+            ).pack(anchor="w", pady=p(1))
         var = self.preferences["persistent_bubble"] = tk.BooleanVar(
             value=self.cfg.get("persistent_bubble", True)
         )
