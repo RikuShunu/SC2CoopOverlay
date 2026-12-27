@@ -316,6 +316,7 @@ class Interface(petview.PetControls):
 
     def _toggle_collapsed(self):
         self._radar.hide()
+        self._act.strip.hide()
         self._pressed = None
         self._clear_hover()
         self._positions[self.collapsed] = self.root.winfo_x(), self.root.winfo_y()
@@ -744,6 +745,11 @@ class Interface(petview.PetControls):
             ghost, speech = ghost_ui.present(
                 self, view, speech, alerts, idx, compact=compact_tip
             )
+            if (ghost.reserve and ghost.due and not (alerts or active or urgent or regroup
+                    or self._hover or nuclear_level or train or mutations or self._reading)
+                    and idx == -1 and cid not in self._coach_off):
+                key = (self.current_map, ghost.p, round(now + ghost.due[0]))
+                speech = self._nova_reserve.prompt(key, now, ghost.reserve) or speech
         if cid == "Alarak" and self.in_game:
             lord, speech = highlord_ui.present(self, view, speech, alerts, coach, idx)
         # 识别切换的中间绘制和即将覆盖气泡的防核提示，不能提前消耗一次性彩蛋。
@@ -1548,10 +1554,10 @@ class Interface(petview.PetControls):
         tabs.pack(fill="x", padx=p(12))
         self.tabs = []
         for i, text in enumerate(
-            ("总览", "波次情报", "我方部队", "突变", "设置", "战术")
+            ("总览", "波次情报", "我方部队", "突变", "设置", "战术", "ACT")
         ):
             b = self._btn(
-                tabs, text, lambda i=i: self.page(i), font=(FONT, 9, "bold"), pady=p(5)
+                tabs, text, lambda i=i: self.page(i), font=(FONT, 9, "bold"), pady=p(5), padx=p(4)
             )
             b.pack(side="left", expand=True, fill="x", padx=1)
             self.tabs.append(b)
@@ -1610,8 +1616,8 @@ class Interface(petview.PetControls):
         self.ally_label.pack(anchor="w", padx=p(4))
         self.ocr_btn = self._btn(f, "读编队", self._ocr_manual, SOFT, ICE, width=7)
         self.ocr_btn.pack(side="right", padx=(p(5), 0))
-        self.pages = [self._frame(self.body) for _ in range(6)]
-        overview, tactics, army, mut, settings, tools = self.pages
+        self.pages = [self._frame(self.body) for _ in self.tabs]
+        overview, tactics, army, mut, settings, tools, stats_page = self.pages
         coach = self._frame(overview, PANEL)
         coach.pack(fill="x", pady=(0, p(6)))
         self.coach_toggle = self._btn(
@@ -1728,6 +1734,7 @@ class Interface(petview.PetControls):
         self._settings(self.settings_page)
         self.pet_options(self.settings_page)
         self._mutations(mut)
+        self._act.build(stats_page)
         self.pref_by_id = self.cfg.get("commander_prestige", {})
         if not isinstance(self.pref_by_id, dict):
             self.pref_by_id = {}

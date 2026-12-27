@@ -148,6 +148,7 @@ class Sample:
     at: float | None = None
     pending: tuple[tuple[str, Stock], ...] = ()
     transport: float | None = None
+    flow: tuple[int, int] | None = None  # 累计采矿、累计支出，仅用于本人短期收支
 
 
 def block(blob, slot, *, shared=False):
@@ -157,7 +158,7 @@ def block(blob, slot, *, shared=False):
         return _economy(blob, *zone, shared)
 
 
-def _economy(blob, pos, region, shared, strike_cost=None):
+def _economy(blob, pos, region, shared, strike_cost=None, flow=None):
     found = None
     for pad in range(0, 18, 2):
         # 不同指挥官的可选短字段造成轻微偏移。
@@ -194,6 +195,9 @@ def _economy(blob, pos, region, shared, strike_cost=None):
             if found is not None:
                 return
             found = m, rate, region
+            totals = earned, spent
+    if found is not None and flow is not None:
+        flow.extend(totals)
     return found
 
 
@@ -427,6 +431,7 @@ def measure(blob, entries, slot, p, invalid, *, units=None, seconds=None):
 
     zone = probe.player_zone(blob, slot)
     m, rate, region = None, None, b""
+    flow = []
     if zone:
         pos, region = zone
         teammate = entries.get("KerriganCommander", ())
@@ -439,7 +444,7 @@ def measure(blob, entries, slot, p, invalid, *, units=None, seconds=None):
         discount = level(COST)
         # 本人的空袭费用只取决于精通，威望尚待确认也可独立校验矿账。
         price = 1000 - 10 * discount if discount is not None else None
-        m, rate, region = _economy(blob, pos, region, shared, price) or (
+        m, rate, region = _economy(blob, pos, region, shared, price, flow) or (
             None,
             None,
             region,
@@ -521,4 +526,5 @@ def measure(blob, entries, slot, p, invalid, *, units=None, seconds=None):
         seconds,
         tuple(pending),
         transport,
+        tuple(flow) if flow else None,
     )

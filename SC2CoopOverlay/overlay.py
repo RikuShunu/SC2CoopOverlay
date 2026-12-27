@@ -22,11 +22,12 @@ from ui import (
 
 def checked_config():
     result = dict(config.DEFAULTS)
+    allow_replays = False
     try:
         current = src = config.Path(config.config_path())
-        # 首次启动只读旧版设置。Runtime.shutdown 始终写回本版的独立目录。
+        # 共用旧公开版的配置。新装时只继承旧目录的显示和提醒偏好。
         if not src.exists() and src.parent.name == config.PROFILE:
-            for version in ("radar-preview", "test18fix", "test18", "commander-lab", "v075", "v074", "v073", "v072", "v071"):
+            for version in ("act-preview", "radar-preview", "test18fix", "test18", "commander-lab", "v075", "v074", "v073", "v072", "v071"):
                 legacy = src.parents[1] / version / src.name
                 if legacy.is_file():
                     src = legacy
@@ -34,6 +35,7 @@ def checked_config():
         with open(src, encoding="utf-8-sig") as f:
             value = json.load(f)
         if isinstance(value, dict):
+            allow_replays = src == current and value.get("act_replays") is True
             # 只继承界面使用的偏好，避免复制旧设置里的无关字段。
             allowed = config.DEFAULTS.keys() | {
                 "pet_x", "pet_y", "commander_prestige", "coach_off", "muted_tracks",
@@ -41,6 +43,7 @@ def checked_config():
             }
             if src != current:
                 allowed.discard("local_handle")
+                allowed.difference_update(k for k in config.DEFAULTS if k.startswith("act_"))
             result.update((k, v) for k, v in value.items() if k in allowed)
     except (OSError, ValueError, RecursionError):
         pass
@@ -72,12 +75,16 @@ def checked_config():
                     n = min(1.0, max(0.5, n))
                 if key == "prestige":
                     n = min(3, int(n))
+                if key == "act_background":
+                    n = min(100, round(n / 5) * 5)
                 result[key] = n
         except (KeyError, TypeError, ValueError, OverflowError):
             result[key] = default
             logging.getLogger(__name__).warning(
                 "Invalid config field %s, using default", key
             )
+    # 只有明确的布尔真值能开启录像读取，不接受其他版本写入的数字、字符串。
+    result["act_replays"] = allow_replays
     # 启动和退出演示要还原同一份静音设置。只保留程序实际使用的指挥官和升级键。
     if "coach_off" in result or "muted_tracks" in result:
         rules = config.read("upgrade_rules")["rules"]

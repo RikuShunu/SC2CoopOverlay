@@ -169,7 +169,7 @@ def interface(a, l, speech, eta, view, hidden, state):
         CYAN
         if state.result == "预计可炸"
         else RED
-        if state.result.startswith("差")
+        if state.result.startswith(("差", "约差"))
         else GOLD
     )
     label(215, 12, state.result, color, 13, 85)

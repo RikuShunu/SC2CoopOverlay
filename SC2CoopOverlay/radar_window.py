@@ -73,7 +73,7 @@ def _paint(hwnd, x, y, image, opacity):
         gdi.DeleteDC(dc)
 
 
-def location(root, side):
+def bounds_for(root):
     area = w.RECT()
     owner = u.GetParent(root.winfo_id())
     if not owner or not u.IsWindowVisible(owner) or not u.GetWindowRect(owner, ct.byref(area)):
@@ -84,6 +84,14 @@ def location(root, side):
         return None
     rect = area.left, area.top, area.right-area.left, area.bottom-area.top
     bounds = info.work.left, info.work.top, info.work.right, info.work.bottom
+    return owner, rect, bounds
+
+
+def location(root, side):
+    area = bounds_for(root)
+    if not area:
+        return None
+    owner, rect, bounds = area
     spot = wave_radar.placement(rect, bounds, side, max(3, round(side * .022)))
     return (owner, *spot) if spot else None
 
@@ -103,6 +111,19 @@ class Satellite:
         if self.hwnd and u.IsWindow(self.hwnd):
             u.DestroyWindow(self.hwnd)
         self.hwnd = self.owner = self.last = None
+
+    def show(self, owner, x, y, pic, opacity, key):
+        if self.owner != owner or not self.hwnd or not u.IsWindow(self.hwnd):
+            self.close()
+            self.hwnd = u.CreateWindowExW(STYLE, "STATIC", "", WS_POPUP,
+                                          x, y, *pic.size, owner, None, None, None)
+            if not self.hwnd:
+                raise ct.WinError(ct.get_last_error())
+            self.owner = owner
+        _paint(self.hwnd, x, y, pic, opacity)
+        if self.last is None or not u.IsWindowVisible(self.hwnd):
+            u.ShowWindow(self.hwnd, SW_SHOWNOACTIVATE)
+        self.last = key
 
     def update(self, app):
         if (self.failed or not app.collapsed or not app.in_game or app._closing
@@ -127,18 +148,8 @@ class Satellite:
             key = (target, app.current_map, marks, phase, app.cfg["alpha"])
             if self.last == key:
                 return
-            if self.owner != owner or not self.hwnd or not u.IsWindow(self.hwnd):
-                self.close()
-                self.hwnd = u.CreateWindowExW(STYLE, "STATIC", "", WS_POPUP,
-                                              x, y, side, side, owner, None, None, None)
-                if not self.hwnd:
-                    raise ct.WinError(ct.get_last_error())
-                self.owner = owner
             pic = radar_face.render(side, app.current_map, marks, phase)
-            _paint(self.hwnd, x, y, pic, app.cfg["alpha"])
-            if self.last is None or not u.IsWindowVisible(self.hwnd):
-                u.ShowWindow(self.hwnd, SW_SHOWNOACTIVATE)
-            self.last = key
+            self.show(owner, x, y, pic, app.cfg["alpha"], key)
         except Exception:
             # 极少数远程桌面或兼容层不支持分层窗口，退回原有气泡与语音。
             self.failed = True

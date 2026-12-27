@@ -24,6 +24,13 @@ Battle.net.config*
 *.SC2Replay
 *.SC2Save
 *.SC2Bank
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.sqlite3-*
+*.db
+*.db-*
+*.sync
 *.mp4
 *.mov
 *.flac

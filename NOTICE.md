@@ -20,6 +20,12 @@ SC2 合作助手是玩家制作的非官方工具，与暴雪娱乐、网易没�
 
 雷达地标采用固定任务目标的相对位置。列车和突变机制对照了游戏事件与 SC2 Co-op 的[湮灭快车](https://starcraft2coop.com/missions/oblivionexpress)、[进攻部署](https://starcraft2coop.com/mutators/aggressive-deployment)和[虚空重生者](https://starcraft2coop.com/mutators/void-reanimators)资料。重生者间隔在实际对局中会变化，自动模式按已观察到的数量变化提醒。
 
+## 战损与技能复核
+
+单位类型、研究项目和计分由本机客户端与游戏录像交叉核实。威望及技能行为对照了[暴雪 5.0 更新说明](https://news.blizzard.com/en-us/article/23482838/starcraft-ii-5-0-patch-notes)及 SC2 Co-op 的[泰凯斯](https://starcraft2coop.com/commanders/tychus)、[斯托科夫](https://starcraft2coop.com/commanders/stukov)、[泽拉图](https://starcraft2coop.com/commanders/zeratul)、[思旺](https://starcraft2coop.com/commanders/swann)与[蒙斯克](https://starcraft2coop.com/commanders/mengsk)资料。ACT 的折算规则由本项目自定，未随附游戏录像或原始客户端数据。
+
+录像解析使用 [mpyq](licenses/mpyq.txt) 和暴雪的 [s2protocol](licenses/s2protocol.txt)，许可文本随包提供。
+
 ## 运行环境
 
 Windows 版本使用 [Python](licenses/Python.txt)、[Tcl/Tk](licenses/TclTk.txt) 和 [Pillow](licenses/Pillow.txt)，由 [PyInstaller](licenses/PyInstaller.txt) 打包。字符识别使用系统自带的 Windows OCR。发行包中保留各运行组件的许可说明。

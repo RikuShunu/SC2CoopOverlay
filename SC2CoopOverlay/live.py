@@ -137,9 +137,10 @@ class Frame:
     lab: stetmann.Sample | None = None
     empire: mengsk.Sample | None = None
     factors: mutation_watch.Sample | None = None
+    act: object | None = None
 
 
-def identities(blob, handles, known):
+def identities(blob, handles, known, verified=None):
     # 只看开局玩家表，不把脚本中出现的指挥官名或重复帐号当成玩家。
     head = blob[:65536]
     players = {}
@@ -163,6 +164,8 @@ def identities(blob, handles, known):
     if len(local) != 1 or len(players) != 2:
         return None
     me = local.pop()
+    if verified is not None:
+        verified.extend((me, next(k for k in players if k != me)))
     return players[me], next(v for k, v in players.items() if k != me)
 
 
@@ -247,11 +250,13 @@ def line(entries, slot, cid, track, invalid=()):
     return Line(done, target, pending.get(target, 0), frozenset(seen), bad)
 
 
-def read_frame(blob, handles, tables, seconds):
+def read_frame(blob, handles, tables, seconds, *, act=False):
     frame = Frame(seconds, enemy(blob, tables.comps))
     frame.temple_signal = temple_clock.pattern(blob)
     frame.chain = ascension.sample(blob, seconds)
-    pair = identities(blob, handles, tables.commander_by_id)
+    verified = [] if act else None
+    pair = (identities(blob, handles, tables.commander_by_id, verified)
+            if act else identities(blob, handles, tables.commander_by_id))
     invalid = set()
     extra_units = {}
     data = records(blob, invalid=invalid, extra_units=extra_units)
@@ -335,6 +340,9 @@ def read_frame(blob, handles, tables, seconds):
     if frame.cid == "Zagara":
         frame.brood = zagara.measure(blob, data, me, frame.prestige, frame.troops)
     frame.status = "已核对本机 · %d 条升级线" % len(frame.lines)
+    if act:
+        import act_live
+        frame.act = act_live.decode(blob, frame, data["created"], verified, data, extra_units, invalid)
     return frame
 
 

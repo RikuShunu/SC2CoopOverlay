@@ -4,11 +4,12 @@ import os, sys, json, re, time, tempfile, subprocess, ctypes, http.client
 from pathlib import Path
 import balance, live
 from dataclasses import dataclass
+from release_version import VERSION
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA = BASE_DIR / "data"
 PROFILE = "public"
-APP_TITLE = "SC2 合作助手 · 0.8.2"
+APP_TITLE = f"SC2 合作助手 · {VERSION}"
 STATE = Path(os.environ["LOCALAPPDATA"]) / "SC2CoopAssistant" / PROFILE
 SCRIPT = str(DATA / "ocr_windows.ps1")
 ocr = sys.modules[__name__]
@@ -34,6 +35,11 @@ DEFAULTS = dict(
     pet_bubble=100,
     persistent_bubble=True,
     wave_radar=True,
+    act_replays=False,
+    act_live=False,
+    act_background=45,
+    act_summary=False,
+    act_folder="",
     train_alerts=True,
     auto_mutators=True,
     artanis_medals=True,
@@ -216,7 +222,7 @@ def frame_evidence(raw, handles, known, rules):
     return frame.cid, {k: v.done for k, v in (frame.lines or {}).items()}, frame.status
 
 
-def scan_frames(stop, send, token, tables, explicit, watch):
+def scan_frames(stop, send, token, tables, explicit, watch, act_enabled=None):
     from stat import S_ISREG
 
     handles = own_handles(explicit)
@@ -252,6 +258,8 @@ def scan_frames(stop, send, token, tables, explicit, watch):
                 or after.st_size != size or after.st_mtime_ns != stamp):
             raise ValueError("关键帧仍在写入")
         if not stop.is_set():
+            if act_enabled is not None and act_enabled.is_set():
+                return live.read_frame(blob, handles, tables, int(p.name[:-4]) / 16, act=True)
             return live.read_frame(blob, handles, tables, int(p.name[:-4]) / 16)
 
     waiter = watch(stop, str(folder / "TempKeyFrameP*/*Sync"))

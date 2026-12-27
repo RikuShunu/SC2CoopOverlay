@@ -1,6 +1,7 @@
 import waveclock
 import train_clock
 import radar_window
+import act_panel
 import ascension
 import desktop, tray
 import ctypes as ct
@@ -62,6 +63,7 @@ class Runtime:
         self._last_exit = -1
         self._speaker = voice.Player(self.root, m.DATA / "voice", self._voice_enabled)
         self._radar = radar_window.Satellite()
+        self._act = act_panel.Panel(self)
         self._cursor = None
         self._stable = self._scanned = time.monotonic()
         self.reset_readings()
@@ -489,6 +491,7 @@ class Runtime:
                     self.data,
                     self.cfg.get("local_handle", ""),
                     self.Watch,
+                    self._act.capture,
                 ),
                 daemon=True,
             ).start()
@@ -540,6 +543,7 @@ class Runtime:
     def _start_game(self, s):
         self._reset()
         self.in_game = True
+        self._act.begin()
         self._apply_snapshot(s, True)
         self._begin_sync_watch(self.game_time)
 
@@ -547,6 +551,7 @@ class Runtime:
         self._reset()
         self.game_time = 0
         self.in_game = False
+        self._act.finish()
         self.manual_map = False
         self.current_map = ""
         self._refresh_map_controls()
@@ -743,6 +748,7 @@ class Runtime:
                     self.root.update_idletasks()
                 finally:
                     self._restore_xy = None
+            self._act.configure()
             self.demo_btn.configure(text="演示")
             self._status_key = None
             self._refresh_status()
@@ -783,6 +789,7 @@ class Runtime:
             elif self.in_game:
                 self._hover_scan()
             self._radar.update(self)
+            self._act.tick()
         except Exception:
             self.logger.exception("tick")
         finally:
@@ -794,6 +801,7 @@ class Runtime:
             return
         self._closing = True
         self._radar.close()
+        self._act.close()
         self.stop.set()
         self.sync_stop.set()
         if self.tray:
@@ -806,14 +814,7 @@ class Runtime:
             self.cfg.update(window_x=x, window_y=y)
             if True in self._positions:
                 self.cfg["pet_x"], self.cfg["pet_y"] = self._positions[True]
-            tmp = m.config_path().with_suffix(".tmp")
-            try:
-                tmp.write_text(
-                    json.dumps(self.cfg, ensure_ascii=False, indent=2), "utf8"
-                )
-                os.replace(tmp, m.config_path())
-            except OSError:
-                self.logger.warning("config write failed")
+            self._save_settings()
         # 关闭时先撤掉 Tk 定时任务，避免重建窗口时执行上一窗口的 OCR 回调。
         for job in self.root.tk.call("after", "info"):
             try:
@@ -821,3 +822,17 @@ class Runtime:
             except tk.TclError:
                 pass
         self.root.destroy()
+
+    def _save_settings(self):
+        """录像授权的开关立即落盘。关闭时沿用同一套原子写入。"""
+        if self.args.no_save or self.demo:
+            return
+        tmp = m.config_path().with_suffix(".tmp")
+        try:
+            tmp.parent.mkdir(parents=True, exist_ok=True)
+            tmp.write_text(json.dumps(self.cfg, ensure_ascii=False, indent=2), "utf8")
+            os.replace(tmp, m.config_path())
+        except OSError:
+            self.logger.warning("config write failed")
+            if not self._closing:
+                self._act.notice("仅本次生效，设置写入失败")

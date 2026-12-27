@@ -6,11 +6,13 @@ import sys
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
+from SC2CoopOverlay.release_version import VERSION
+
 ROOT = Path(__file__).resolve().parent
 APP = ROOT / "SC2CoopOverlay"
 ONE = "SC2CoopOverlay-Win64"
 EDIT = ONE + "-Editable"
-EXTRA = ("README.md", "DEVELOPING.md", "NOTICE.md", "offline_suite.py", "build.py", "portable.py")
+EXTRA = ("README.md", "TESTING.md", "DEVELOPING.md", "NOTICE.md", "offline_suite.py", "build.py", "portable.py")
 APP_DOCS = ("requirements.txt", "国服译名.md", "提醒语音清单.md")
 TABLES = {"army", "commanders", "comps", "enemy_comp_weights", "field",
           "forecast", "map_rules", "peer", "schedules", "upgrade_rules"}
@@ -45,7 +47,7 @@ def assets():
 
 
 def modules():
-    """启动器只内置程序所用的标准库、Tk 和 Pillow，其他 .py 保持为普通文件。"""
+    """启动器收集标准库和 GUI 依赖。录像协议在两个版本里按同一份清单打包。"""
     # “from ctypes import wintypes” 使用子模块，单看导入语句的包名会漏掉它。
     libs = {"ctypes.wintypes", "tkinter.ttk", "tkinter.font", "tkinter.messagebox", "PIL.ImageTk", "PIL.ImageGrab",
             "PIL.Image", "PIL.ImageOps", "PIL.ImageDraw", "PIL.ImageFont", "PIL.ImageChops"}
@@ -76,6 +78,32 @@ def sources():
     yield from assets()
 
 
+def version_file(work, name):
+    """将公开版版本号写入两个启动程序的 Windows 文件属性。"""
+    from PyInstaller.utils.win32 import versioninfo as vi
+
+    numbers = (*map(int, VERSION.split(".")), 0)
+    descriptions = {
+        "FileDescription": "SC2 合作助手" + (" · 可修改版" if name == EDIT else ""),
+        "FileVersion": VERSION,
+        "InternalName": name,
+        "OriginalFilename": name + ".exe",
+        "ProductName": "SC2 合作助手",
+        "ProductVersion": VERSION,
+    }
+    strings = [vi.StringStruct(key, value) for key, value in descriptions.items()]
+    info = vi.VSVersionInfo(
+        ffi=vi.FixedFileInfo(filevers=numbers, prodvers=numbers, flags=0, fileType=1),
+        kids=[
+            vi.StringFileInfo([vi.StringTable("080404B0", strings)]),
+            vi.VarFileInfo([vi.VarStruct("Translation", [0x0804, 1200])]),
+        ],
+    )
+    target = work / "version.txt"
+    target.write_text(str(info), encoding="utf-8")
+    return target
+
+
 def build(out, editable):
     from PyInstaller.__main__ import run
     name = EDIT if editable else ONE
@@ -88,8 +116,15 @@ def build(out, editable):
     flags = [
         "--noconfirm", "--clean", "--windowed", "--noupx", "--log-level", "WARN",
         "--name", name, "--icon", str(APP / "data" / "assistant.ico"),
+        "--version-file", str(version_file(work, name)),
         "--specpath", str(work), "--workpath", str(work), "--distpath", str(release),
     ]
+    # 解析库按需加载。构建时缺包就停止，避免用户点开录像后才发现不能用。
+    from importlib import import_module
+    for module in ("mpyq", "s2protocol.versions.protocol98745", "sqlite3", "tkinter.filedialog"):
+        import_module(module)
+        flags.extend(["--hidden-import", module])
+    flags += ["--collect-submodules", "s2protocol.versions"]
     for lib in ("numpy", "matplotlib", "scipy", "PyQt5", "IPython", "pytest"):
         flags.extend(["--exclude-module", lib])
     if editable:

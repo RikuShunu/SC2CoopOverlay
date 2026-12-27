@@ -9,6 +9,7 @@ import zagara, vorazun
 
 import live, temple, temple_clock, clearance, ascension
 import balance, griffin, resync
+import nova_reserve
 import lock_stop
 import train_clock
 import mutation_watch
@@ -84,6 +85,7 @@ class SyncUI:
         self._evolutions = None
         self._highlord = None
         self._nova = None
+        self._nova_reserve = nova_reserve.Reserve()
         self._admiral = None
         self._shades_start = float("-inf")
         self._eclipse = vorazun.Tracker()
@@ -257,6 +259,7 @@ class SyncUI:
             self.logger.info("斯托科夫 游戏秒=%.1f P%s 地堡(扎根/移动)=%s/%s 机械=%s 架起=%s 潜地=%s 周期=%s 精通=%s 科技=%s",
                              frame.t, s.p, s.root, s.walk, s.mech, s.sieged, s.buried, s.period, s.mastery, s.tech)
         self._nova = griffin.synced(self._nova, frame)
+        self._nova_reserve.observe(self._nova)
         griffin.reconcile(self.skills, frame.t, self._nova)
         if self._nova and not self.args.test:
             g = self._nova
@@ -381,6 +384,8 @@ class SyncUI:
             hostile, contacts = frame.hostile, frame.contacts
         self._clearance.observe(self.current_map, frame.t, hostile)
         self._nuclear.observe(frame.t, contacts)
+        if getattr(frame, "act", None) is not None:
+            self._act.observe(frame)
         self._reading = True
         # update_line 确认等级时会清掉撤销记录。保留接收前的手填状态，避免补播。
         manual = set(self._undo)

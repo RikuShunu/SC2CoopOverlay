@@ -1,9 +1,10 @@
-"""狮鹫号计划。余额是快照值，预估仅假定采速不变、不再消费。"""
+"""狮鹫号计划。快照是锚点，近期收支用于估计，停花上限仅用于排除不可能。"""
 
 from dataclasses import dataclass, replace
 from math import ceil, floor
 
 import nova
+import nova_reserve
 from waveclock import lane
 
 STALE = 45
@@ -192,9 +193,13 @@ class Plan:
     nuke_synced: bool = False
     nuke_alert: bool = False
     hero: bool | None = None
+    reserve: nova_reserve.Advice | None = None
 
     def hover(self, index, *, compact=False):
         if index == -2:
+            if self.reserve and self.reserve.spending is not None and self.minerals is not None:
+                return ("cyan", f"{self.minerals}矿 · {self.age}秒前",
+                        f"采{num(self.rate)} · 花约{num(self.reserve.spending)}/分")
             if compact:
                 title = (
                     "矿量待同步"
@@ -217,6 +222,8 @@ class Plan:
                 f"{origin} {clock(self.strike)} · {self.result}",
             )
         if index == -4:
+            if self.reserve and self.reserve.check is not None:
+                return ("gold", "波前核对 " + clock(self.reserve.check), self.next_action)
             return (
                 "cyan",
                 "下波 " + clock(self.due[0]) if self.due else "等待固定红点",
@@ -258,6 +265,10 @@ class Plan:
     def detail(self):
         line = f"矿速 {num(self.rate)}/分　快照 {num(self.minerals)} 矿　空袭 {num(self.cost)} 矿"
         line += f"\n冷却 {clock(self.strike)}　{self.result} · {self.next_action}"
+        if self.reserve and self.due:
+            a = self.reserve
+            check = clock(a.check) if a.check is not None else "临战"
+            line += f"\n核对 {check}　约花 {num(a.spending)}/分　波前约 {num(a.first)} 矿"
         if self.p == 1:
             line += "\n首建 " + (self.first or "待确认")
             for u, s in self.units:
@@ -442,6 +453,7 @@ def visible(app, p):
         strike = max(120 - now, strike or 0)
         lift = max(120 - now, lift or 0)
     bank = None
+    spent = 0
     if sample.minerals is not None and sample.rate is not None and cost is not None:
         # 同刻手记可能在关键帧前也可能在后。主技能整段冷却和另一格五秒锁
         # 同时出现，才能确认本帧的矿量已扣过这次费用。单独的短锁不代表消费。
@@ -460,6 +472,12 @@ def visible(app, p):
         bank = sample.minerals + sample.rate * age / 60 - spent
     due = targets(app.active_schedule().get("events", ()), now) if app.in_game else ()
     result, action = budget(p, bank, sample.rate, cost, strike, lift, due)
+    reserve = None
+    planner = getattr(app, "_nova_reserve", None)
+    if planner and not app.demo and app.in_game and sample.minerals is not None:
+        reserve = planner.forecast(sample, now, stamp, due, cost, spent, strike,
+                                   app.cfg.get("lead_seconds", 15))
+        result, action = nova_reserve.adjust(result, action, reserve, due, cost, sc, strike)
     if now < 120 and due and due[0] + now >= 120 and result in ("预计可炸", "可炸一波"):
         action = "首发按 02:00 估算"
     first = None
@@ -506,4 +524,5 @@ def visible(app, p):
         synced,
         nuke_alert,
         sample.hero,
+        reserve,
     )
