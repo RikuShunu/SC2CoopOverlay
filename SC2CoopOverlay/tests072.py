@@ -142,6 +142,9 @@ def run():
     assert a._speech is None
     a.game_time = 1215
     a.changed()
+    assert a._speech is None
+    a.game_time = 1217
+    a.changed()
     assert a._speech[0] == "red" and "15" in a._speech[1]
     a._toggle_collapsed()
     a._end_game()

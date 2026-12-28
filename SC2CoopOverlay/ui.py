@@ -21,6 +21,7 @@ from launch_row import LaunchRow
 import tkinter as tk
 import upgrade_alerts
 import mutation_watch
+from night_clock import night_events, night_phase
 import balance, petview, dial
 from tkinter import ttk
 import math
@@ -68,38 +69,6 @@ TRACK_NAMES = dict(
     armor="护甲",
     defense="护甲",
 )
-
-
-def night_phase(now):
-    cycle, elapsed = divmod(max(0, now), 450)
-    n = int(cycle) + 1
-    day = elapsed < 210
-    change = int(cycle) * 450 + (210 if day else 450)
-    return n, day, change
-
-
-def night_events(now):
-    n, day, change = night_phase(now)
-    events = []
-    for i in range(n, n + 3):
-        dawn = i * 450
-
-        def add(t, label, wave=False):
-            events.append(
-                dict(
-                    t=t,
-                    label=label,
-                    meta="",
-                    kind="wave" if wave else "phase",
-                    wave=wave,
-                )
-            )
-
-        add(dawn - 240, f"第 {i} 夜  ·  回防")
-        if i >= 2:
-            add(dawn - (60 if i < 6 else 45), "空投红点（估计）", True)
-        add(dawn, f"第 {i + 1} 天  ·  出击")
-    return events
 
 
 # Short reminders are checks, not assertions about a player's current resources.
@@ -680,8 +649,15 @@ class Interface(petview.PetControls):
                         head,
                         note,
                     )
-                else:
+                elif wave:
                     speech = petview.direction(wave)
+                elif self.in_game:
+                    pending = self.active_schedule()
+                    if pending.get("pending"):
+                        speech = ("cyan", "虚空撕裂 · 待定",
+                                  pending["possible_first"] if now < pending["pending_until"] else "等待路线复核")
+                    elif pending.get("advisory"):
+                        speech = ("cyan", *pending["advisory"])
         idx = getattr(self, "_hover_row", -1)
         if not alerts and 0 <= idx < len(self._bars):
             tid, lv, cap, frac, late = self._bars[idx]
@@ -2309,12 +2285,13 @@ class Interface(petview.PetControls):
     def _refresh_status(self):
         if self.collapsed:
             return
-        key = self.in_game, self.api_status, self.current_map, int(self.game_time)
+        route, _ = self._display_route()
+        key = self.in_game, self.api_status, route, int(self.game_time)
         if key == self._status_key:
             return
         self._status_key = key
         self.status_label.configure(
-            text=(self.current_map or "识别地图中")
+            text=(route or "识别地图中")
             + "   "
             + self._m.fmt_time(self.game_time)
             if self.in_game
@@ -2464,7 +2441,7 @@ class Interface(petview.PetControls):
         if ev:
             sub = f"预计 {fmt(ev['t'])} 刷新" if not active else "红点已刷新"
         if self.current_map == "亡者之夜" and self.in_game:
-            n, day, change = night_phase(now)
+            n, day, change = night_phase(now, self._night_clock)
             sub = f"第 {n} {'天' if day else '夜'}  ·  {fmt(math.ceil(change - now))} 后{'入夜' if day else '天亮'}"
             if not warn:
                 title = f"第 {n} 天  ·  清理建筑" if day else f"第 {n} 夜  ·  回防"
@@ -2474,6 +2451,12 @@ class Interface(petview.PetControls):
         if self.current_map == "净网行动" and self.in_game and not ev:
             title = "攻基地预估结束"
             sub = "留意运输机和压制塔"
+        if schedule.get("pending") and not ev:
+            title = "等待本局路线"
+            sub = ("首波约 " + schedule["possible_first"] + "，可手动换分支" if now < schedule["pending_until"]
+                   else "正在复核路线，可手动换分支")
+        if schedule.get("advisory") and not ev:
+            title, sub = schedule["advisory"]
         future = waveclock.grouped(e for e in upcoming if e.get("wave"))
         if focus.simultaneous:
             title = focus.lanes + (" · 推算" if ev.get("estimated") else "")
@@ -2496,6 +2479,11 @@ class Interface(petview.PetControls):
                 (" · " + self.risk(ev, comp).warning) if risks else ""
             )
             tag = "预计攻基地"
+        if ev and ev.get("estimate_only") and not ev.get("window"):
+            tag = "预计进攻"
+            sub = ev.get("estimate_hint", "出发时间以小地图为准")
+            if risks:
+                sub += " · " + (self.risk(ev, comp).warning or "带反隐")
         imminent = focus.following
         if imminent:
             sub += (

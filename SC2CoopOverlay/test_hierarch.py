@@ -12,6 +12,16 @@ import petview
 from test_zhcn import choose
 
 
+def start_for_alert(a, t):
+    """用固定的合成亮灯时刻测人物逻辑，不把神庙出兵时间当作亮灯。"""
+    name = "指挥官演练"
+    a.data.schedules[name] = dict(
+        a.data.schedules["往日神庙-A"],
+        events=[dict(e) for e in a.data.schedules["往日神庙-A"]["events"]],
+    )
+    a._start_game(engine.GameSnapshot(t, name))
+
+
 def tick(a, t):
     a.game_time = t
     a.changed()
@@ -127,7 +137,7 @@ def check_demo(a):
 
 def net(a):
     for delta in (19, 20, 54):
-        a._start_game(engine.GameSnapshot(522, "往日神庙-A"))
+        start_for_alert(a, 522)
         if not a.collapsed:
             a._toggle_collapsed()
         try:
@@ -263,7 +273,8 @@ def switching(a):
         choose(a, "Artanis", 3)
         assert not a._hierarch.current
         assert tick(a, 94)[2] != hierarch.PRESTIGE[0][1]
-        assert tick(a, 167)[0] == "red" and glowing(a) == ("重创",)
+        assert tick(a, 178)[0] != "red"
+        assert tick(a, 179)[0] == "red" and glowing(a) == ("重创",)
     finally:
         a._end_game()
     assert not a._hierarch.ally and not a._hierarch.done and not labels(a)

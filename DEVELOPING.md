@@ -27,7 +27,10 @@ py -3.11 -m venv .venv
 | --- | --- | --- |
 | 入口、配置、生命周期 | `main.py`、`overlay.py`、`runtime.py` | Tk 控件只在主线程改。后台结果通过队列返回。换局后丢弃过期结果。 |
 | 面板与挂件 | `ui.py`、`petview.py`、`data/crew/` | 分别检查常态、红点、空转和战损。缩放要检查控件边界与悬停命中。 |
-| 地图与波次 | `engine.py`、`waveclock.py`、`temple_clock.py`、`clearance.py`、`data/schedules.json` | 使用游戏秒。区分计划出兵、实际接敌和清场，同秒多路要合并。 |
+| 地图与波次 | `engine.py`、`waveclock.py`、`clearance.py`、`data/schedules.json` | 使用游戏秒。区分计划出兵、实际接敌和清场，同秒多路要合并。`base` 是采样、去重和手调索引，动态时间写入事件副本的 `t`。 |
+| 读取与复核 | `route_script.py`、`route_sync.py`、`ai_clock.py`、`difficulty_clock.py`、`difficulty_routes.py` | 先验证独立游戏钟、触发器和字段布局。时间推进、分支、双人难度是不同证据。每局重建跟踪器，未确认不套低难。 |
+| 分支与方向 | `void_clock.py`、`temple.py`、`temple_clock.py`、`paired_routes.py`、`cradle_clock.py` | 自动模式持续读本局分支和任务阶段。未知用候选，切线不重播同一波。手选只接管本局显示。 |
+| 特殊任务钟 | `net_clock.py`、`launch_clock.py`、`molten_clock.py`、`night_clock.py`、`ascension.py` | 根据护送阶段、AI 计时、昼夜或混合体暂停分别校时。`estimate_only` 和 `window` 不发已出语音。接线与重置见 `sync_ui.py`。 |
 | 来向雷达 | `wave_radar.py`、`radar_face.py`、`radar_window.py` | 依次负责来向和地标、绘制、Windows 透明窗。只接受明确方位，候选路向保留问号。 |
 | 湮灭快车 | `train_clock.py`、`lock_stop.py` | 用原定时间区分车次。列车是任务事件，不应进入红点预测、清场或战损。 |
 | 突变（测试中） | `mutation_watch.py`、`live.py`、`sync_ui.py`、`ui.py` | 只认本局已启用标识与对应图标的组合。普通局也有脚本目录，不能仅凭字符串判定。手动关闭只影响本局。 |

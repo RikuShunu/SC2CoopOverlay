@@ -72,12 +72,13 @@ def check():
         a.task_inputs["Fenix", "航母"] = "4"
         a.changed()
         assert fenixstrip.counts(a)[-1] == 4
-        a.game_time = 1407
+        # 第 1412、1422 秒下令的两路都要先集结 15 + 2 秒。
+        a.game_time = 1424
         a.changed()
         assert a._dial_text == "00:05" and a._speech[1] == view(1407).header
-        a.game_time = 1412
+        a.game_time = 1429
         a.changed()
-        assert a._dial_text == "+00:00" and a._speech[1] == view(1412).header
+        assert a._dial_text == "+00:00" and a._speech[1] == "左上预计 · 右下10秒"
         assert a._pet_event == a.current_wave_event
         for comp in d.comps:
             for tier in range(1, 8):

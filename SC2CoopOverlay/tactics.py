@@ -120,6 +120,9 @@ class Tactics:
 
     def adjust(self, n):
         k = self.current_map
+        if k == "虚空撕裂":
+            self.shift_info.configure(text="路线待确认，可在总览手动选择左、右分支。")
+            return
         if not self.in_game or not k or k == "亡者之夜":
             return
         old = self.data.shifts.get(k, 0)
@@ -144,6 +147,9 @@ class Tactics:
                 # “刚刚刷出”恰好对齐也会算出 0，只有明确恢复才撤销时停估算。
                 self._lock_stop = None
         self.data.shift(k, n)
+        if reset_sections:
+            # 显式恢复交回自动校时。“刚刚刷出”恰巧算出 0 时仍是人工接管。
+            self.data.shifts.pop(k, None)
         self.changed()
 
     def quick_skill(self):
@@ -647,6 +653,9 @@ class Tactics:
         draw(
             self.shift_info,
             (k + (" · 集结已同步" if self._temple.signal and self._temple.signal.branch == k else "")
+             + ((" · 正在复核路线" if self._thrash.checking else " · 路线和计时已同步")
+                if k == self._thrash.branch and not self.manual_map else "")
+             + (" · 等待本局路线" if k == "虚空撕裂" else "")
              + (self._chain.status(self.game_time) if k == "升格之链" and not self.demo else "")
              + f"   当前偏移 {self.data.shifts.get(k, 0):+d} 秒")
             if k and k != "亡者之夜"

@@ -7,6 +7,18 @@ from math import ceil
 from engine import extract_tier
 
 
+def mission_spawns(schedule):
+    """克哈和快车的常规进攻按任务秒发令，敌军分别在约 1.8 和 1.9 秒后生成。
+
+    只平移普通波次。原始 base 留给血盾样本、清场记录和播报去重。
+    """
+    rows = [
+        dict(e, t=e["t"] + 2, ping_slack=5) if e.get("wave") else e
+        for e in schedule.get("events", ())
+    ]
+    return dict(schedule, events=sorted(rows, key=lambda e: e["t"]))
+
+
 def wave_tiers(wave):
     """合并同秒各路的显式科技级。神庙 A 的两路有时写在同一条方向标签中。"""
     if not wave:
@@ -73,7 +85,8 @@ class View:
         if self.wave is None:
             return ""
         place = self.lanes
-        state = "预计" if self.gathering else "已出"
+        state = "预计" if (self.gathering or self.wave.get("estimate_only")
+                         or self.wave.get("window")) else "已出"
         if self.following:
             more = ceil(self.following["t"] - self.now)
             return f"{place}{state if self.active else str(self.seconds) + '秒'} · {lane(self.following)}{more}秒"
@@ -82,10 +95,11 @@ class View:
                 older = "＋".join(dict.fromkeys(lane(e) for e in self.previous))
                 if older != place:
                     earlier = "预计" if any(
-                        self.now - e["t"] < e.get("ping_slack", 0) for e in self.previous
+                        e.get("estimate_only") or e.get("window")
+                        or self.now - e["t"] < e.get("ping_slack", 0) for e in self.previous
                     ) else "已出"
                     return f"{older}{earlier} · {place}{state}"
-            return ("预计 · " if self.gathering else "本波 · ") + place
+            return ("预计 · " if state == "预计" else "本波 · ") + place
         return f"{self.seconds}秒 · {place}"
 
 

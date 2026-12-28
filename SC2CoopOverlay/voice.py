@@ -30,6 +30,11 @@ def direction_text(label):
     text = re.sub(r"[（(][^）)]*[）)]", "", text)
     text = text.replace("＋", "和").replace("+", "和").replace("&", "和")
     text = text.replace("·", "").replace(" ", "")
+    # 录音只念已知信息。净网的两处候选由气泡和雷达分别显示。
+    if text in ("攻基地左上或右", "攻基地右或左上"):
+        return "攻基地两处随机"
+    if text.startswith("卫队和") and "或" in text:
+        return "卫队和红点"
     return text.strip()
 
 
@@ -72,7 +77,9 @@ class Player:
         self.busy_until = 0
 
     def set_direction(self, label):
-        self._direction = direction_clip(label)
+        clip = direction_clip(label)
+        # 没有对应录音时让关键词直接跟在主句后面。
+        self._direction = clip if clip and duration(self.folder / f"act_{clip}.wav") else ""
 
     def _start(self, name):
         path = self.folder / f"act_{name}.wav"

@@ -12,7 +12,7 @@ import petview
 import tychus
 import water_ui
 import watergun
-from test_hierarch import labels, tick
+from test_hierarch import labels, start_for_alert, tick
 from test_switching import send
 from test_zhcn import choose
 
@@ -22,8 +22,11 @@ def point(a, x, y):
     return SimpleNamespace(x=round(l.gx + x * l.g), y=round(l.gy + y * l.g))
 
 
-def begin(a, t=300, where="往日神庙-A"):
-    a._start_game(engine.GameSnapshot(t, where))
+def begin(a, t=300, where=None):
+    if where is None:
+        start_for_alert(a, t)
+    else:
+        a._start_game(engine.GameSnapshot(t, where))
     if not a.collapsed:
         a._toggle_collapsed()
 

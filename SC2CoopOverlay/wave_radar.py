@@ -16,6 +16,9 @@ LANDMARKS = {
     "虚空降临": (152, 192, "gate", ((18, 64), (72, 54), (132, 56))),
     "熔火危机": (200, 200, "station", ((57, 137),)),
     "虚空撕裂": (208, 200, "base", ((28, 24),)),
+    "克哈裂痕": (216, 216, "base", ((38.5, 42.5), (54.5, 26.5))),
+    "死亡摇篮": (256, 256, "terminal", ((132, 185), (49, 158), (215, 125), (72, 73), (210, 54))),
+    "升格之链": (216, 184, "pit", ((173, 39),)),
     "黑暗杀星": (216, 192, "shard", ((159, 70), (106, 46), (48, 130), (117, 126), (47, 66))),
     "聚铁成兵": (216, 200, "chamber", ((166, 70), (86, 143), (167, 151))),
     "机会渺茫": (168, 184, "lab", ((94, 38),)),
@@ -68,7 +71,8 @@ def forecast(events, now, lead, mapname, clearance):
         seconds = math.ceil(e["t"] - now)
         for bearing, guess, drop in bearings(lane(e)):
             # 同一方向的几批用最近一个时间。该批出现时再显示下一批。
-            s = Signal(bearing, seconds, guess, drop)
+            uncertain = guess or bool(e.get("route_estimate")) or "（估）" in e.get("label", "")
+            s = Signal(bearing, seconds, uncertain, drop)
             prev = signals.get(bearing)
             if prev is None or (seconds, guess, not drop) < (prev.seconds, prev.candidate, not prev.drop):
                 signals[bearing] = s

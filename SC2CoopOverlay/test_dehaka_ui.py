@@ -5,6 +5,7 @@ from dataclasses import replace
 from types import SimpleNamespace as NS
 
 import dialogue
+import engine
 import live
 import main
 import petview
@@ -13,7 +14,7 @@ import primal_ui
 import temple_clock
 from test_hierarch import labels, tick
 from test_primal_pack import data, timer, zone
-from test_switching import send, start
+from test_switching import send
 from test_zhcn import choose
 from tests071 import row
 
@@ -69,7 +70,10 @@ def point(a, x, y=100):
 def frames(a):
     for slot in range(2):
         for p in (3, 2, 1, 0):
-            start(a)
+            # 下面还会送入真实神庙分支信号，必须让地图识别与该信号相符。
+            a._start_game(engine.GameSnapshot(522, "往日神庙"))
+            if not a.collapsed:
+                a._toggle_collapsed()
             try:
                 f = sample(a, slot, p, 522)
                 send(a, f)

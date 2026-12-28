@@ -136,6 +136,19 @@ ROUTES = {
 ENTRY = {"星灵": 2, "人类": 4, "异虫": 4}
 
 
+def aliases(name, base, state):
+    """只共享同一批进攻的播报。同为 902 秒的右上进攻和上方空投是两件事。"""
+    if base in (252, 257):
+        return {(branch, second, state) for branch in GATHER for second in (252, 257)}
+    if base in _COMMON or base in (182, 542, 662, 1157, 1202):
+        return {(branch, base, state) for branch in GATHER}
+    return {(name, base, state)}
+
+
+def alerted(history, key):
+    return not history.isdisjoint(aliases(*key))
+
+
 def _lane(pattern, base):
     if pattern.branch != "往日神庙-B":
         return
@@ -146,6 +159,41 @@ def _lane(pattern, base):
         if pattern.at_eighteen == 2:
             return "左下"
         return "左上" if base == 1082 else "右下"
+
+
+def undecided(schedule, other, *, race="", past=()):
+    """共同波按较早的集结结束时刻预警。路线有歧义时不宣称红点已出。"""
+    peer = {(e["base"], e["wave"]): e for e in other.get("events", ())}
+    out = []
+    for event in schedule.get("events", ()):
+        base = event["base"]
+        b_base = 252 if base == 257 else base
+        alt = peer.get((b_base, event["wave"]))
+        if not alt:
+            continue
+        if event["wave"]:
+            times = []
+            for name, target in (("往日神庙-A", base), ("往日神庙-B", b_base)):
+                wait = GATHER[name].get(target, AIR_GATHER[name].get(target))
+                entry = ENTRY.get(race, 0) if base not in past else 0
+                start = event["t"] + target - base
+                times.append((start if wait is None else start + wait + 2 + entry,
+                              start, wait or 0))
+            due, spawn, wait = min(times)
+            spread = max(times)[0] - due
+            event = dict(event, t=due, spawn=spawn, ping_slack=spread + 10)
+            if wait:
+                event["gather"] = wait
+            if spread:
+                event.update(estimate_only=True, estimate_hint="路线待确认，按较早的红点预警")
+            if base in (542, 662, 1082, 1097):
+                event = dict(event, label=alt["label"])
+            elif base == 902:
+                event = dict(event, label="红点-右上或空投上方", meta="")
+            elif base == 1202:
+                event = dict(event, meta="")
+        out.append(event)
+    return dict(schedule, events=sorted(out, key=lambda e: e["t"]))
 
 
 def last_gather(events, signal, t):

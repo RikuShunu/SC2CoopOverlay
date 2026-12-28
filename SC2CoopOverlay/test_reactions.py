@@ -5,6 +5,7 @@ import army
 import engine
 import live
 import main
+from test_hierarch import start_for_alert
 
 
 def tick(app, now):
@@ -45,7 +46,7 @@ def demo(app, cid, prestige):
 
 def net_loss(app, cid, delta):
     # 542 秒出兵。模拟前后相隔 30 秒的两帧，新增敌军已清空。
-    app._start_game(engine.GameSnapshot(522, "往日神庙-A"))
+    start_for_alert(app, 522)
     if not app.collapsed:
         app._toggle_collapsed()
 

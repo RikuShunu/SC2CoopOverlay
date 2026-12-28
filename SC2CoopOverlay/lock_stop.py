@@ -1,4 +1,6 @@
-"""天界封锁的时停校时。只改本局尚未预警的主波，不回写原时间表。"""
+"""天界封锁的集结和时停校时。只改本局尚未预警的主波，不回写原时间表。"""
+
+from math import isfinite
 
 MAP = "天界封锁"
 # 同图录像首波兵种能唯一确定且后续两路出生已核对的编队。
@@ -17,17 +19,20 @@ ENTRY = {
 }
 STEP = 1 / 16
 PERIOD = 240
+OPENING = 1.4375
 
 
 def stop_sample(frame, owner):
     """天锁和列车共用本人时停证据。校时量分别由各自的地图决定。"""
-    s = frame.eclipse
+    s = getattr(frame, "eclipse", None)
     if (
         frame.cid != "Vorazun"
+        or type(frame.t) not in (int, float) or not 0 <= frame.t <= 86400
+        or type(frame.slot) is not int
         or frame.slot not in (0, 1)
         or owner != (frame.cid, frame.slot)
         or frame.lines is None
-        or frame.prestige not in (1, 3)
+        or type(frame.prestige) is not int or frame.prestige not in (1, 3)
         or not s
         or s.p != frame.prestige
         # 只有升级后周期已核实。P3 由 vorazun.measure 读取目标技能。
@@ -41,46 +46,71 @@ def stop_sample(frame, owner):
 
 
 def _reading(frame, owner, comps):
-    sample = stop_sample(frame, owner)
-    if not sample:
+    if (not frame.cid or type(frame.slot) is not int or frame.slot not in (0, 1)
+            or owner != (frame.cid, frame.slot) or frame.lines is None
+            or type(frame.prestige) is not int or not 0 <= frame.prestige <= 3):
         return
     # 只用 probe.enemy 校验过的当前帧完整标题，不能用下拉框或上一帧的值。
     matches = [c["id"] for c in comps if c["zh"] == frame.comp]
     if len(matches) == 1 and matches[0] in ENTRY:
-        identity, t, stop = sample
-        return (*identity, matches[0]), t, stop
+        sample = stop_sample(frame, owner)
+        return (owner, frame.prestige, matches[0]), frame.t, sample[2] if sample else None
 
 
 class Tracker:
     def __init__(self):
         self.previous = self.identity = self.last_cast = None
+        self.latest = None
+        self.streak = 0
+        self.ai = None
+        self.pause = 0
         self.extra = {}
 
+    def _sync_clock(self, frame):
+        """读取整局 AI 钟的净停顿，和谁施放时停无关。"""
+        s = getattr(frame, "ai_clock", None)
+        elapsed = getattr(s, "elapsed", None)
+        if (getattr(s, "t", None) != frame.t or type(elapsed) not in (int, float)
+                or not 0 < elapsed <= frame.t or elapsed % STEP):
+            return False
+        if self.ai and not 0 <= elapsed - self.ai.elapsed <= frame.t - self.ai.t:
+            return False
+        self.ai = s
+        self.pause = max(0, frame.t - elapsed - OPENING)
+        return True
+
     def observe(self, frame, owner, data, now, lead, alerted, clearance):
-        if MAP in data.shifts:
+        if (MAP in data.shifts or type(frame.t) not in (int, float) or not 0 <= frame.t <= 86400
+                or type(now) not in (int, float) or not isfinite(now)
+                or self.latest is not None and frame.t <= self.latest):
             return
+        self.latest = frame.t
         old = self.previous
-        if old and frame.t <= old[1]:
-            return
         self.previous = current = _reading(frame, owner, data.comps)
-        if not current or not old:
+        same = current and old and current[0] == old[0] and frame.t - old[1] <= 35
+        self.streak = self.streak + 1 if same else int(bool(current))
+        if (owner is not None and frame.slot is not None and owner != (frame.cid, frame.slot)
+                or self.identity and current and self.identity != current[0]):
             return
-        identity, t, left = current
-        if (
-            identity != old[0]
-            or self.identity not in (None, identity)
-            or t - old[1] > 35
-            or not left
-        ):
-            return
-        cast = t + left - PERIOD
+        t = frame.t
+        previous = self.identity, self.pause
+        direct = self._sync_clock(frame)
+        # 编队进场与时停是两项独立证据。连续三次核实本人、威望与编队，
+        # 即使本人没有时停也要计入每次召集的耗时。队友的冷却不参与推算。
+        if not self.identity and self.streak >= 3:
+            self.identity = current[0]
         # 新冷却必须发生于两次采样之间，且技能已可用。开场冷却
         # 及同一次施放的递减余时不能重复入账。
-        if cast < max(PERIOD, old[1] + old[2]) - STEP:
+        if same and current[2] and old[2] is not None:
+            cast = t + current[2] - PERIOD
+            if (cast >= max(PERIOD, old[1] + old[2]) - STEP
+                    and (self.last_cast is None or cast - self.last_cast >= PERIOD - STEP)):
+                self.last_cast = cast
+                self.identity = current[0]
+                if not direct:
+                    self.pause += 20
+        if previous == (self.identity, self.pause):
             return
-        if self.last_cast is not None and cast - self.last_cast < PERIOD - STEP:
-            return
-        self.identity, self.last_cast = identity, cast
         events = data.schedules[MAP]["events"]
         bases = sorted({e["base"] for e in events if e.get("wave")})
         frozen = {base for name, base, _ in alerted if name == MAP}
@@ -100,9 +130,15 @@ class Tracker:
                 continue
             # 脚本首波仅一路，后续两路依次进场，再开始计下一段 AI 等待。
             # 开场和每段一帧的差值来自同图出生簇对照，进场项只计一次。
-            entry = ENTRY[identity[2]]
-            offset = round(1.4375 + entry * max(1, 2 * i) - i * STEP)
-            self.extra[base] = self.extra.get(base, offset) + 20
+            # 未确认进场耗时的编队只加实测净停顿。完整 AI 读数会覆盖此前
+            # 技能估计，不叠加本人或队友同一次施放，也不重复计开场时间。
+            offset = self.pause
+            if self.identity:
+                offset += OPENING + ENTRY[self.identity[2]] * max(1, 2 * i) - i * STEP
+            if round(offset):
+                self.extra[base] = round(offset)
+            else:
+                self.extra.pop(base, None)
 
     def align(self, schedule):
         if not self.extra:

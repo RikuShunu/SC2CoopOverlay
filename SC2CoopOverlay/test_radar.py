@@ -62,8 +62,16 @@ def check():
                 assert all(pic.size == (158, 158) and pic.mode == "RGBA" and
                            pic.getpixel((0, 0))[3] == 0 for pic in samples)
                 assert samples[0].tobytes() != samples[1].tobytes()
+    # 两张图须用本局任务进度或路线证据才有方位，原始表不写死方向。
+    for title, label in (("升格之链", "卫队＋左或右下"), ("死亡摇篮", "红点-左上（估）")):
+        assert title not in maps
+        marks = radar.forecast([{"t": 25, "wave": True, "label": label}],10,15,title,clear)
+        assert marks and all(s.candidate for s in marks)
+        image = face.render(158, title, marks, 1)
+        assert image.mode == "RGBA" and image.getpixel((0,0))[3] == 0
+        maps.add(title)
     assert maps == set(radar.LANDMARKS), maps
-    assert len(maps) == 11
+    assert len(maps) == 14
     # 负坐标副屏、贴边换侧、屏幕没有足够空间。
     assert radar.placement((-900, 50, 300, 200), (-1920, 0, 0, 1080), 180, 8) == (-1088, 60, 180)
     assert radar.placement((0, 0, 300, 170), (0, 0, 900, 500), 180, 8) == (308, 0, 180)

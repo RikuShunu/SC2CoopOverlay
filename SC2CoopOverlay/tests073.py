@@ -163,11 +163,17 @@ def run():
         assert not a._loss.until
         a.toggle_section()
         adjusted = {e["base"]: e["t"] for e in a.active_schedule()["events"]}
-        assert (adjusted[602], adjusted[662], adjusted[722]) == (622, 682, 722)
+        assert (adjusted[602], adjusted[662], adjusted[722]) == (644, 699, 744)
         a.adjust(0)
         assert not a._sections
+        assert not {1217, 1248, 1279, 1295, 1325}.intersection(
+            {e["base"] for e in a.active_schedule()["events"]}
+        )
+        # 这五批仅 A 线存在。确认分支后，出兵时刻保存在 base，显示时刻另含集结。
+        a.map_var.set("往日神庙-A")
+        a._on_map_selected()
         assert {1217, 1248, 1279, 1295, 1325}.issubset(
-            {e["t"] for e in a.active_schedule()["events"]}
+            {e["base"] for e in a.active_schedule()["events"]}
         )
         units = {}
         for i, (base, boss) in enumerate(battle.RESERVES.values()):

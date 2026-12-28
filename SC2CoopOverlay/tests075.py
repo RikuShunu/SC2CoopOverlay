@@ -131,7 +131,7 @@ def check():
         for i, x in enumerate((48, 94, 156)):
             idx, over = bridge.hit(x, 98, 4, True, True)
             assert idx == -2 - i and not over
-        a.game_time = 646
+        a.game_time = 663
         a.changed()
         assert values() == ["—", "—", "—"]
         a.task_inputs.update(
@@ -146,15 +146,15 @@ def check():
         a.task_inputs["Raynor", "charged"] = "0"
         a.changed()
         assert values() == ["5", "0", "+100%"]
-        a.game_time = 648
-        a._loss.until = 656
+        a.game_time = 665
+        a._loss.until = 673
         a.changed()
         assert a._face == "wave"
-        a._loss.until = 680
-        a.game_time = 673
+        a._loss.until = 697
+        a.game_time = 690
         a.changed()
         assert a._face == "regroup" and "战损" in a._speech[1]
-        a.game_time = 681
+        a.game_time = 698
         a.changed()
         assert a._face == "normal"
         a._end_game()

@@ -10,7 +10,7 @@ import engine
 import live
 import main
 import petview
-from test_hierarch import labels, tick
+from test_hierarch import labels, start_for_alert, tick
 from test_spear import cd
 from test_zhcn import choose
 from tests071 import row
@@ -182,7 +182,7 @@ def widgets(a):
 
 def session(a):
     choose(a, "Alarak", 2)
-    a._start_game(engine.GameSnapshot(505, "往日神庙-A"))
+    start_for_alert(a, 505)
     if not a.collapsed:
         a._toggle_collapsed()
     try:

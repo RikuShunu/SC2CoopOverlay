@@ -205,9 +205,12 @@ class Overlay(SyncUI, Interface, Tactics, Runtime):
         super()._build_ui()
 
     def _refresh_map_controls(self):
-        if self._map_key != self.current_map:
+        # 路线复核及手动接管都可能只换状态，不换地图名。
+        key = (self.current_map, self.manual_map, self._temple.auto, self._temple.branch,
+               self._temple.checking, self._thrash.checking)
+        if self._map_key != key:
             super()._refresh_map_controls()
-            self._map_key = self.current_map
+            self._map_key = key
 
     def _consider_wave_alert(self, state, event, remaining, lead):
         last = getattr(self, "_wave_sound", None)
@@ -226,11 +229,11 @@ class Overlay(SyncUI, Interface, Tactics, Runtime):
 
     def _refresh_wave(self):
         if self.current_map == "亡者之夜":
-            n = night_phase(self.game_time)[0]
+            n = night_phase(self.game_time, self._night_clock)[0]
             if self._night_index != n:
                 self._night_index = n
                 self.data.schedules["亡者之夜"] = {
-                    "events": night_events(self.game_time),
+                    "events": night_events(self.game_time, self._night_clock),
                     "notes": [],
                 }
         lead = float(self.cfg["lead_seconds"])

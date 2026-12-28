@@ -61,8 +61,11 @@ def verify():
                 if clip:
                     directions.add(clip)
                     assert 0.25 < voice.duration(folder / f"act_{clip}.wav") < 4
-    assert len(directions) == 38
-    assert directions == {p.stem[4:] for p in folder.glob("act_dir_*.wav")}
+    # 旧版把两个任务名称也录进方位，修订后这两条只能作为兼容素材保留。
+    legacy = {voice.direction_clip(x) for x in ("虚空撕裂者＋左下", "第四组撕裂者＋右")}
+    assert directions.isdisjoint(legacy)
+    assert len(directions) == 36
+    assert directions | legacy == {p.stem[4:] for p in folder.glob("act_dir_*.wav")}
     assert not voice.direction_clip("红点")
 
     for units, unseen, key in (

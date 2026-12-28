@@ -14,7 +14,7 @@ import main
 import petview
 import raynor
 import resync
-from test_hierarch import labels, tick
+from test_hierarch import labels, start_for_alert, tick
 from test_zhcn import choose
 
 # 每组刚好 20 作战人口。用真实的兵种表和玩家槽位计数。
@@ -66,7 +66,7 @@ def frame(cid, p, slot, before):
 
 
 def start(a):
-    a._start_game(engine.GameSnapshot(522, "往日神庙-A"))
+    start_for_alert(a, 522)
     if not a.collapsed:
         a._toggle_collapsed()
     assert not (a.skills or a.task_inputs or a.backups or a._loss.shown)

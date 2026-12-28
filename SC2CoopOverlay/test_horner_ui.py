@@ -13,7 +13,7 @@ import main
 import nuclear
 import petview
 from test_hh_systems import frame as fleet_blob, row
-from test_hierarch import labels, tick
+from test_hierarch import labels, start_for_alert, tick
 from test_horner_data import frame_blob
 from test_switching import send, start
 from test_zhcn import choose
@@ -125,7 +125,7 @@ def point(a, x, y):
 
 def priority(a):
     def begin(t=300):
-        a._start_game(engine.GameSnapshot(t, "往日神庙-A"))
+        start_for_alert(a, t)
         if not a.collapsed:
             a._toggle_collapsed()
 
@@ -147,7 +147,7 @@ def priority(a):
             assert a.pet.find_withtag("pair_full") and a._couple.shown_at == 306
             # 不能用 tick/changed 强制清缓存，须通过实际游戏时钟跨过非整秒期限。
             for t, shown in ((309.125, True), (309.2, False), (309.25, False)):
-                a._apply_snapshot(engine.GameSnapshot(t, "往日神庙-A"))
+                a._apply_snapshot(engine.GameSnapshot(t, a.current_map))
                 assert bool(a.pet.find_withtag("pair_full")) == shown
         finally:
             a._end_game()

@@ -14,6 +14,15 @@ from dataclasses import dataclass, field
 from probe import records, enemy
 import mutation_watch
 import army, temple, temple_clock, clearance, nuclear, ascension
+import void_clock
+import train_clock
+import paired_routes
+import night_clock
+import cradle_clock
+import net_clock
+import ai_clock as attack_time
+import route_script
+import difficulty_clock
 
 # P1、P2、P3 专属升级，不接受共享光环、天赋、技能等相似名称。
 PRESTIGE = {
@@ -138,6 +147,15 @@ class Frame:
     empire: mengsk.Sample | None = None
     factors: mutation_watch.Sample | None = None
     act: object | None = None
+    thrash: void_clock.Sample | None = None
+    train_signal: train_clock.Sample | None = None
+    paired: paired_routes.Reading | None = None
+    night: night_clock.Sample | None = None
+    cradle: cradle_clock.Sample | None = None
+    purifier: net_clock.Sample | None = None
+    ai_clock: attack_time.Sample | None = None
+    clock_conflict: bool = False
+    difficulty: difficulty_clock.Sample | None = None
 
 
 def identities(blob, handles, known, verified=None):
@@ -250,9 +268,42 @@ def line(entries, slot, cid, track, invalid=()):
     return Line(done, target, pending.get(target, 0), frozenset(seen), bad)
 
 
+def route_hint(frame):
+    """无关卡读数返回空串。跨时刻或冲突的关卡证据返回 None，不送入任何时钟。"""
+    paired = getattr(frame, "paired", None)
+    signals = (
+        (void_clock.MAP, getattr(frame, "thrash", None)),
+        (ascension.MAP, frame.chain),
+        (train_clock.MAP, getattr(frame, "train_signal", None)),
+        (cradle_clock.MAP, getattr(frame, "cradle", None)),
+        (net_clock.MAP, getattr(frame, "purifier", None)),
+        (night_clock.MAP, getattr(frame, "night", None)),
+        (getattr(paired, "name", ""), paired),
+        (getattr(frame.temple_signal, "branch", ""), frame.temple_signal),
+    )
+    match = ""
+    for name, data in signals:
+        if data is not None:
+            if match or not name or getattr(data, "t", frame.t) != frame.t:
+                return None
+            match = name
+    return match
+
+
 def read_frame(blob, handles, tables, seconds, *, act=False):
+    if route_script.clock_status(blob, seconds) is False:
+        # 文件槽可能在换局或复制期间被另一帧替换。拒绝整帧，避免借混合体再次误判。
+        return Frame(seconds, None, clock_conflict=True)
     frame = Frame(seconds, enemy(blob, tables.comps))
     frame.temple_signal = temple_clock.pattern(blob)
+    frame.ai_clock = attack_time.sample(blob, seconds)
+    frame.difficulty = difficulty_clock.sample(blob, seconds)
+    frame.thrash = void_clock.sample(blob, seconds, frame.ai_clock)
+    frame.train_signal = train_clock.sample(blob, seconds)
+    frame.paired = paired_routes.sample(blob, seconds)
+    frame.night = night_clock.night_sample(blob)
+    frame.cradle = cradle_clock.sample(blob, seconds)
+    frame.purifier = net_clock.sample(blob, seconds)
     frame.chain = ascension.sample(blob, seconds)
     verified = [] if act else None
     pair = (identities(blob, handles, tables.commander_by_id, verified)

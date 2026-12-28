@@ -9,7 +9,7 @@ import live
 import main
 import petview
 import swann
-from test_hierarch import labels, tick
+from test_hierarch import labels, start_for_alert, tick
 from test_zhcn import choose
 from tests071 import row
 
@@ -154,7 +154,7 @@ def check_session(a):
     finally:
         a._end_game()
     assert not a._workshop.sample and a._workshop.fleet_until is None
-    a._start_game(engine.GameSnapshot(526, "往日神庙-A"))
+    start_for_alert(a, 526)
     try:
         if not a.collapsed:
             a._toggle_collapsed()
@@ -206,7 +206,7 @@ def check_switches(a):
         a._end_game()
 
     for delta in (19, 20):
-        a._start_game(engine.GameSnapshot(522, "往日神庙-A"))
+        start_for_alert(a, 522)
         try:
             send(a, 522, p=2, created=1, pop=100)
             send(a, 527, p=2, created=1, pop=100, flying=3)

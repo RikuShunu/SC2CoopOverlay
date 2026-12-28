@@ -157,13 +157,19 @@ def p3_and_reset(a):
         assert event(a, 840)["t"] == 885
         assert event(a, 1020)["t"] == 1093
         token = a._sync_token
+        auto_stop = a._lock_stop
         for title in ("湮灭快车", MAP):
             a.map_var.set(title)
             a._on_map_selected()
-            assert a._lock_stop is None
+            assert a._lock_stop is auto_stop
             send(a, at(f, a.game_time + 30, 0))
             send(a, at(f, a.game_time + 30, 240))
-            assert a.active_schedule() is a.data.schedules[title]
+            for row in a.active_schedule()["events"]:
+                expected = 2 if title == "湮灭快车" and row["wave"] else 0
+                assert row["t"] == row["base"] + expected
+        a.map_var.set("自动识别")
+        a._on_map_selected()
+        assert a.current_map == MAP and event(a, 1020)["t"] == 1093
     finally:
         a._end_game()
     a._start_game(engine.GameSnapshot(330, MAP))

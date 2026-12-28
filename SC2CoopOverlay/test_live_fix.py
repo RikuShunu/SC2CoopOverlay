@@ -283,18 +283,18 @@ def risk(app):
     assert not app.pet.find_withtag("nuclear")
     app._end_game()
     assert not app._nuclear.level(720)
-    app._start_game(engine.GameSnapshot(167, "往日神庙"))
+    app._start_game(engine.GameSnapshot(179, "往日神庙"))
     app.preferences["unseen"].set(True)
     app.apply_live(app._sync_token, live.Frame(
-        167, None, cid="Vorazun", lines={}, prestige=3, contacts=contacts
+        179, None, cid="Vorazun", lines={}, prestige=3, contacts=contacts
     ))
-    tick(app, 167)
+    tick(app, 179)
     assert app._speech[0] == "red" and "15秒" in app._speech[1]
     assert "带反隐" in app._speech[2] and "防核" in app._message
     assert app.pet.find_withtag("nuclear")
-    app.game_time = 168
-    app.apply_live(app._sync_token, live.Frame(168, None, contacts=()))
-    tick(app, 168)
+    app.game_time = 180
+    app.apply_live(app._sync_token, live.Frame(180, None, contacts=()))
+    tick(app, 180)
     assert not app.pet.find_withtag("nuclear")
     app.preferences["unseen"].set(False)
     app._end_game()

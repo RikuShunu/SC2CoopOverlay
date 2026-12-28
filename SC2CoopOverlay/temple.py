@@ -1,5 +1,7 @@
 """神庙 A/B 辨认。优先核验关卡标记，缺字段时退回早期混合体变化。"""
 
+from route_sync import Selection
+
 GROUND = ("HybridDestroyer", "HybridReaver", "HybridBehemoth", "HybridDominatorVoid")
 FLYING = ("HybridNemesis",)
 
@@ -16,21 +18,25 @@ class Temple:
         self.auto = False
         self.previous = None
         self.branch = None
+        self.selection = Selection()
 
         self.signal = None
         self.confirmed = {}
         self.race = ""
         self.past_at_identification = set()
 
+    @property
+    def checking(self):
+        return self.selection.candidate is not None
+
     def observe(self, t, counts, signal=None):
-        # 每局仅锁定一套标记，后续的攻击路口与集结时间仍按关键帧刷新。
-        if signal is not None and (
-            self.signal is None or (
-                self.signal.branch == signal.branch
-                and self.signal.at_nine == signal.at_nine
-                and self.signal.at_eighteen == signal.at_eighteen
-            )
-        ):
+        # 路线、九分钟和十八分钟岔路共同复核。集结命令随每波更新，不参与投票。
+        if signal is not None and self.selection.accept(
+                (signal.branch, signal.at_nine, signal.at_eighteen), t):
+            if self.signal and (self.signal.branch != signal.branch
+                    or self.signal.at_nine != signal.at_nine
+                    or self.signal.at_eighteen != signal.at_eighteen):
+                self.confirmed.clear()
             self.branch = signal.branch
             self.signal = signal
         if self.branch or counts is None:

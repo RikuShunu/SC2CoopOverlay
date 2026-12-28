@@ -8,67 +8,67 @@
         {
           "t": 120,
           "wave": true,
-          "label": "红点",
+          "label": "红点-右",
           "meta": "T1"
         },
         {
           "t": 300,
           "wave": true,
-          "label": "红点",
+          "label": "红点-右",
           "meta": "T2"
         },
         {
           "t": 480,
           "wave": true,
-          "label": "红点",
+          "label": "红点-右",
           "meta": "T3"
         },
         {
           "t": 660,
           "wave": true,
-          "label": "红点",
+          "label": "红点-右",
           "meta": "T4"
         },
         {
           "t": 840,
           "wave": true,
-          "label": "红点",
+          "label": "红点-右",
           "meta": "T5"
         },
         {
           "t": 1020,
           "wave": true,
-          "label": "红点",
+          "label": "红点-右",
           "meta": "T6"
         },
         {
           "t": 1230,
           "wave": true,
-          "label": "红点",
+          "label": "红点-右",
           "meta": "T7"
         },
         {
           "t": 1470,
           "wave": true,
-          "label": "红点",
+          "label": "红点-右",
           "meta": "T7"
         },
         {
           "t": 1590,
           "wave": true,
-          "label": "红点",
+          "label": "红点-右",
           "meta": "T7"
         },
         {
           "t": 1710,
           "wave": true,
-          "label": "红点",
+          "label": "红点-右",
           "meta": "T7"
         },
         {
           "t": 1800,
           "wave": true,
-          "label": "红点",
+          "label": "红点-右",
           "meta": "T7"
         }
       ]
@@ -78,18 +78,19 @@
         {
           "t": 228,
           "wave": true,
-          "label": "攻基地 · 两处随机",
+          "label": "攻基地 · 左上或右",
           "meta": "T1"
         },
         {
           "t": 606,
           "wave": true,
-          "label": "攻基地 · 两处随机（估）",
+          "label": "攻基地 · 右或左上（估）",
           "meta": "T3",
           "estimated": true,
+          "estimate_only": true,
           "window": [
-            581,
-            648
+            566,
+            691
           ]
         },
         {
@@ -98,9 +99,10 @@
           "label": "攻基地 · 右上（估）",
           "meta": "T4",
           "estimated": true,
+          "estimate_only": true,
           "window": [
-            981,
-            1106
+            912,
+            1160
           ]
         }
       ]
@@ -544,8 +546,14 @@
         {
           "t": 1202,
           "wave": true,
-          "label": "虚空撕裂者 & 红点-左下",
+          "label": "红点-左下",
           "meta": "T4"
+        },
+        {
+          "t": 1202,
+          "wave": false,
+          "label": "虚空撕裂者",
+          "meta": ""
         },
         {
           "t": 1222,
@@ -1284,8 +1292,14 @@
         {
           "t": 1080,
           "wave": true,
-          "label": "第四组撕裂者 & 红点-右",
+          "label": "红点-右",
           "meta": "T6"
+        },
+        {
+          "t": 1080,
+          "wave": false,
+          "label": "第四组撕裂者",
+          "meta": ""
         },
         {
           "t": 1260,
@@ -1460,7 +1474,7 @@
         {
           "t": 450,
           "wave": true,
-          "label": "红点",
+          "label": "红点-左或右",
           "meta": "T2|hybriddestroyer*2"
         },
         {
@@ -1478,7 +1492,7 @@
         {
           "t": 840,
           "wave": true,
-          "label": "红点",
+          "label": "红点-左或右",
           "meta": "T3|hybriddestroyer*3"
         },
         {

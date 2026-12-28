@@ -113,9 +113,9 @@ class Tables:
         name = {
             "升格之恋": "升格之链",
             "往日神庙": "往日神庙-A",
-            "虚空撕裂": "虚空撕裂-左",
         }.get(name, name)
-        return name if name in self.schedules else ""
+        # 地图标题和对战槽位只标识关卡，不能证明本局选了哪一路。
+        return name if name == "虚空撕裂" or name in self.schedules else ""
 
     def map_names_for_ui(self):
         return list(self.schedules)
@@ -277,6 +277,8 @@ def scan_frames(stop, send, token, tables, explicit, watch, act_enabled=None):
                         delay = min(delay, max(0.04, 0.29 - age))
                     elif current != failed or scan_at >= retry_at:
                         frame = decode(*current)
+                        if getattr(frame, "clock_conflict", False):
+                            raise ValueError("关键帧时钟和文件帧号不一致")
                         if not stop.is_set():
                             published.add(current)
                             send(("live", token, frame))

@@ -12,21 +12,74 @@ import balance, griffin, resync
 import nova_reserve
 import lock_stop
 import train_clock
+import void_clock
+import paired_routes
+import molten_clock
+import night_clock
+import cradle_clock
+import net_clock
+import launch_clock
+import waveclock
+import difficulty_clock
+import difficulty_routes
 import mutation_watch
 import upgrade_alerts
 
 
 class SyncUI:
     def active_schedule(self):
+        levels = self._difficulty.pair if not self.manual_map and not self.demo else None
+        schedule = self._mission_schedule(levels)
+        return difficulty_routes.apply(self.current_map, schedule, levels)
+
+    def _mission_schedule(self, levels):
         schedule = self.data.schedules.get(self.current_map, {})
-        if self._lock_stop is not None:
-            if self.current_map == lock_stop.MAP and not self.manual_map and not self.demo:
-                return self._lock_stop.align(schedule)
-            self._lock_stop = None
+        if (self._lock_stop is not None and self.current_map == lock_stop.MAP
+                and not self.manual_map and not self.demo):
+            return self._lock_stop.align(schedule)
         if self.current_map == ascension.MAP and not self.demo:
             return self._chain.align(schedule)
-        if self.current_map == train_clock.MAP:
-            return self._trains.align(schedule)
+        if self.current_map in (train_clock.MAP, "克哈裂痕") and not self.demo:
+            if self.current_map == train_clock.MAP and not self.manual_map:
+                schedule = self._trains.align(schedule)
+            return waveclock.mission_spawns(schedule)
+        if self.current_map == launch_clock.MAP and not self.demo:
+            tracker = launch_clock.Tracker() if self.manual_map else self._launch
+            return tracker.align(schedule, self.game_time)
+        if self.current_map in paired_routes.MAPS and not self.demo:
+            return self._paired.align(
+                self.current_map, schedule, self.game_time, manual=self.manual_map,
+                low=difficulty_routes.alternate(self.current_map, levels),
+            )
+        if self.current_map in molten_clock.MAPS:
+            tracker = self._miners if (self.current_map == molten_clock.MINERS
+                                       and not self.manual_map and not self.demo) else None
+            return molten_clock.align(self.current_map, schedule, self.game_time, tracker)
+        if self.current_map == cradle_clock.MAP and not self.demo:
+            tracker = cradle_clock.Tracker() if self.manual_map else self._cradle
+            return tracker.align(schedule, self.game_time)
+        if self.current_map == net_clock.MAP and not self.manual_map and not self.demo:
+            return self._net.align(schedule, self.game_time)
+        if self.current_map == void_clock.MAP or (
+            self.current_map in void_clock.BRANCHES and not self.manual_map and self._thrash.checking
+        ):
+            # 两条路线共用的任务目标仍可显示。未分线前不让倒计时、雷达或语音猜路。
+            events = self.data.schedules[void_clock.LEFT]["events"]
+            low = bool(levels and min(levels) <= 2)
+            return {"events": [e for e in events if not e["wave"]], "pending": True,
+                    "possible_first": "6 或 8 分从右来" if low else "3 分右或 4 分左",
+                    "pending_until": 482 if low else 242}
+        if self.current_map in void_clock.BRANCHES and not self.demo:
+            return self._thrash.align(self.current_map, schedule, manual=self.manual_map)
+        checking = (self.current_map in temple_clock.GATHER and self._temple.checking
+                    and not self.manual_map and not self.demo)
+        if checking:
+            # 共用候选表以 A 分支为索引。只套用当前分支的全局、分段手调，不能叠加另一表的旧偏移。
+            template = self.data.schedules["往日神庙-A"]
+            delta = self.data.shifts.get(self.current_map, 0)
+            schedule = dict(template, events=[
+                dict(e, t=max(0, e["base"] + delta)) for e in template["events"]
+            ])
         if self.current_map.startswith("往日神庙") and self._sections:
             selection = {
                 t for k, g in self._sections if k == self.current_map for t in g
@@ -36,6 +89,10 @@ class SyncUI:
                 for e in schedule.get("events", [])
             ]
             schedule = dict(schedule, events=sorted(events, key=lambda e: e["t"]))
+        if checking:
+            return temple_clock.undecided(
+                schedule, self.data.schedules["往日神庙-B"],
+                race=self._temple.race, past=self._temple.past_at_identification)
         signal = self._temple.signal
         if signal and signal.branch == self.current_map and not self.demo:
             return temple_clock.align(
@@ -55,23 +112,27 @@ class SyncUI:
             or self.manual_map
             or self._temple.branch
             or not self._temple.auto
+            or self.demo
         ):
             return schedule
-        # 未判定时，两个窗口统一按较早时间预警，不改变手动 A、B 时间表。
-        out = []
-        for e in schedule.get("events", []):
-            if e["base"] == 257:
-                e = dict(e, t=e["t"] - 5, label="红点-左下（±5秒）")
-            elif e["base"] == 182:
-                e = dict(e, label="红点-左下")
-            out.append(e)
-        return dict(schedule, events=out)
+        return temple_clock.undecided(
+            schedule, self.data.schedules["往日神庙-B"],
+            race=self._temple.race, past=self._temple.past_at_identification)
 
     def reset_readings(self):
+        self._auto_map = ""
+        self._difficulty = difficulty_clock.Tracker()
         self._lock_stop = None
         self._trains = train_clock.Timetable()
         self._factors = mutation_watch.Watch()
         self._temple = temple.Temple()
+        self._thrash = void_clock.Tracker()
+        self._paired = paired_routes.Tracker()
+        self._night_clock = night_clock.Tracker()
+        self._cradle = cradle_clock.Tracker()
+        self._net = net_clock.Tracker()
+        self._launch = launch_clock.Tracker()
+        self._miners = molten_clock.Tracker()
         self._chain = ascension.Tracker()
         self._sections = set()
         self._clearance = clearance.Tracker()
@@ -191,10 +252,22 @@ class SyncUI:
         self.army_note.configure(text=f"自动估算 · {desc}。点应用后本局以手填为准。")
 
     def apply_live(self, token, frame):
-        if not self.in_game or self.demo or token != self._sync_token:
+        if (not self.in_game or self.demo or token != self._sync_token
+                or getattr(frame, "clock_conflict", False)):
             return
-        if type(frame.t) not in (int, float) or frame.t <= self._live_time:
+        if type(frame.t) not in (int, float) or not self._live_time < frame.t <= 86400:
             return
+        # 游戏标题能定关卡，不能定分支。旧局的任务表不能占掉本局同秒的同步机会。
+        hint = live.route_hint(frame)
+        if hint is None or (hint and not self.data.resolve_map(hint)):
+            return
+        if hint and self._auto_map:
+            old, new = self._auto_map, hint
+            if old != new and not (
+                old in temple_clock.GATHER and new in temple_clock.GATHER
+                or old in void_clock.BRANCHES and new == void_clock.MAP
+            ):
+                return
         # 已确认的本人不会在同一局换槽。先拦截冲突，避免挤掉待校时的正常帧。
         if resync.conflicts(self._live_owner, frame):
             self.sync_status = "本人槽位冲突 · 等待本局同步"
@@ -215,6 +288,9 @@ class SyncUI:
                 self._sync_commander_applied = self._auto_prestige = False
         frame = self._calibration.review(frame)
         self._live_time = frame.t
+        levels = getattr(frame, "difficulty", None)
+        if levels is not None and levels.t == frame.t:
+            self._difficulty.observe(levels)
         if self.cfg.get("auto_mutators", True):
             new = self._factors.observe(getattr(frame, "factors", None), frame.t, self.game_time)
             for key in new:
@@ -226,15 +302,15 @@ class SyncUI:
         self._prophet.observe(frame)
         self._scientist.observe(frame)
         self._emperor.observe(frame)
-        if not self.current_map and not self.manual_map:
-            if frame.chain and not frame.temple_signal:
-                self.current_map = ascension.MAP
-            elif frame.temple_signal and not frame.chain:
-                self._temple.auto = True
-                self.current_map = frame.temple_signal.branch
-            if self.current_map:
-                self._map_key = None
-                self._refresh_map_controls()
+        thrash = getattr(frame, "thrash", None)
+        paired = getattr(frame, "paired", None)
+        # 没有游戏标题时只接受唯一关卡证据，通用 AI 钟不算证据。
+        if hint and not self._auto_map:
+            self._auto_map = hint
+        if not self.current_map and not self.manual_map and self._auto_map:
+            self.current_map = self._resolve_auto_map()
+            self._map_key = None
+            self._refresh_map_controls()
         valid_fenix = frame.cid == "Fenix" and frame.lines is not None
         self._fenix = frame.suits if valid_fenix else None
         self.backups = (frame.backups or {}) if valid_fenix else {}
@@ -315,6 +391,19 @@ class SyncUI:
         if known and frame.cid == "Artanis" and frame.ally:
             self._hierarch.ally = frame.ally
         clock_map = self.current_map
+        if clock_map == net_clock.MAP and not self.manual_map:
+            reading = getattr(frame, "purifier", None)
+            self._net.observe(reading if reading is not None and reading.t == frame.t else None)
+        if clock_map == cradle_clock.MAP:
+            reading = getattr(frame, "cradle", None)
+            if reading is not None and reading.t == frame.t:
+                self._cradle.observe(reading)
+        if clock_map == night_clock.MAP and self._night_clock.observe(frame.t, getattr(frame, "night", None)):
+            self._night_index = None
+        if clock_map in paired_routes.MAPS:
+            reading = getattr(frame, "paired", None)
+            if reading is not None and reading.t == frame.t:
+                self._paired.observe(clock_map, reading)
         if clock_map == train_clock.MAP and not self.manual_map and not self.demo:
             self._trains.observe(frame, self._live_owner, self.data, self.game_time)
         else:
@@ -326,13 +415,28 @@ class SyncUI:
                 frame, self._live_owner, self.data, self.game_time,
                 self.cfg["lead_seconds"], self.alerted, self._clearance,
             )
-        else:
-            self._lock_stop = None
+        mission_time = getattr(frame, "ai_clock", None) if (
+            clock_map in (launch_clock.MAP, molten_clock.MINERS)
+            and not self.manual_map and not self.demo
+        ) else None
         previous = None
         if (self.alerted or self._clearance.closed is not None) and (
             (clock_map == ascension.MAP and frame.chain) or clock_map in temple_clock.GATHER
+            or (thrash and clock_map in void_clock.BRANCHES)
+            or mission_time is not None
         ):
             previous = self.active_schedule()
+        if mission_time is not None and mission_time.t == frame.t:
+            timeline = self._launch if clock_map == launch_clock.MAP else self._miners
+            timeline.observe(mission_time)
+        if thrash and (clock_map == void_clock.MAP or clock_map in void_clock.BRANCHES):
+            self._thrash.observe(thrash)
+            branch = self._thrash.branch
+            if branch and not self.manual_map:
+                if self.current_map != branch:
+                    self.current_map = branch
+                    self._map_key = None
+                self._refresh_map_controls()
         if clock_map == ascension.MAP and frame.chain:
             self._chain.observe(frame.chain)
         if self.current_map.startswith("往日神庙"):

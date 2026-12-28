@@ -104,7 +104,7 @@ def run():
     a.changed()
     assert (
         next(e for e in a.active_schedule()["events"] if e.get("base") == 257)["t"]
-        == 252
+        == 284  # B 线较早的 252 秒出兵，再集结 30 秒并等待发令 2 秒。
     )
     assert (
         next(e for e in d.schedules["往日神庙-A"]["events"] if e.get("base") == 257)[

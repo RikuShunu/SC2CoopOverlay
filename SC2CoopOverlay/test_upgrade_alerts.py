@@ -201,7 +201,7 @@ def priority(a):
             begin(a, 210, "湮灭快车")
             played.clear()
             send(a, packet(210))
-            send(a, packet(240, stage="full"))
+            send(a, packet(242, stage="full"))
             assert played == ["red_spawn"] and a._speech[0] == "red", (
                 played,
                 a._speech,
@@ -213,8 +213,8 @@ def priority(a):
                 a.preferences["sound"].set(True)
                 a.apply_prefs()
             a._speaker.reset()
-            tick(a, 243)
-            tick(a, 244)
+            tick(a, 245)
+            tick(a, 246)
             assert played == (
                 ["red_spawn"] if muted else ["red_spawn", "air_attack_done"]
             ), played

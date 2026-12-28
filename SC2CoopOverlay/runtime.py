@@ -1,5 +1,9 @@
 import waveclock
 import train_clock
+import launch_clock
+import molten_clock
+import void_clock
+import temple_clock
 import radar_window
 import act_panel
 import ascension
@@ -325,23 +329,55 @@ class Runtime:
         self._refresh_upgrade_controls()
 
     def _on_map_selected(self):
-        self.manual_map = self.map_var.get() not in ("自动识别", "往日神庙")
-        self.current_map = (
-            self.data.resolve_map(self.map_var.get()) if self.manual_map else ""
-        )
+        name = self.map_var.get()
+        self.manual_map = name not in ("自动识别", "往日神庙", void_clock.MAP)
+        if self.manual_map:
+            self.current_map = self.data.resolve_map(name)
+        else:
+            self.current_map = self._resolve_auto_map()
         self._map_key = None
         self._refresh_map_controls()
         self.changed()
 
+    def _resolve_auto_map(self):
+        """手选只暂时接管显示，切回自动立即恢复本局已确认的时间轴。"""
+        if self._auto_map in temple_clock.GATHER:
+            self._temple.auto = True
+            return self._temple.branch or "往日神庙-A"
+        if self._auto_map == void_clock.MAP:
+            return self._thrash.branch or void_clock.MAP
+        return self._auto_map
+
     def _toggle_branch(self):
+        if self.current_map == void_clock.MAP:
+            self.map_var.set(void_clock.RIGHT)
+            self._on_map_selected()
+            return
         for pair in (("往日神庙-A", "往日神庙-B"), ("虚空撕裂-左", "虚空撕裂-右")):
             if self.current_map in pair:
                 self.map_var.set(pair[1 - pair.index(self.current_map)])
                 self._on_map_selected()
                 break
 
+    def _display_route(self):
+        """顶栏与选图框共用已确认的路线，复核期间不显示内部暂用的旧线。"""
+        name = self.current_map
+        if self.manual_map:
+            return name, "手选"
+        if name.startswith("往日神庙"):
+            if self._temple.checking:
+                return "往日神庙", "复核中"
+            if self._temple.auto and not self._temple.branch:
+                return "往日神庙", "待分支"
+        if name in void_clock.BRANCHES and self._thrash.checking:
+            return void_clock.MAP, "复核中"
+        if name == void_clock.MAP:
+            return name, "待分支"
+        return name, "自动"
+
     def _refresh_map_controls(self):
-        self.map_var.set(self.current_map or "自动识别")
+        name, note = self._display_route()
+        self.map_var.set(name or "自动识别")
         if self.current_map.startswith(("往日神庙", "虚空撕裂")):
             if not self.branch_btn.winfo_manager():
                 self.branch_btn.pack(side="right")
@@ -352,16 +388,7 @@ class Runtime:
             if self.current_map.startswith(("往日神庙", "虚空撕裂"))
             else "disabled"
         )
-        pending = (
-            self.current_map.startswith("往日神庙")
-            and self._temple.auto
-            and not self._temple.branch
-        )
-        if pending and not self.manual_map:
-            self.map_var.set("往日神庙")
-        self.map_note.configure(
-            text="手选" if self.manual_map else "待分支" if pending else "自动"
-        )
+        self.map_note.configure(text=note)
 
     def _voice_enabled(self):
         return (self.cfg["sound"] and self.cfg["voice"] and not self.demo
@@ -374,7 +401,12 @@ class Runtime:
             self._speaker.set_direction("")
             return self._speaker.play(kind)
         report = self.risk(event, self._current_comp())
-        self._speaker.set_direction(waveclock.lane(event))
+        lane = waveclock.lane(event)
+        if event.get("route_estimate") or ("（估）" in lane and "或" not in lane):
+            lane = ""
+        self._speaker.set_direction(lane)
+        if kind == "red_soon" and (event.get("estimate_only") or event.get("window")):
+            kind = "red_near"
         self._speaker.play(*voice.wave_clips(kind, remaining, report))
 
     def _open_intel(self):
@@ -383,8 +415,13 @@ class Runtime:
         self.page(1)
 
     def _consider_wave_alert(self, state, event, remaining, lead):
+        if state == "active" and (event.get("estimate_only") or event.get("window")):
+            # 区间、发令时刻和已经亮起的红点不是同一个事件。
+            return
         key = (self.current_map, event.get("base", event["t"]), state)
         if key in self.alerted:
+            return
+        if self.current_map in temple_clock.GATHER and temple_clock.alerted(self.alerted, key):
             return
         if (state == "active" and -4 < remaining <= 0) or (
             state == "next" and 0 < remaining <= lead
@@ -403,6 +440,8 @@ class Runtime:
             for e in previous.get("events", ())
             if e.get("wave") and e["t"] <= limit
         }
+        estimates = {e["base"] for e in previous.get("events", ())
+                     if e.get("wave") and e.get("estimate_only")}
         sample = self._chain.last if self.current_map == ascension.MAP else None
         for event in self.active_schedule().get("events", ()):
             if not event.get("wave") or event["t"] <= now:
@@ -411,15 +450,24 @@ class Runtime:
             # 秒数向上取整会使预计时刻来回跳一秒，不能因此重放。
             if base not in prior or event["t"] - prior[base] <= 1:
                 continue
+            if base in estimates and event["t"] - prior[base] <= 10:
+                continue
             spawned = (self.current_map, base, "active")
             if prior[base] <= now or spawned in self.alerted:
                 # 漏掉停表首帧时，旧预计时刻可能已播报。只信任务钟确认尚未出的波。
-                if not sample or sample.elapsed >= ascension.THRESHOLDS.get(base, 0):
+                waiting = self.current_map == self._thrash.branch and self._thrash.pending(base)
+                if self.current_map == launch_clock.MAP:
+                    waiting = self._launch.pending(base)
+                elif self.current_map == molten_clock.MINERS:
+                    waiting = self._miners.pending(base)
+                if not waiting and (not sample or sample.elapsed >= ascension.THRESHOLDS.get(base, 0)):
                     continue
                 self.alerted.discard(spawned)
                 self._clearance.rearm(self.current_map, base, prior[base])
             if event["t"] > limit:
                 self.alerted.discard((self.current_map, base, "next"))
+                if self.current_map in temple_clock.GATHER:
+                    self.alerted.difference_update(temple_clock.aliases(self.current_map, base, "next"))
 
     def train_view(self):
         if (self.in_game and self.current_map == train_clock.MAP
@@ -559,13 +607,11 @@ class Runtime:
 
     def _apply_snapshot(self, s, new_game=False):
         self.game_time = s.display_time
-        if not self.manual_map:
-            found = self.data.resolve_map(s.map_hint) or self.data.detect(s.players)
-            if found:
-                if found.startswith("往日神庙"):
-                    self._temple.auto = True
-                    found = self._temple.branch or "往日神庙-A"
-                self.current_map = found
+        found = self.data.resolve_map(s.map_hint) or self.data.detect(s.players)
+        if found:
+            self._auto_map = found
+            if not self.manual_map:
+                self.current_map = self._resolve_auto_map()
         ready = self._calibration.pop(self.game_time)
         if ready is not None:
             self.apply_live(self._sync_token, ready)
